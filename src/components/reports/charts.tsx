@@ -17,8 +17,8 @@ import {
 } from "recharts";
 import { mad, madShort } from "@/lib/utils";
 
-/* Palette sobre : bleu Moov'Up, gris ; les couleurs d'établissement sont atténuées */
-export const CHART_BLUE = "#1a6d8e";
+/* Palette sobre : violet Gymora, gris ; les couleurs d'établissement sont atténuées */
+export const CHART_BLUE = "#7048e8";
 export const CHART_MUTED = "#cbd5e1";
 const ENTITY_OPACITY = 0.78;
 

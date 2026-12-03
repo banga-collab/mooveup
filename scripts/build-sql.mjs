@@ -59,7 +59,7 @@ insert into storage.buckets (id, name, public) values ('sauvegardes', 'sauvegard
 `;
 
 const header = `-- =====================================================================
---  Moov'Up CRM : SCRIPT COMPLET DE LA BASE (à exécuter en une seule fois)
+--  Gymora CRM : SCRIPT COMPLET DE LA BASE (à exécuter en une seule fois)
 --  Supabase → SQL Editor → New query → coller tout ce fichier → Run.
 --
 --  Fichier GÉNÉRÉ par « node scripts/build-sql.mjs » : ne pas le modifier à la main.

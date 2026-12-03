@@ -21,7 +21,7 @@ export function PartnershipForm({ p, entities, defaultEntity }: { p: Partnership
         <SectionTitle>Partenaire</SectionTitle>
         <div className="grid gap-3.5 sm:grid-cols-2 [&>*]:min-w-0">
           <Field label="Nom du partenaire">
-            <Input name="partner_name" defaultValue={p?.partner_name ?? ""} required autoFocus={!p} placeholder="Ex. : Decathlon Agadir, @sara.fit…" />
+            <Input name="partner_name" defaultValue={p?.partner_name ?? ""} required autoFocus={!p} placeholder="Ex. : Decathlon Casablanca, @sara.fit…" />
           </Field>
           <Field label="Type">
             <Select name="partner_kind" defaultValue={p?.partner_kind ?? "marque"}>

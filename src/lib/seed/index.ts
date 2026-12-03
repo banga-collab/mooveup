@@ -24,9 +24,9 @@ export type SeedHelpers = {
   rnd: () => number;
   pick: <T>(a: readonly T[]) => T;
   int: (min: number, max: number) => number;
-  /** Date AAAA-MM-JJ décalée de N jours (Agadir) */
+  /** Date AAAA-MM-JJ décalée de N jours (heure locale) */
   day: (offset: number) => string;
-  /** ISO UTC pour un jour décalé et une heure "HH:MM" à Agadir */
+  /** ISO UTC pour un jour décalé et une heure "HH:MM" en heure locale */
   at: (offset: number, hhmm: string) => string;
 };
 

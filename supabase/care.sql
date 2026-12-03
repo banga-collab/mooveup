@@ -1,10 +1,10 @@
 -- =====================================================================
--- Moov'Up CRM : dossiers clinique / institut / barbier et Moov'Up Kids
+-- Gymora CRM : dossiers clinique / institut / barbier et Gymora Kids
 -- À exécuter après schema.sql (utilise my_role(), is_direction(), can_see_entity()).
 -- =====================================================================
 
 -- Accès aux données médicales : direction, ou membre actif (manager, équipe,
--- réception) rattaché à Anais Clinic ou Anais Institut.
+-- réception) rattaché à Gymora Spa ou Gymora Beauty.
 create or replace function public.can_see_medical() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (
@@ -34,7 +34,7 @@ create table if not exists public.care_profiles (
 -- ---------- Fiches techniques par séance ----------
 create table if not exists public.treatment_records (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   appointment_id uuid references public.appointments(id) on delete set null,
   performed_at timestamptz not null default now(),
@@ -57,7 +57,7 @@ create index if not exists treatment_records_next on public.treatment_records (n
 -- ---------- Consentements signés ----------
 create table if not exists public.consents (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   template text not null check (template in ('laser','injection','peeling','epilation','soin')),
   title text not null,
@@ -74,7 +74,7 @@ create index if not exists consents_contact on public.consents (contact_id);
 -- url : chemin dans le bucket privé « care-photos » (Storage) ou data URL en démo.
 create table if not exists public.care_photos (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   kind text not null check (kind in ('avant','apres')),
   zone text not null,
@@ -86,7 +86,7 @@ create table if not exists public.care_photos (
 );
 create index if not exists care_photos_contact on public.care_photos (contact_id, taken_on);
 
--- ---------- Moov'Up Kids ----------
+-- ---------- Gymora Kids ----------
 create table if not exists public.kids_groups (
   id uuid primary key default gen_random_uuid(),
   entity_id text not null default 'kids',
@@ -164,7 +164,7 @@ create policy "care_profiles access" on public.care_profiles for all
   using (public.can_see_medical()) with check (public.can_see_medical());
 
 -- Séances, consentements, photos : établissement visible ET accès médical
--- pour la clinique / l'institut ; l'équipe Evolve voit seulement les fiches d'Evolve.
+-- pour la clinique / l'institut ; l'équipe Gymora Men voit seulement les fiches de Gymora Men.
 do $$
 declare t text;
 begin
@@ -172,12 +172,12 @@ begin
     execute format('drop policy if exists "%1$s access" on public.%1$I', t);
     execute format(
       'create policy "%1$s access" on public.%1$I for all
-         using (public.can_see_entity(entity_id) and (entity_id = ''evolve'' or public.can_see_medical()))
-         with check (public.can_see_entity(entity_id) and (entity_id = ''evolve'' or public.can_see_medical()))', t);
+         using (public.can_see_entity(entity_id) and (entity_id = ''men'' or public.can_see_medical()))
+         with check (public.can_see_entity(entity_id) and (entity_id = ''men'' or public.can_see_medical()))', t);
   end loop;
 end $$;
 
--- Kids : toute l'équipe qui a accès à Moov'Up Kids
+-- Kids : toute l'équipe qui a accès à Gymora Kids
 do $$
 declare t text;
 begin

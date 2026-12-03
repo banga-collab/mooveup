@@ -2,7 +2,7 @@ import type { Scope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId, monthKey } from "@/lib/data";
 import type { Appointment, CatalogItem, CatalogKind, Contact, Lead, PayMethod, Sale, SaleItem } from "@/lib/types";
-import { CATALOG_KIND_LABEL, PAY_LABEL, SOURCE_LABEL, addDaysKey, agadirToIso, dayKey, fmtDate, pct } from "@/lib/utils";
+import { CATALOG_KIND_LABEL, PAY_LABEL, SOURCE_LABEL, addDaysKey, localToIso, dayKey, fmtDate, pct } from "@/lib/utils";
 import { matchesQuery } from "@/lib/search-match";
 import { one } from "@/components/data-table/match";
 import { readSort, sortRows } from "./list-kit";
@@ -14,7 +14,7 @@ import type { Slice } from "./charts";
  */
 
 /* Palette sobre (bleu → gris) pour les répartitions qui ne sont pas par établissement */
-const KIND_COLOR: Record<CatalogKind | "autre", string> = { abonnement: "#1a6d8e", prestation: "#74b2ca", produit: "#94a3b8", pack: "#12495f", autre: "#cbd5e1" };
+const KIND_COLOR: Record<CatalogKind | "autre", string> = { abonnement: "#7048e8", prestation: "#b5a1f7", produit: "#94a3b8", pack: "#4a29aa", autre: "#cbd5e1" };
 
 export type SP = Record<string, string | string[] | undefined>;
 type Month = { key: string; label: string };
@@ -90,8 +90,8 @@ export async function loadReports(sp: SP, scope: Scope) {
   const months = period.months;
   const n = months.length;
   const from = period.from;
-  const fromIso = agadirToIso(from, "00:00");
-  const toIso = agadirToIso(period.toExclusive, "00:00");
+  const fromIso = localToIso(from, "00:00");
+  const toIso = localToIso(period.toExclusive, "00:00");
   const scopeEnts = scope.allowed.filter((e) => scope.ids.includes(e.id));
   const etab = scopeEnts.find((e) => e.id === one(sp.etab))?.id;
   const ids = etab ? [etab] : scope.ids;

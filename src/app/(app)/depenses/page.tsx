@@ -4,7 +4,7 @@ import { requireManager, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { monthKey } from "@/lib/data";
 import { entity } from "@/lib/entities";
-import { agadirToIso, cn, dayKey, fmtDate, mad, pct } from "@/lib/utils";
+import { localToIso, cn, dayKey, fmtDate, mad, pct } from "@/lib/utils";
 import type { Sale } from "@/lib/types";
 import { EXPENSE_CATEGORIES, EXPENSE_CATEGORY_LABEL, EXPENSE_METHOD_LABEL, type ExpenseCategory } from "@/lib/types-finance";
 import type { ExpenseRow, SupplierFull } from "@/lib/types-business";
@@ -53,7 +53,7 @@ export default async function DepensesPage({ searchParams }: { searchParams: Pro
   const to = `${shiftMonth(month, 1)}-01`;
 
   const [{ data: saleRows }, { data: expRows }, { data: supRows }] = await Promise.all([
-    supabase.from("sales").select("*").in("entity_id", scope.ids).gte("sold_at", agadirToIso(from, "00:00")).lt("sold_at", agadirToIso(to, "00:00")),
+    supabase.from("sales").select("*").in("entity_id", scope.ids).gte("sold_at", localToIso(from, "00:00")).lt("sold_at", localToIso(to, "00:00")),
     supabase.from("expenses").select("*").in("entity_id", scope.ids).gte("date", from).lt("date", to).order("date", { ascending: false }),
     supabase.from("suppliers").select("*").order("name"),
   ]);

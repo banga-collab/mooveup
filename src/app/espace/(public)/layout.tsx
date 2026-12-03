@@ -8,8 +8,8 @@ export default function MemberPublicLayout({ children }: { children: React.React
     <>
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-xl items-center justify-between px-4">
-          <Link href="/espace/connexion" aria-label="Moov'Up, mon espace">
-            <Image src="/logo.png" alt="Moov'Up" width={473} height={136} priority className="h-auto w-28" />
+          <Link href="/espace/connexion" aria-label="Gymora, mon espace">
+            <Image src="/logo.png" alt="Gymora" width={473} height={136} priority className="h-auto w-28" />
           </Link>
           <LangToggle />
         </div>

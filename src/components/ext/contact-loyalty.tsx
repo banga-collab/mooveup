@@ -62,7 +62,7 @@ export async function ContactLoyalty({ contact, scope, me }: ContactTabProps) {
               <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-slate-500">{pts(earned)}</p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-muted">Points valables dans les 7 établissements Moov&apos;Up · {settings.loyalty_points_per_10mad} point par tranche de 10 MAD.</p>
+          <p className="mt-3 text-xs text-muted">Points valables dans les 7 établissements Gymora · {settings.loyalty_points_per_10mad} point par tranche de 10 MAD.</p>
         </Card>
 
         {/* Utiliser des points */}

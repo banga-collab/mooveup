@@ -1,6 +1,6 @@
 import { Clock, LogIn, LogOut } from "lucide-react";
 import { entity } from "@/lib/entities";
-import { agadirToIso, cn, dayKey, fmtTime } from "@/lib/utils";
+import { localToIso, cn, dayKey, fmtTime } from "@/lib/utils";
 import type { Profile } from "@/lib/types";
 import type { Shift, TimeEntry } from "@/lib/types-ops";
 import { punch } from "@/actions/planning";
@@ -14,7 +14,7 @@ const LATE_TOLERANCE = 5;
 
 function lateness(shift: Shift | undefined, entry: TimeEntry | undefined) {
   if (!shift?.start_time || !entry) return 0;
-  const planned = new Date(agadirToIso(shift.date, hhmm(shift.start_time))).getTime();
+  const planned = new Date(localToIso(shift.date, hhmm(shift.start_time))).getTime();
   return Math.round((new Date(entry.clock_in).getTime() - planned) / 60000);
 }
 
@@ -66,7 +66,7 @@ export function PunchTab({
       const first = entries[0];
       const last = entries.at(-1);
       const late = lateness(shift, first);
-      const startMs = shift?.start_time ? new Date(agadirToIso(today, hhmm(shift.start_time))).getTime() : null;
+      const startMs = shift?.start_time ? new Date(localToIso(today, hhmm(shift.start_time))).getTime() : null;
       return { p, shift, first, last, late, startMs };
     })
     .sort((a, b) => (a.shift?.start_time ?? "99").localeCompare(b.shift?.start_time ?? "99"));

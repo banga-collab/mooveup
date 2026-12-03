@@ -1,4 +1,4 @@
--- Moov'Up CRM · V4 : fournisseurs, dépenses assignées, collaborations, réclamations par QR code.
+-- Gymora CRM · V4 : fournisseurs, dépenses assignées, collaborations, réclamations par QR code.
 -- À exécuter après schema.sql, finance.sql et ops.sql (utilise my_role(), can_see_entity(), can_see_any()).
 
 -- ---------- Fournisseurs : on étend la table du module stock ----------

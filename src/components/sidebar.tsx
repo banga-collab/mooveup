@@ -174,7 +174,7 @@ export function Sidebar({
       <aside className="no-print hidden" aria-hidden>
         <div className="flex items-center gap-2 px-5 pb-3 pt-5">
           <Link href="/" className="flex items-center gap-2" aria-label={t("nav.home")}>
-            <Image src="/logo.png" alt="Moov'Up" width={473} height={136} priority className="h-auto max-h-9 w-auto max-w-[118px] object-contain" />
+            <Image src="/logo.png" alt="Gymora" width={473} height={136} priority className="h-auto max-h-9 w-auto max-w-[118px] object-contain" />
             <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">CRM</span>
           </Link>
         </div>
@@ -239,7 +239,7 @@ export function Sidebar({
       {/* Mobile / tablette : barre du haut */}
       <header className="no-print sticky top-0 z-20 flex items-center gap-1 border-b border-line bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
         <Link href="/" className="shrink-0" aria-label={t("nav.home")}>
-          <Image src="/logo.png" alt="Moov'Up" width={473} height={136} priority className="h-auto max-h-7 w-auto max-w-[72px] object-contain" />
+          <Image src="/logo.png" alt="Gymora" width={473} height={136} priority className="h-auto max-h-7 w-auto max-w-[72px] object-contain" />
         </Link>
         <div className="min-w-0 flex-1">
           <ScopeSwitcher current={current} allowed={allowed} compact />

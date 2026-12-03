@@ -87,11 +87,11 @@ export function headerLines(doc: ReportDoc, meta: ExportMeta, count: number): He
   const filters = filtersText(doc);
   const label = doc.countLabel ?? (count > 1 ? "lignes" : "ligne");
   return [
-    { text: "Groupe Moov'Up", style: "group" },
+    { text: "Groupe Gymora", style: "group" },
     { text: doc.subtitle ? `${doc.title} — ${doc.subtitle}` : doc.title, style: "title" },
     { text: `Établissement(s) : ${meta.scope}`, style: "meta" },
     ...(filters ? [{ text: `Filtres : ${filters}`, style: "meta" as const }] : []),
-    { text: `Exporté par ${meta.by} (${meta.role}) le ${meta.at} (heure d'Agadir) · ${count} ${label}`, style: "meta" },
+    { text: `Exporté par ${meta.by} (${meta.role}) le ${meta.at} (heure locale) · ${count} ${label}`, style: "meta" },
   ];
 }
 

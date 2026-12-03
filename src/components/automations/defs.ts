@@ -12,7 +12,7 @@ export type AutomationDef = {
   defaultEnabled: boolean;
   /** Variables utiles pour cette règle */
   vars: string[];
-  /** Heure minimale d'envoi (Agadir) pour la route planifiée */
+  /** Heure minimale d'envoi (heure locale) pour la route planifiée */
   hour: number;
   /** Pas de nouvel envoi au même client avant N jours (1 = une fois par jour) */
   cooldownDays: number;
@@ -32,11 +32,11 @@ export const VAR_LABEL: Record<string, string> = {
 
 export const SAMPLE_VARS: Record<string, string> = {
   prenom: "Salma",
-  etablissement: "Lady Moov'Up",
+  etablissement: "Gymora Lady",
   date: "mercredi 18 novembre",
   heure: "18:30",
   service: "Cours de Pilates",
-  lien: "moovup.ma/r/7K2PQX",
+  lien: "gymora.app/r/7K2PQX",
   montant: "350 MAD",
 };
 

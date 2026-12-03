@@ -121,7 +121,7 @@ export async function requestReview(_s: FormState, fd: FormData): Promise<FormSt
   });
   const [rules, settings, origin] = await Promise.all([loadRules(supabase), getSettings(), siteOrigin()]);
   const rule = rules.find((r) => r.key === "avis")!;
-  const body = renderTemplate(rule.message, { prenom: firstName(contact.full_name), etablissement: entity(entityId)?.short ?? "Moov'Up", service: service ?? "votre visite", lien: `${origin}/r/${token}`, date: "", heure: "" });
+  const body = renderTemplate(rule.message, { prenom: firstName(contact.full_name), etablissement: entity(entityId)?.short ?? "Gymora", service: service ?? "votre visite", lien: `${origin}/r/${token}`, date: "", heure: "" });
   const r = await sendAndLog(supabase, { contact_id: contact.id, entity_id: entityId, phone: contact.phone, body, rule_key: "avis", ref_id: null, author_id: me.id, label: "Demande d'avis" }, settings);
   if (r.status === "echec") return { error: `Envoi impossible : ${r.error}` };
   await flash(r.status === "envoye" ? "Demande d'avis envoyée" : "Demande d'avis prête : envoyez-la depuis « Derniers envois »");

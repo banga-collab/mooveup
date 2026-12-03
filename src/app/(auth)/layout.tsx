@@ -13,7 +13,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   const lang = await getLang();
   return (
     <div className="grid min-h-dvh bg-white lg:grid-cols-[1fr_1fr]">
-      {/* Panneau de marque : bleu uni, sans motif */}
+      {/* Panneau de marque : violet uni, sans motif */}
       <aside className="hidden flex-col justify-between bg-brand-700 p-12 text-white lg:flex">
         <p className="text-[13px] font-medium text-white/80">{t(lang, "auth.group")}</p>
         <div className="max-w-md">
@@ -28,7 +28,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
             ))}
           </ul>
         </div>
-        <p className="text-xs text-white/70">© {new Date().getFullYear()} Groupe Moov&apos;Up</p>
+        <p className="text-xs text-white/70">© {new Date().getFullYear()} Groupe Gymora</p>
       </aside>
 
       {/* Formulaire */}
@@ -37,7 +37,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <LangSwitch />
         </div>
         <div className="w-full max-w-[380px]">
-          <Image src="/logo.png" alt="Moov'Up" width={473} height={136} priority className="mx-auto mb-10 h-auto w-44" />
+          <Image src="/logo.png" alt="Gymora" width={473} height={136} priority className="mx-auto mb-10 h-auto w-44" />
           {children}
         </div>
       </main>

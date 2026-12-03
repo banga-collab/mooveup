@@ -23,7 +23,7 @@ export type TimeEntry = {
   id: string;
   entity_id: EntityId;
   profile_id: string;
-  /** AAAA-MM-JJ (Agadir) */
+  /** AAAA-MM-JJ (heure locale) */
   date: string;
   clock_in: string;
   clock_out: string | null;

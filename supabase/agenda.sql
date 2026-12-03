@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moov'Up CRM — Agenda : rendez-vous récurrents (séries)
+-- Gymora CRM — Agenda : rendez-vous récurrents (séries)
 -- À exécuter après schema.sql (utilise can_see_entity, my_role).
 -- =====================================================================
 

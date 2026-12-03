@@ -1,6 +1,6 @@
 /**
  * Tableaux intelligents + outils de liste.
- * - `DataTable` (client) : tri URL, colonnes, export Excel/PDF/CSV (en-tête Moov'Up), « Afficher plus », sélection, cartes mobiles
+ * - `DataTable` (client) : tri URL, colonnes, export Excel/PDF/CSV (en-tête Gymora), « Afficher plus », sélection, cartes mobiles
  * - `ExportMenu` (client) : bouton « Exporter » (Excel / PDF / CSV) pour une route serveur ou un export navigateur
  * - `SaveViewButton` (client) : « Enregistrer la vue » → table saved_views
  * - `NoResults`, `ResultCount` : états vides / compteur

@@ -125,7 +125,7 @@ export default async function KidsGroupPage({ params, searchParams }: { params: 
                   const mine = att.filter((a) => a.contact_id === c.id);
                   const r = attendanceRate(mine.filter((a) => a.date >= addDaysKey(today, -28)));
                   const parent = mainParent(c, data.childByContact.get(c.id));
-                  const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, ici l'équipe Moov'Up Kids (${group.name}).`);
+                  const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, ici l'équipe Gymora Kids (${group.name}).`);
                   return (
                     <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3">
                       <div className="min-w-0 flex-1">

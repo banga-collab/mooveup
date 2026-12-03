@@ -3,7 +3,7 @@
 import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getTeam } from "@/lib/data";
-import { addDaysKey, agadirToIso, dayKey, fmtDate, fmtTime, isoToAgadir, mad } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, fmtDate, fmtTime, isoToLocal, mad } from "@/lib/utils";
 import type { Appointment, Campaign, CatalogItem, Contact, Lead, Sale, Subscription, Task } from "@/lib/types";
 import type { GiftCard } from "@/lib/types-loyalty";
 import type { Supplier } from "@/lib/types-ops";
@@ -118,7 +118,7 @@ export async function searchAll(q: string): Promise<SearchResult[]> {
     looksNumber ? supabase.from("sales").select("*").in("entity_id", ids).ilike("number", like).order("sold_at", { ascending: false }).limit(PER) : none,
     M.length ? supabase.from("sales").select("*").in("entity_id", ids).in("contact_id", M).order("sold_at", { ascending: false }).limit(PER) : none,
     cached(`${ck}:appts`, () => supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", from).lte("starts_at", to).order("starts_at").limit(4000)),
-    day ? supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", agadirToIso(day, "00:00")).lt("starts_at", agadirToIso(addDaysKey(day, 1), "00:00")).order("starts_at").limit(PER) : none,
+    day ? supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", localToIso(day, "00:00")).lt("starts_at", localToIso(addDaysKey(day, 1), "00:00")).order("starts_at").limit(PER) : none,
     cached(`${ck}:leads`, () => supabase.from("leads").select("*").in("entity_id", ids).order("updated_at", { ascending: false }).limit(3000)),
     cached(`${ck}:subs`, () => supabase.from("subscriptions").select("*").in("entity_id", ids).order("end_date", { ascending: false }).limit(4000)),
     cached(`${ck}:catalog`, () => supabase.from("catalog_items").select("*").in("entity_id", ids).eq("active", true).order("name").limit(2000)),
@@ -172,7 +172,7 @@ export async function searchAll(q: string): Promise<SearchResult[]> {
       group: "rdv",
       label: [name(a.contact_id), a.service].filter(Boolean).join(" · "),
       sub: `${fmtDate(a.starts_at, { weekday: "short", day: "numeric", month: "short" })} ${fmtTime(a.starts_at)}`,
-      href: `/agenda?date=${isoToAgadir(a.starts_at).date}&sel=${a.id}`,
+      href: `/agenda?date=${isoToLocal(a.starts_at).date}&sel=${a.id}`,
       entity_ids: [a.entity_id],
     });
   }

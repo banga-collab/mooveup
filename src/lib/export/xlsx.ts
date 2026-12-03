@@ -4,7 +4,7 @@ import { zip, type ZipEntry } from "./zip";
 
 /*
  * Classeur Excel (.xlsx) sans dépendance : SpreadsheetML + ZIP stocké.
- * Chaque feuille reçoit l'en-tête Moov'Up (logo, titre, périmètre, filtres, auteur, date),
+ * Chaque feuille reçoit l'en-tête Gymora (logo, titre, périmètre, filtres, auteur, date),
  * une ligne de titres figée avec filtre automatique, des nombres réels (montants au format MAD)
  * et un pied de page avec pagination à l'impression.
  */
@@ -213,7 +213,7 @@ function drawingXml(logo: XlsxLogo) {
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
 <xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>${emu(4)}</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>${emu(4)}</xdr:rowOff></xdr:from><xdr:ext cx="${emu(w)}" cy="${emu(h)}"/>
-<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo Moov'Up"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
+<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="Logo Gymora"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>
 <xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>
 <xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(w)}" cy="${emu(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>
 <xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>`;
@@ -276,7 +276,7 @@ ${hasLogo ? list.map((_, i) => `<Override PartName="/xl/drawings/drawing${i + 1}
     },
     {
       name: "docProps/core.xml",
-      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${escXml(title)}</dc:title><dc:creator>${escXml(author)}</dc:creator><cp:lastModifiedBy>${escXml(author)}</cp:lastModifiedBy><dc:publisher>Groupe Moov'Up</dc:publisher><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`,
+      data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${escXml(title)}</dc:title><dc:creator>${escXml(author)}</dc:creator><cp:lastModifiedBy>${escXml(author)}</cp:lastModifiedBy><dc:publisher>Groupe Gymora</dc:publisher><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${now}</dcterms:modified></cp:coreProperties>`,
     },
     {
       name: "xl/workbook.xml",

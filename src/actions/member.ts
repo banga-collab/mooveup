@@ -10,7 +10,7 @@ import { flash } from "@/lib/flash";
 import { BOOKABLE, bookingRef, cmiConfigured, computeSlots, siteOrigin } from "@/lib/access";
 import { DEMO_MEMBER_PASSWORD, MEMBER_COOKIE, demoMemberAccounts, memberSettings, memberWriteDb, requireMember } from "@/lib/member-auth";
 import { ENTITY_IDS, entity, type EntityId } from "@/lib/entities";
-import { addDaysKey, agadirToIso, dayKey, fmtDate, fmtTime, mad, str } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, fmtDate, fmtTime, mad, str } from "@/lib/utils";
 import { formatPhone, phoneDigits } from "@/components/contacts/helpers";
 import type { Appointment, CatalogItem, Contact, Profile, Subscription, TaskPriority } from "@/lib/types";
 import type { MemberAccount, MemberRequest } from "@/lib/types-member";
@@ -84,7 +84,7 @@ export async function memberLogin(_s: FormState, fd: FormData): Promise<FormStat
   const { data: acc } = await supabase.from("member_accounts").select("id").eq("user_id", user?.id ?? "").maybeSingle();
   if (!acc) {
     await supabase.auth.signOut();
-    return { error: "Ce compte appartient à l'équipe Moov'Up : utilisez la connexion équipe." };
+    return { error: "Ce compte appartient à l'équipe Gymora : utilisez la connexion équipe." };
   }
   await memberWriteDb().from("member_accounts").update({ last_login_at: new Date().toISOString() }).eq("id", (acc as { id: string }).id);
   redirect("/espace");
@@ -167,8 +167,8 @@ async function freeSlots(db: SupabaseClient, item: CatalogItem, date: string) {
       .from("appointments")
       .select("starts_at, duration_min, staff_id, status")
       .eq("entity_id", item.entity_id)
-      .gte("starts_at", agadirToIso(date, "00:00"))
-      .lt("starts_at", agadirToIso(addDaysKey(date, 1), "00:00")),
+      .gte("starts_at", localToIso(date, "00:00"))
+      .lt("starts_at", localToIso(addDaysKey(date, 1), "00:00")),
   ]);
   const staffIds = ((staffRows ?? []) as Pick<Profile, "id" | "entity_ids">[]).filter((p) => p.entity_ids?.includes(item.entity_id)).map((p) => p.id);
   return computeSlots({
@@ -198,7 +198,7 @@ export async function bookMemberAppointment(_s: FormState, fd: FormData): Promis
 
   const slot = (await freeSlots(db, item, date!)).find((s) => s.time === time);
   if (!slot) return { error: "Ce créneau vient d'être réservé. Choisissez un autre horaire." };
-  const startsAt = agadirToIso(date!, time);
+  const startsAt = localToIso(date!, time);
   const { data: mine } = await db.from("appointments").select("id, status").eq("contact_id", contact.id).eq("starts_at", startsAt);
   if (((mine ?? []) as Pick<Appointment, "status">[]).some((a) => a.status !== "annule")) return { error: "Vous avez déjà un rendez-vous à cette heure-là." };
 

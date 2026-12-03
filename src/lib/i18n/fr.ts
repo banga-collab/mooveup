@@ -78,7 +78,7 @@ export const fr: Dict = {
   "acces.offline.nosnap": "Pas de réseau et aucune liste de cartes enregistrée sur cet appareil. Ouvrez cette page une fois avec internet.",
   "acces.offline.noforce": "Forçage impossible sans réseau : réessayez au retour de la connexion.",
   // Mode tablette accueil (/tablette)
-  "tablette.title": "Accueil Moov'Up",
+  "tablette.title": "Accueil Gymora",
   "tablette.all": "Tous les établissements",
   "tablette.scan": "Scannez la carte ou tapez un nom",
   "tablette.ready": "Prêt à scanner",

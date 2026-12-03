@@ -179,7 +179,7 @@ function SupplierForm({ supplier: s, rows, entities }: { supplier: Supplier | nu
             <Input name="phone" type="tel" defaultValue={s?.phone ?? ""} placeholder="06 00 00 00 00" />
           </Field>
           <Field label="Ville">
-            <Input name="city" defaultValue={s?.city ?? ""} placeholder="Agadir" />
+            <Input name="city" defaultValue={s?.city ?? ""} placeholder="Casablanca" />
           </Field>
         </div>
         <div>

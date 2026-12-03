@@ -27,7 +27,7 @@ const COLUMNS: ExportColumn[] = [
 ];
 
 /**
- * Export d'une facture entreprise pour le service RH (une ligne par salarié), avec l'en-tête Moov'Up.
+ * Export d'une facture entreprise pour le service RH (une ligne par salarié), avec l'en-tête Gymora.
  * `?format=xlsx` (défaut) | `pdf` | `csv`.
  */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string; invoiceId: string }> }) {

@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
- * Données fictives du groupe Moov'Up pour le mode démo.
+ * Données fictives du groupe Gymora pour le mode démo.
  * Générateur déterministe : les mêmes identifiants à chaque démarrage.
  */
 import { ENTITIES, type EntityId } from "./entities";
-import { agadirToIso, dayKey, addDaysKey } from "./utils";
+import { localToIso, dayKey, addDaysKey } from "./utils";
 import { extendSeed } from "./seed";
 
 type Row = Record<string, any>;
@@ -29,7 +29,7 @@ const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!;
 const int = (min: number, max: number) => min + Math.floor(rnd() * (max - min + 1));
 
 /*
- * Dates mémorisées : dayKey / agadirToIso passent par Intl (fuseau Africa/Casablanca), coûteux
+ * Dates mémorisées : dayKey / localToIso passent par Intl (fuseau Africa/Casablanca), coûteux
  * quand on génère des milliers de lignes. « Aujourd'hui » est calculé une fois par génération
  * et chaque conversion n'est faite qu'une fois (la génération est ~5× plus rapide).
  */
@@ -42,14 +42,14 @@ const day = (offset: number) => {
   if (v === undefined) dayMemo.set(offset, (v = addDaysKey(TODAY, offset)));
   return v;
 };
-/** Décalage horaire d'Agadir pour un jour donné (ms), calculé une fois par jour (heures ouvrées : pas de changement d'heure en journée) */
+/** Décalage horaire local pour un jour donné (ms), calculé une fois par jour (heures ouvrées : pas de changement d'heure en journée) */
 const offsetMemo = new Map<string, number>();
 const toIso = (date: string, hhmm: string) => {
   const k = `${date}T${hhmm}`;
   let v = isoMemo.get(k);
   if (v === undefined) {
     let off = offsetMemo.get(date);
-    if (off === undefined) offsetMemo.set(date, (off = Date.parse(`${date}T12:00:00Z`) - Date.parse(agadirToIso(date, "12:00"))));
+    if (off === undefined) offsetMemo.set(date, (off = Date.parse(`${date}T12:00:00Z`) - Date.parse(localToIso(date, "12:00"))));
     const [h = "9", m = "00"] = hhmm.split(":");
     v = new Date(Date.parse(`${date}T${h.padStart(2, "0")}:${m.padStart(2, "0").slice(0, 2)}:00Z`) - off).toISOString();
     isoMemo.set(k, v);
@@ -69,7 +69,7 @@ const FIRST_H = ["Karim", "Youssef", "Omar", "Mehdi", "Hamza", "Anas", "Reda", "
 const KIDS_H = ["Adam", "Rayan", "Yanis", "Sami", "Ilyan", "Ziyad"];
 const KIDS_F = ["Inès", "Lina", "Aya", "Malak", "Jana", "Hiba"];
 const LAST = ["El Amrani", "Bennani", "Ait Lahcen", "Ouhammou", "Tazi", "Chraibi", "Alaoui", "Benjelloun", "Berrada", "Idrissi", "Fassi", "Amzil", "Ouaziz", "Boutaleb", "Lahlou", "Naciri", "Benali", "Ait Baha", "Oukacha", "Bouzid", "Kabbaj", "Saadi", "Talbi", "Ennaji"];
-const CITIES = ["Agadir", "Agadir", "Agadir", "Agadir", "Inezgane", "Aourir", "Dcheira", "Tikiouine", "Anza"];
+const CITIES = ["Casablanca", "Casablanca", "Casablanca", "Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Aïn Sebaâ", "Sidi Maârouf"];
 const SOURCES = ["instagram", "instagram", "facebook", "whatsapp", "passage", "passage", "telephone", "parrainage", "site", "google"] as const;
 
 const phone = () => `06 ${int(10, 99)} ${int(10, 99)} ${int(10, 99)} ${int(10, 99)}`;
@@ -86,7 +86,7 @@ const CATALOG: Record<EntityId, Cat[]> = {
     ["pack", "Pack 10 séances coaching personnel", "Coaching", 2000, 10],
     ["prestation", "Location terrain foot 1h", "Football", 400, 60],
     ["produit", "Whey protéine 2 kg", "Boutique", 650],
-    ["produit", "Bouteille Moov'Up", "Boutique", 60],
+    ["produit", "Bouteille Gymora", "Boutique", 60],
   ],
   lady: [
     ["abonnement", "Mensuel Lady Fitness", "Abonnements", 300, 30],
@@ -131,7 +131,7 @@ const CATALOG: Record<EntityId, Cat[]> = {
     ["pack", "Rituel mariée", "Packs", 2500, 1],
     ["produit", "Huile d'argan 100 ml", "Boutique", 150],
   ],
-  evolve: [
+  men: [
     ["prestation", "Coupe homme", "Coiffure", 80, 30],
     ["prestation", "Coupe + barbe", "Coiffure", 120, 45],
     ["prestation", "Soin du visage homme", "Visage", 250, 45],
@@ -150,7 +150,7 @@ const STAFF: [name: string, role: "staff" | "manager" | "reception", ents: Entit
   ["Dr Nadia Kabbaj", "staff", ["clinic"], "Médecin esthétique"],
   ["Hajar Lahlou", "staff", ["institut"], "Esthéticienne"],
   ["Loubna Saadi", "staff", ["institut"], "Masseuse"],
-  ["Reda Talbi", "staff", ["evolve"], "Barbier"],
+  ["Reda Talbi", "staff", ["men"], "Barbier"],
   ["Soufiane Amzil", "manager", ["sports", "power"], "Manager sport"],
   ["Rachid Ennaji", "reception", ["sports", "power", "kids"], "Accueil complexe"],
 ];
@@ -165,13 +165,13 @@ export function seed(): Record<string, Row[]> {
   offsetMemo.clear();
 
   const profiles: Row[] = [
-    { id: DIRECTION, full_name: "Yassine Moov'Up", email: "direction@moovup.ma", role: "direction", entity_ids: [], job_title: "Directeur général", phone: "06 61 00 00 01", active: true, created_at: day(-400) },
-    { id: MANAGER, full_name: "Houda Bennis", email: "lady@moovup.ma", role: "manager", entity_ids: ["lady", "kids"], job_title: "Manager Lady & Kids", phone: "06 61 00 00 02", active: true, created_at: day(-300) },
-    { id: RECEPTION, full_name: "Meryem Ait Ali", email: "accueil.anais@moovup.ma", role: "reception", entity_ids: ["clinic", "institut"], job_title: "Réceptionniste Anais", phone: "06 61 00 00 03", active: true, created_at: day(-250) },
+    { id: DIRECTION, full_name: "Yassine Alaoui", email: "direction@gymora.app", role: "direction", entity_ids: [], job_title: "Directeur général", phone: "06 61 00 00 01", active: true, created_at: day(-400) },
+    { id: MANAGER, full_name: "Houda Bennis", email: "lady@gymora.app", role: "manager", entity_ids: ["lady", "kids"], job_title: "Manager Lady & Kids", phone: "06 61 00 00 02", active: true, created_at: day(-300) },
+    { id: RECEPTION, full_name: "Meryem Ait Ali", email: "accueil.spa@gymora.app", role: "reception", entity_ids: ["clinic", "institut"], job_title: "Réceptionniste Gymora", phone: "06 61 00 00 03", active: true, created_at: day(-250) },
     ...STAFF.map(([full_name, role, entity_ids, job_title]) => ({
       id: uid(),
       full_name,
-      email: `${slug(full_name.replace("Dr ", ""))}@moovup.ma`,
+      email: `${slug(full_name.replace("Dr ", ""))}@gymora.app`,
       role,
       entity_ids,
       job_title,
@@ -213,10 +213,10 @@ export function seed(): Record<string, Row[]> {
 
   /* Contacts : chaque établissement a sa clientèle, certains clients en fréquentent plusieurs */
   const contacts: Row[] = [];
-  const plan: [EntityId, number][] = [["sports", 64], ["lady", 46], ["kids", 34], ["power", 40], ["clinic", 28], ["institut", 42], ["evolve", 30]];
+  const plan: [EntityId, number][] = [["sports", 64], ["lady", 46], ["kids", 34], ["power", 40], ["clinic", 28], ["institut", 42], ["men", 30]];
   for (const [eid, n] of plan) {
     for (let i = 0; i < n; i++) {
-      const sex: "H" | "F" = eid === "lady" || eid === "institut" ? "F" : eid === "evolve" || eid === "power" ? (rnd() < 0.85 ? "H" : "F") : rnd() < 0.5 ? "H" : "F";
+      const sex: "H" | "F" = eid === "lady" || eid === "institut" ? "F" : eid === "men" || eid === "power" ? (rnd() < 0.85 ? "H" : "F") : rnd() < 0.5 ? "H" : "F";
       const last = pick(LAST);
       const kid = eid === "kids";
       const first = kid ? (sex === "F" ? pick(KIDS_F) : pick(KIDS_H)) : sex === "F" ? pick(FIRST_F) : pick(FIRST_H);
@@ -224,7 +224,7 @@ export function seed(): Record<string, Row[]> {
       // Ventes croisées : une adhérente Lady va aussi à l'institut, etc.
       if (eid === "lady" && rnd() < 0.35) ents.push("institut");
       if (eid === "lady" && rnd() < 0.15) ents.push("clinic");
-      if (eid === "sports" && sex === "H" && rnd() < 0.25) ents.push("evolve");
+      if (eid === "sports" && sex === "H" && rnd() < 0.25) ents.push("men");
       if (eid === "institut" && rnd() < 0.2) ents.push("clinic");
       const status = rnd() < 0.82 ? "client" : rnd() < 0.5 ? "ancien" : "prospect";
       const created = day(-int(20, 540));
@@ -311,7 +311,7 @@ export function seed(): Record<string, Row[]> {
   /* Rendez-vous (clinique, institut, barbier + coaching / terrain) : 45 jours passés, 10 à venir */
   const appointments: Row[] = [];
   // Volumes réduits (~60 %) pour une génération rapide à chaque démarrage à froid (démo en ligne)
-  const rdvEntities: [EntityId, number][] = [["clinic", 3], ["institut", 5], ["evolve", 7], ["sports", 1], ["kids", 1]];
+  const rdvEntities: [EntityId, number][] = [["clinic", 3], ["institut", 5], ["men", 7], ["sports", 1], ["kids", 1]];
   const now = Date.now();
   for (const [eid, perDay] of rdvEntities) {
     const pool = byEntity(eid);
@@ -342,7 +342,7 @@ export function seed(): Record<string, Row[]> {
           starts_at: startsAt,
           duration_min: svc.duration_min ?? 60,
           status: past ? (r < 0.84 ? "termine" : r < 0.93 ? "absent" : "annule") : d === 0 && r < 0.3 ? "arrive" : r < 0.6 ? "confirme" : "prevu",
-          room: eid === "clinic" ? pick(["Cabine 1", "Cabine 2"]) : eid === "institut" ? pick(["Hammam", "Cabine soins", "Salle massage", "Ongles"]) : eid === "evolve" ? pick(["Fauteuil 1", "Fauteuil 2"]) : eid === "sports" ? pick(["Terrain A", "Plateau muscu"]) : "Bassin",
+          room: eid === "clinic" ? pick(["Cabine 1", "Cabine 2"]) : eid === "institut" ? pick(["Hammam", "Cabine soins", "Salle massage", "Ongles"]) : eid === "men" ? pick(["Fauteuil 1", "Fauteuil 2"]) : eid === "sports" ? pick(["Terrain A", "Plateau muscu"]) : "Bassin",
           price_mad: svc.price_mad,
           notes: rnd() < 0.08 ? pick(["Première visite", "Peau sensible", "Vient avec une amie", "Rappeler la veille"]) : null,
           created_at: at(d - int(1, 10), "10:00"),
@@ -398,7 +398,7 @@ export function seed(): Record<string, Row[]> {
   }
   // Historique prestations des mois précédents (clinique / institut / barbier)
   // Mêmes proportions que les rendez-vous ci-dessus (≈ rendez-vous terminés par mois), pour des courbes régulières
-  for (const [eid, perMonth] of [["clinic", 66], ["institut", 138], ["evolve", 170], ["sports", 25], ["kids", 25]] as [EntityId, number][]) {
+  for (const [eid, perMonth] of [["clinic", 66], ["institut", 138], ["men", 170], ["sports", 25], ["kids", 25]] as [EntityId, number][]) {
     for (let m = 5; m >= 1; m--) {
       const n = Math.round(perMonth * (1 - m * 0.04) * (0.9 + rnd() * 0.2));
       for (let k = 0; k < n; k++) {
@@ -409,7 +409,7 @@ export function seed(): Record<string, Row[]> {
   }
   // Boutique
   for (let k = 0; k < 260; k++) {
-    const eid = pick(["sports", "sports", "power", "power", "institut", "evolve", "lady"] as EntityId[]);
+    const eid = pick(["sports", "sports", "power", "power", "institut", "men", "lady"] as EntityId[]);
     const prods = itemsOf(eid, "produit");
     if (!prods.length) continue;
     const p = pick(prods);
@@ -428,12 +428,12 @@ export function seed(): Record<string, Row[]> {
     power: ["Abonnement Power", "CrossTraining"],
     clinic: ["Épilation laser", "Injections", "Peeling", "Consultation"],
     institut: ["Rituel mariée", "Hammam", "Massage", "Soin du visage"],
-    evolve: ["Abonnement barbe", "Soin du visage homme"],
+    men: ["Abonnement barbe", "Soin du visage homme"],
   };
   const stages = ["nouveau", "nouveau", "contacte", "contacte", "essai", "offre", "gagne", "perdu"] as const;
   for (let k = 0; k < 64; k++) {
     const e = pick(ENTITIES);
-    const sex = e.id === "lady" || e.id === "institut" ? "F" : e.id === "evolve" || e.id === "power" ? "H" : rnd() < 0.5 ? "H" : "F";
+    const sex = e.id === "lady" || e.id === "institut" ? "F" : e.id === "men" || e.id === "power" ? "H" : rnd() < 0.5 ? "H" : "F";
     const last = pick(LAST);
     const first = e.id === "kids" ? (sex === "F" ? pick(KIDS_F) : pick(KIDS_H)) : sex === "F" ? pick(FIRST_F) : pick(FIRST_H);
     const created = int(1, 60);
@@ -533,7 +533,7 @@ export function seed(): Record<string, Row[]> {
       name: "Ramadan : horaires spéciaux",
       channel: "whatsapp",
       segment: { entity_ids: ["sports", "lady", "power"], statuses: ["client"], tags: [], expiring_days: null, inactive_days: null, sex: null },
-      message: "Bonjour {prenom} 👋 Pendant le Ramadan, Moov'Up est ouvert de 10h à 16h et de 21h à 01h. Bon entraînement !",
+      message: "Bonjour {prenom} 👋 Pendant le Ramadan, Gymora est ouvert de 10h à 16h et de 21h à 01h. Bon entraînement !",
       status: "envoyee",
       scheduled_at: null,
       sent_at: at(-40, "11:00"),
@@ -559,7 +559,7 @@ export function seed(): Record<string, Row[]> {
       name: "Offre laser printemps",
       channel: "sms",
       segment: { entity_ids: ["clinic", "institut"], statuses: ["client", "ancien"], tags: [], expiring_days: null, inactive_days: 60, sex: "F" },
-      message: "Anais Clinic : -20 % sur votre cure laser jusqu'au 30. Réservez au 05 28 00 00 00.",
+      message: "Gymora Spa : -20 % sur votre cure laser jusqu'au 30. Réservez au 05 28 00 00 00.",
       status: "brouillon",
       scheduled_at: null,
       sent_at: null,

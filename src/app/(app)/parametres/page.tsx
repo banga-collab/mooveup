@@ -23,7 +23,7 @@ function Section({ id, title, subtitle, icon, children }: { id: string; title: s
 function Toggle({ name, label, defaultChecked, hint }: { name: string; label: string; defaultChecked: boolean; hint?: string }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3.5 py-3 sm:col-span-2">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-0.5 size-4 accent-[#1a6d8e]" />
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-0.5 size-4 accent-[#7048e8]" />
       <span>
         <span className="block text-[13px] font-medium text-ink">{label}</span>
         {hint && <span className="block text-xs text-muted">{hint}</span>}

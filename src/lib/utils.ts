@@ -82,7 +82,7 @@ export function relative(d: string | Date) {
   return rtf.format(Math.round(diff / (30 * 86_400_000)), "month");
 }
 
-/** Clé AAAA-MM-JJ d'une date dans le fuseau d'Agadir */
+/** Clé AAAA-MM-JJ d'une date dans le fuseau local */
 const dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca" });
 export function dayKey(d: string | Date = new Date()) {
   return dayFmt.format(new Date(d));
@@ -115,17 +115,17 @@ export function addDays(d: Date, n: number) {
   return x;
 }
 
-/** Heure (0-23) actuelle à Agadir */
-export function agadirHour(d = new Date()) {
+/** Heure (0-23) actuelle en heure locale */
+export function localHour(d = new Date()) {
   const h = new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Africa/Casablanca" })
     .formatToParts(d)
     .find((p) => p.type === "hour")?.value;
   return Number(h ?? 12);
 }
 
-/** Décalage (en minutes) du fuseau d'Agadir à une date donnée */
+/** Décalage (en minutes) du fuseau local à une date donnée */
 const offsetFmt = new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Casablanca", timeZoneName: "longOffset" });
-export function agadirOffsetMin(d: Date = new Date()) {
+export function localOffsetMin(d: Date = new Date()) {
   const part =
     offsetFmt
       .formatToParts(d)
@@ -135,17 +135,17 @@ export function agadirOffsetMin(d: Date = new Date()) {
   return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] ?? 0));
 }
 
-/** "2026-11-17" + "18:00" saisis à Agadir → ISO UTC */
-export function agadirToIso(date: string, time: string) {
+/** "2026-11-17" + "18:00" saisis en heure locale → ISO UTC */
+export function localToIso(date: string, time: string) {
   const [h = "9", m = "00"] = (time || "09:00").split(":");
   const naive = new Date(`${date}T${h.padStart(2, "0")}:${m.padStart(2, "0").slice(0, 2)}:00Z`);
-  return new Date(naive.getTime() - agadirOffsetMin(naive) * 60000).toISOString();
+  return new Date(naive.getTime() - localOffsetMin(naive) * 60000).toISOString();
 }
 
-/** ISO UTC → { date, time } à Agadir */
-export function isoToAgadir(iso: string) {
+/** ISO UTC → { date, time } en heure locale */
+export function isoToLocal(iso: string) {
   const d = new Date(iso);
-  const local = new Date(d.getTime() + agadirOffsetMin(d) * 60000);
+  const local = new Date(d.getTime() + localOffsetMin(d) * 60000);
   return { date: local.toISOString().slice(0, 10), time: local.toISOString().slice(11, 16) };
 }
 
@@ -183,9 +183,9 @@ export const CONTACT_STATUS_LABEL: Record<ContactStatus, string> = { prospect: "
 
 export const STAGES: { id: LeadStage; label: string; tone: string }[] = [
   { id: "nouveau", label: "Nouveau", tone: "#64748b" },
-  { id: "contacte", label: "Contacté", tone: "#1a6d8e" },
+  { id: "contacte", label: "Contacté", tone: "#7048e8" },
   { id: "essai", label: "Séance d'essai / visite", tone: "#7c4dcc" },
-  { id: "offre", label: "Offre envoyée", tone: "#e8782a" },
+  { id: "offre", label: "Offre envoyée", tone: "#8cc61d" },
   { id: "gagne", label: "Gagné", tone: "#059669" },
   { id: "perdu", label: "Perdu", tone: "#dc2626" },
 ];

@@ -8,7 +8,7 @@ import { flash } from "@/lib/flash";
 import { DEFAULT_SETTINGS, type Settings } from "@/lib/settings";
 import { entity, type EntityId } from "@/lib/entities";
 import { BOOKABLE, bookingRef, cmiConfigured, computeSlots, publicDb } from "@/lib/access";
-import { addDaysKey, agadirToIso, dayKey, fmtDate, str } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, fmtDate, str } from "@/lib/utils";
 import type { Appointment, CatalogItem, Contact, Profile } from "@/lib/types";
 import type { DepositStatus, OnlineBooking } from "@/lib/types-access";
 import type { FormState } from "@/components/action-form";
@@ -46,8 +46,8 @@ async function slotsFor(item: CatalogItem, date: string) {
       .from("appointments")
       .select("starts_at, duration_min, staff_id, status")
       .eq("entity_id", item.entity_id)
-      .gte("starts_at", agadirToIso(date, "00:00"))
-      .lt("starts_at", agadirToIso(addDaysKey(date, 1), "00:00")),
+      .gte("starts_at", localToIso(date, "00:00"))
+      .lt("starts_at", localToIso(addDaysKey(date, 1), "00:00")),
   ]);
   const staffIds = ((staffRows ?? []) as Pick<Profile, "id" | "entity_ids">[]).filter((p) => p.entity_ids?.includes(item.entity_id)).map((p) => p.id);
   return computeSlots({
@@ -108,9 +108,9 @@ export async function createOnlineBooking(_state: FormState, fd: FormData): Prom
         full_name: fullName,
         phone,
         email,
-        sex: eid === "evolve" ? "H" : null,
+        sex: eid === "men" ? "H" : null,
         birth_date: null,
-        city: "Agadir",
+        city: "Casablanca",
         source: "site",
         tags: [],
         entity_ids: [eid],
@@ -126,7 +126,7 @@ export async function createOnlineBooking(_state: FormState, fd: FormData): Prom
     contact = created as Contact;
   }
 
-  const startsAt = agadirToIso(date!, time);
+  const startsAt = localToIso(date!, time);
   const { data: appt, error: apptError } = await db
     .from("appointments")
     .insert({

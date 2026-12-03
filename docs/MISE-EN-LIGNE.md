@@ -1,4 +1,4 @@
-# Mettre le Moov'Up CRM en ligne
+# Mettre le Gymora CRM en ligne
 
 Ce guide se suit dans l'ordre, sans connaissances techniques. Comptez environ **1 heure** pour la partie indispensable (étapes 1 à 6). WhatsApp et le paiement CMI (étapes 7 et 8) peuvent attendre : le CRM fonctionne sans eux.
 
@@ -12,7 +12,7 @@ Ce guide se suit dans l'ordre, sans connaissances techniques. Comptez environ **
 
 1. Allez sur **supabase.com** → *Start your project* → créez un compte (avec l'adresse e-mail de la société, pas une adresse personnelle).
 2. Cliquez sur **New project** :
-   - **Name** : `moovup-crm`
+   - **Name** : `gymora-crm`
    - **Database Password** : cliquez sur *Generate a password*, puis **notez-le dans un coffre-fort de mots de passe** (il ne sera plus affiché).
    - **Region** : **West EU (Paris)** — la plus proche du Maroc, et dans la même zone que le serveur Vercel (Paris).
    - Offre : *Free* pour commencer ; passez à *Pro* quand l'équipe utilise le CRM tous les jours (sauvegardes Supabase quotidiennes, pas de mise en pause).
@@ -53,8 +53,8 @@ Menu **Project Settings** (roue dentée) → **API** (ou *Data API* / *API Keys*
 La clé *service_role* donne accès à toute la base : elle ne doit **jamais** commencer par `NEXT_PUBLIC_` et ne doit être collée que dans Vercel.
 
 Dans **Authentication → URL Configuration**, mettez plus tard (après l'étape 5) :
-- *Site URL* : `https://crm.moovup.ma`
-- *Redirect URLs* : `https://crm.moovup.ma/**`
+- *Site URL* : `https://crm.gymora.app`
+- *Redirect URLs* : `https://crm.gymora.app/**`
 
 ## 5. Mettre le site en ligne (Vercel)
 
@@ -70,10 +70,10 @@ Dans **Authentication → URL Configuration**, mettez plus tard (après l'étape
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Étape 4 |
 | `SUPABASE_SERVICE_ROLE_KEY` | Étape 4 (secrète) |
 | `CRON_SECRET` | Une longue phrase aléatoire d'au moins 32 caractères (ex. générée par votre coffre-fort de mots de passe). Elle protège les tâches automatiques. |
-| `NEXT_PUBLIC_SITE_URL` | `https://crm.moovup.ma` (l'adresse finale, sans `/` à la fin) |
+| `NEXT_PUBLIC_SITE_URL` | `https://crm.gymora.app` (l'adresse finale, sans `/` à la fin) |
 
    **Ne mettez pas** `NEXT_PUBLIC_DEMO` : cette variable active les données fictives de démonstration.
-4. Cliquez sur **Deploy**. Après 2 à 3 minutes, Vercel affiche une adresse du type `moovup-crm.vercel.app`.
+4. Cliquez sur **Deploy**. Après 2 à 3 minutes, Vercel affiche une adresse du type `gymora-crm.vercel.app`.
 5. Après toute modification de variable : onglet **Deployments** → menu `⋯` du dernier déploiement → **Redeploy**.
 
 ### Tâches automatiques (déjà configurées dans `vercel.json`)
@@ -88,20 +88,20 @@ Vercel envoie automatiquement `CRON_SECRET` à ces adresses. Vous les voyez dans
 > **Offre gratuite Vercel (Hobby)** : les tâches ne peuvent tourner qu'**une fois par jour**, et le déploiement refuse la ligne « toutes les heures ». Deux solutions :
 > - passer à l'offre **Pro** (recommandé pour un usage professionnel) ;
 > - ou retirer la ligne `/api/cron` de `vercel.json` et créer un compte gratuit sur **cron-job.org** avec une tâche toutes les heures vers
->   `https://crm.moovup.ma/api/cron?secret=VOTRE_CRON_SECRET`.
+>   `https://crm.gymora.app/api/cron?secret=VOTRE_CRON_SECRET`.
 
-## 6. Nom de domaine (ex. crm.moovup.ma)
+## 6. Nom de domaine (ex. crm.gymora.app)
 
-1. Vercel → votre projet → **Settings → Domains** → saisissez `crm.moovup.ma` → *Add*.
+1. Vercel → votre projet → **Settings → Domains** → saisissez `crm.gymora.app` → *Add*.
 2. Vercel affiche un enregistrement à créer, en général :
    - Type **CNAME**, Nom **crm**, Valeur **cname.vercel-dns.com**
-3. Connectez-vous chez le gestionnaire du domaine `moovup.ma` (le registrar où le domaine a été acheté) → *Zone DNS* → ajoutez cet enregistrement.
+3. Connectez-vous chez le gestionnaire du domaine `gymora.app` (le registrar où le domaine a été acheté) → *Zone DNS* → ajoutez cet enregistrement.
 4. Après quelques minutes (parfois jusqu'à 24 h), Vercel affiche *Valid Configuration* et active le cadenas HTTPS tout seul.
-5. Vérifiez que `NEXT_PUBLIC_SITE_URL` vaut bien `https://crm.moovup.ma` (sinon corrigez et *Redeploy*), et mettez la même adresse dans Supabase (fin de l'étape 4).
+5. Vérifiez que `NEXT_PUBLIC_SITE_URL` vaut bien `https://crm.gymora.app` (sinon corrigez et *Redeploy*), et mettez la même adresse dans Supabase (fin de l'étape 4).
 
 ## 7. Premier compte = Direction
 
-1. Ouvrez `https://crm.moovup.ma/signup` et créez **votre** compte (le gérant).
+1. Ouvrez `https://crm.gymora.app/signup` et créez **votre** compte (le gérant).
 2. **Le tout premier compte créé devient automatiquement « Direction »** (accès à tout). Tous les comptes suivants arrivent en « staff » sans établissement.
 3. Les membres de l'équipe créent ensuite leur compte sur `/signup` ; vous leur donnez rôle et établissements dans **Équipe & droits**.
 4. Dans **Paramètres**, renseignez la raison sociale, l'ICE, le RC, l'IF, la patente et la TVA (mentions obligatoires des factures).
@@ -110,9 +110,9 @@ Vercel envoie automatiquement `CRON_SECRET` à ces adresses. Vous les voyez dans
 
 Sans cette étape, le CRM prépare les messages et l'équipe les envoie en un clic (liens wa.me). Avec, les rappels partent tout seuls.
 
-1. **Compte Meta Business** : sur **business.facebook.com**, créez le portefeuille « Groupe Moov'Up » et faites la **vérification de l'entreprise** (*Paramètres → Centre de sécurité*), avec les documents légaux (RC, ICE). Comptez quelques jours.
+1. **Compte Meta Business** : sur **business.facebook.com**, créez le portefeuille « Groupe Gymora » et faites la **vérification de l'entreprise** (*Paramètres → Centre de sécurité*), avec les documents légaux (RC, ICE). Comptez quelques jours.
 2. **Application** : sur **developers.facebook.com** → *My Apps* → *Create App* → type *Business* → ajoutez le produit **WhatsApp**.
-3. **Numéro** : *WhatsApp → API Setup* → *Add phone number*. Utilisez un numéro **qui n'est pas déjà utilisé dans l'application WhatsApp** (ou supprimez-le d'abord de l'application), vérifiez-le par SMS, et choisissez le nom affiché (ex. « Moov'Up »).
+3. **Numéro** : *WhatsApp → API Setup* → *Add phone number*. Utilisez un numéro **qui n'est pas déjà utilisé dans l'application WhatsApp** (ou supprimez-le d'abord de l'application), vérifiez-le par SMS, et choisissez le nom affiché (ex. « Gymora »).
 4. Notez le **Phone number ID** affiché sous le numéro (une suite de chiffres) → dans le CRM : **Paramètres → WhatsApp**, collez-le et cochez l'activation.
 5. **Token permanent** (le token « temporaire » expire en 24 h) :
    - business.facebook.com → *Paramètres → Utilisateurs → Utilisateurs système* → *Ajouter* (rôle Admin) ;
@@ -126,13 +126,13 @@ Sans cette étape, le CRM prépare les messages et l'équipe les envoie en un cl
 
 Sert à encaisser un acompte lors des réservations en ligne.
 
-1. **Contrat** : demandez à votre banque marocaine un contrat de *paiement en ligne (e-commerce) CMI*. Documents habituels : RC, ICE, statuts, RIB, adresse du site (`https://crm.moovup.ma`), conditions générales de vente et politique de remboursement visibles sur le site.
+1. **Contrat** : demandez à votre banque marocaine un contrat de *paiement en ligne (e-commerce) CMI*. Documents habituels : RC, ICE, statuts, RIB, adresse du site (`https://crm.gymora.app`), conditions générales de vente et politique de remboursement visibles sur le site.
 2. Le CMI vous remet :
    - le **Client ID** (identifiant marchand) → variable `CMI_CLIENT_ID` (ou Paramètres → Paiement CMI) ;
    - la **Store Key** (clé du magasin, secrète) → variable `CMI_STORE_KEY` ;
    - l'**adresse de la passerelle** de **test**, puis de **production** → variable `CMI_GATEWAY_URL`.
 3. Communiquez au CMI l'**URL de rappel** (callback, serveur à serveur) :
-   `https://crm.moovup.ma/api/cmi`
+   `https://crm.gymora.app/api/cmi`
    Les pages de retour client (succès / échec) sont envoyées automatiquement par le CRM à chaque paiement.
 4. Faites d'abord un paiement avec la passerelle de **test** et une carte de test du CMI, vérifiez que la réservation passe en « acompte payé », puis remplacez `CMI_GATEWAY_URL` par l'adresse de production et *Redeploy*.
 5. Dans **Paramètres → Paiement CMI**, cochez l'activation et le montant de l'acompte (Paramètres → Réservation).
@@ -151,7 +151,7 @@ Puis, dans **Paramètres → Sauvegarde** (`/parametres/sauvegarde`) :
 
 ### Restaurer une sauvegarde
 
-**Paramètres → Sauvegarde → Restaurer une sauvegarde** : choisissez un fichier `moovup-sauvegarde-AAAA-MM-JJ.json`, vérifiez l'aperçu (tables et nombre de lignes), cochez la confirmation et tapez `RESTAURER`. Les fiches ayant le même identifiant sont remplacées par celles du fichier, les autres sont ajoutées ; rien n'est supprimé. Les comptes de connexion ne font pas partie des sauvegardes : sur une base neuve, recréez d'abord les comptes de l'équipe, puis relancez la restauration.
+**Paramètres → Sauvegarde → Restaurer une sauvegarde** : choisissez un fichier `gymora-sauvegarde-AAAA-MM-JJ.json`, vérifiez l'aperçu (tables et nombre de lignes), cochez la confirmation et tapez `RESTAURER`. Les fiches ayant le même identifiant sont remplacées par celles du fichier, les autres sont ajoutées ; rien n'est supprimé. Les comptes de connexion ne font pas partie des sauvegardes : sur une base neuve, recréez d'abord les comptes de l'équipe, puis relancez la restauration.
 
 ---
 

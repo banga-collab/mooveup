@@ -38,7 +38,7 @@ export default async function CampaignPage({ params, searchParams }: { params: P
   const creator = author as Profile | null;
   const sent = c.status === "envoyee";
   const first = recipients[0];
-  const sample = personalize(c.message, first ? firstName(first.full_name) : "Salma", first?.entity_short ?? "Moov'Up");
+  const sample = personalize(c.message, first ? firstName(first.full_name) : "Salma", first?.entity_short ?? "Gymora");
   // Recherche dans les destinataires (nom, téléphone, e-mail) + établissement
   const q = (sp.q ?? "").trim();
   const recEntities = scope.allowed.filter((e) => recipients.some((r) => r.entity_id === e.id));
@@ -172,7 +172,7 @@ export default async function CampaignPage({ params, searchParams }: { params: P
           <Card>
             <CardHeader title="Message" subtitle="Aperçu pour le premier destinataire" />
             <div className="space-y-3 px-5 pb-5">
-              <MessageBubble channel={c.channel} text={sample} sender={first?.entity_short ?? "Moov'Up"} time={c.sent_at ? fmtTime(c.sent_at) : c.scheduled_at ? fmtTime(c.scheduled_at) : "10:30"} />
+              <MessageBubble channel={c.channel} text={sample} sender={first?.entity_short ?? "Gymora"} time={c.sent_at ? fmtTime(c.sent_at) : c.scheduled_at ? fmtTime(c.scheduled_at) : "10:30"} />
               <p className="whitespace-pre-wrap break-words rounded-lg bg-slate-50 px-3 py-2.5 font-mono text-xs text-slate-600">{c.message}</p>
             </div>
           </Card>

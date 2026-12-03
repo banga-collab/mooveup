@@ -78,7 +78,7 @@ export const en: Dict = {
   "acces.offline.nosnap": "No network and no card list saved on this device. Open this page once with an internet connection.",
   "acces.offline.noforce": "Override not possible without network: try again once the connection is back.",
   // Front desk tablet mode (/tablette)
-  "tablette.title": "Moov'Up front desk",
+  "tablette.title": "Gymora front desk",
   "tablette.all": "All locations",
   "tablette.scan": "Scan the card or type a name",
   "tablette.ready": "Ready to scan",

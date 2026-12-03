@@ -78,7 +78,7 @@ const fr = {
   "m.ref.copy": "Copier",
   "m.ref.copied": "Copié",
   "m.ref.count": "{n} filleul(s) parrainé(s)",
-  "m.ref.message": "Je te recommande le groupe Moov'Up à Agadir ! Donne mon code {code} à l'accueil. Réserve ici : {url}",
+  "m.ref.message": "Je te recommande le groupe Gymora ! Donne mon code {code} à l'accueil. Réserve ici : {url}",
   "m.gift.title": "Mes cartes cadeaux",
   "m.gift.none": "Aucune carte cadeau.",
   "m.gift.balance": "Solde",
@@ -114,7 +114,7 @@ const fr = {
   "m.review.none": "Vous n'avez pas encore donné d'avis.",
   "m.see": "Voir",
   "m.seeAll": "Tout voir",
-  "m.login.title": "Mon espace Moov'Up",
+  "m.login.title": "Mon espace Gymora",
   "m.login.subtitle": "Votre carte d'accès, vos rendez-vous et vos points, au même endroit.",
   "m.login.id": "E-mail ou téléphone",
   "m.login.password": "Mot de passe",
@@ -130,7 +130,7 @@ const fr = {
   "m.signup.name": "Nom et prénom",
   "m.signup.btn": "Créer mon espace",
   "m.signup.has": "Déjà un compte ?",
-  "m.signup.consent": "J'accepte que Moov'Up utilise mes coordonnées pour gérer mon espace et me contacter.",
+  "m.signup.consent": "J'accepte que Gymora utilise mes coordonnées pour gérer mon espace et me contacter.",
   "m.signup.check": "Vérifiez votre boîte e-mail",
   "m.signup.checkText": "Un lien de confirmation vient de vous être envoyé. Cliquez dessus pour ouvrir votre espace.",
   "m.wait.title": "Compte en attente",
@@ -213,7 +213,7 @@ const ar: Partial<Record<MKey, string>> = {
   "m.ref.copy": "نسخ",
   "m.ref.copied": "تم النسخ",
   "m.ref.count": "{n} أصدقاء مدعوون",
-  "m.ref.message": "أنصحك بمجموعة Moov'Up في أكادير! أعطِ رمزي {code} في الاستقبال. احجز هنا: {url}",
+  "m.ref.message": "أنصحك بمجموعة جيمورا! أعطِ رمزي {code} في الاستقبال. احجز هنا: {url}",
   "m.gift.title": "بطاقات الهدايا",
   "m.gift.none": "لا توجد بطاقة هدية.",
   "m.gift.balance": "الرصيد",
@@ -249,7 +249,7 @@ const ar: Partial<Record<MKey, string>> = {
   "m.review.none": "لم تقدم أي رأي بعد.",
   "m.see": "عرض",
   "m.seeAll": "عرض الكل",
-  "m.login.title": "فضائي Moov'Up",
+  "m.login.title": "فضائي جيمورا",
   "m.login.subtitle": "بطاقة الدخول، مواعيدك ونقاطك في مكان واحد.",
   "m.login.id": "البريد الإلكتروني أو الهاتف",
   "m.login.password": "كلمة المرور",
@@ -265,7 +265,7 @@ const ar: Partial<Record<MKey, string>> = {
   "m.signup.name": "الاسم الكامل",
   "m.signup.btn": "إنشاء فضائي",
   "m.signup.has": "لديك حساب؟",
-  "m.signup.consent": "أوافق على استعمال Moov'Up لمعلوماتي لتسيير فضائي والتواصل معي.",
+  "m.signup.consent": "أوافق على استعمال جيمورا لمعلوماتي لتسيير فضائي والتواصل معي.",
   "m.signup.check": "تحقق من بريدك الإلكتروني",
   "m.signup.checkText": "أرسلنا لك رابط التأكيد. اضغط عليه لفتح فضائك.",
   "m.wait.title": "الحساب في الانتظار",
@@ -279,13 +279,13 @@ export function mt(lang: Lang, key: MKey, vars?: Record<string, string | number>
   return s;
 }
 
-/** Date au format de la langue (fuseau d'Agadir) */
+/** Date au format de la langue (fuseau local) */
 export function mDate(lang: Lang, d: string | Date, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) {
   const date = typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T12:00:00Z`) : new Date(d);
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-MA" : "fr-FR", { timeZone: "Africa/Casablanca", ...opts }).format(date);
 }
 
-/** Heure « 14:30 » (fuseau d'Agadir) */
+/** Heure « 14:30 » (fuseau local) */
 export function mTime(d: string | Date) {
   return new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Casablanca" }).format(new Date(d));
 }

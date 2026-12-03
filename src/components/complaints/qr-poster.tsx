@@ -11,7 +11,7 @@ export function QrPoster({ ent, zone, svg, url }: { ent: Entity; zone: string | 
       <div className="flex flex-1 flex-col items-center px-[8cqw] pb-[6cqw] pt-[6cqw] text-center">
         <div className="flex w-full items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Moov'Up" className="h-auto w-[30cqw]" />
+          <img src="/logo.png" alt="Gymora" className="h-auto w-[30cqw]" />
           <span className="inline-flex items-center gap-[1.5cqw] text-[3.4cqw] font-medium text-slate-600">
             <span className="size-[2.4cqw] rounded-full" style={{ background: ent.color }} />
             {ent.short}

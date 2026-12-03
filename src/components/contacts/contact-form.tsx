@@ -90,9 +90,9 @@ export function ContactForm({
             </Select>
           </Field>
           <Field label="Ville">
-            <Input name="city" defaultValue={contact?.city ?? "Agadir"} list="contact-cities" />
+            <Input name="city" defaultValue={contact?.city ?? "Casablanca"} list="contact-cities" />
             <datalist id="contact-cities">
-              {["Agadir", "Inezgane", "Aourir", "Dcheira", "Tikiouine", "Anza", "Ait Melloul", "Taghazout"].map((c) => (
+              {["Casablanca", "Mohammedia", "Bouskoura", "Dar Bouazza", "Aïn Sebaâ", "Sidi Maârouf", "Ain Diab", "Tit Mellil"].map((c) => (
                 <option key={c} value={c} />
               ))}
             </datalist>
@@ -132,7 +132,7 @@ export function ContactForm({
         </fieldset>
 
         {showGuardian ? (
-          <Field label="Nom du parent" hint="Pour les enfants inscrits à Moov'Up Kids" className="mt-4 sm:max-w-sm">
+          <Field label="Nom du parent" hint="Pour les enfants inscrits à Gymora Kids" className="mt-4 sm:max-w-sm">
             <Input name="guardian_name" defaultValue={contact?.guardian_name ?? ""} placeholder="Ex. : Nadia Alaoui" />
           </Field>
         ) : (

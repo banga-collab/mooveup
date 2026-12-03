@@ -2,7 +2,7 @@ import type { Scope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId } from "@/lib/data";
 import { entity, isEntityId, type EntityId } from "@/lib/entities";
-import { PAY_LABEL, SALE_STATUS_LABEL, addDaysKey, agadirToIso, dayKey, mad } from "@/lib/utils";
+import { PAY_LABEL, SALE_STATUS_LABEL, addDaysKey, localToIso, dayKey, mad } from "@/lib/utils";
 import type { Contact, PayMethod, Profile, Sale, SaleItem, SaleStatus } from "@/lib/types";
 import { matchesQuery } from "@/components/data-table/match";
 import { getSettings } from "@/lib/settings";
@@ -17,7 +17,7 @@ const MODES: PayMethod[] = ["especes", "carte", "virement", "cheque", "en_ligne"
 const PERIODS: SalesPeriod[] = ["today", "7j", "30j", "mois", "prev", "annee", "perso"];
 const isDay = (s: string | undefined) => !!s && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
-/** Bornes d'une période prédéfinie (fuseau d'Agadir) */
+/** Bornes d'une période prédéfinie (fuseau local) */
 export function periodRange(p: Exclude<SalesPeriod, "perso">, today = dayKey()) {
   const monthStart = `${today.slice(0, 8)}01`;
   switch (p) {
@@ -93,8 +93,8 @@ export async function loadSales(scope: Scope, f: SalesFilters) {
     .from("sales")
     .select("*")
     .in("entity_id", ids)
-    .gte("sold_at", agadirToIso(f.du, "00:00"))
-    .lt("sold_at", agadirToIso(addDaysKey(f.au, 1), "00:00"));
+    .gte("sold_at", localToIso(f.du, "00:00"))
+    .lt("sold_at", localToIso(addDaysKey(f.au, 1), "00:00"));
   // « impayée » regroupe aussi les ventes partielles (reste à encaisser)
   if (f.statut === "impayee") query = query.in("status", ["impayee", "partielle"]);
   else if (f.statut) query = query.eq("status", f.statut);

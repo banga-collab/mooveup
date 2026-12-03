@@ -2,8 +2,8 @@ import type { ExportFormat, ExportTableInput } from "./types";
 
 /*
  * Côté navigateur : `exportTable({ title, columns, rows, filters, format })`.
- * Les fichiers sont construits par la route `/api/export` (en-tête Moov'Up, auteur et
- * heure d'Agadir fournis par le serveur, export tracé dans le journal).
+ * Les fichiers sont construits par la route `/api/export` (en-tête Gymora, auteur et
+ * heure locale fournis par le serveur, export tracé dans le journal).
  *  - xlsx / csv : téléchargement direct ;
  *  - pdf : nouvel onglet imprimable (impression automatique → « Enregistrer au format PDF »).
  * À appeler directement dans un gestionnaire de clic (sinon le bloqueur de fenêtres peut intervenir).
@@ -53,7 +53,7 @@ function fileNameFrom(disposition: string | null, fallback: string) {
   return disposition.match(/filename="([^"]+)"/i)?.[1] ?? fallback;
 }
 
-/** Exporte un tableau (vue filtrée, colonnes visibles) avec l'en-tête Moov'Up */
+/** Exporte un tableau (vue filtrée, colonnes visibles) avec l'en-tête Gymora */
 export async function exportTable(input: ExportTableInput): Promise<void> {
   if (input.format === "pdf") {
     postToNewTab(EXPORT_ENDPOINT, input);

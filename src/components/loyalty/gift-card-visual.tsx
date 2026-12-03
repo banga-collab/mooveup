@@ -4,14 +4,14 @@ import { fmtDate, mad } from "@/lib/utils";
 
 /** Carte cadeau imprimable, sobre (format carte de visite agrandi) */
 export function GiftCardVisual({ card }: { card: GiftCard }) {
-  const valid = card.entity_ids.length ? card.entity_ids.map((id) => entity(id)?.short).filter(Boolean).join(" · ") : "Les 7 établissements Moov'Up";
+  const valid = card.entity_ids.length ? card.entity_ids.map((id) => entity(id)?.short).filter(Boolean).join(" · ") : "Les 7 établissements Gymora";
   return (
     <div className="mx-auto aspect-[1.6/1] w-full max-w-md rounded-xl border border-line bg-white p-6 print:max-w-[12cm] print:border-slate-400">
       <div className="flex h-full flex-col justify-between">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">Carte cadeau</p>
-            <p className="mt-1 text-sm font-semibold text-ink">Groupe Moov&apos;Up · Agadir</p>
+            <p className="mt-1 text-sm font-semibold text-ink">Groupe Gymora</p>
           </div>
           <p className="text-2xl font-semibold tabular-nums tracking-tight text-ink">{mad(card.amount_mad)}</p>
         </div>

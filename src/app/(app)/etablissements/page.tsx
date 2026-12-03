@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { monthKey } from "@/lib/data";
 import { KIND_LABEL, type EntityKind } from "@/lib/entities";
 import type { Appointment, Contact, Lead, Sale, Subscription } from "@/lib/types";
-import { addDaysKey, agadirToIso, dayKey, mad, madShort } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, mad, madShort } from "@/lib/utils";
 import { setScope } from "../scope-actions";
 import { SolidTile } from "@/components/stat-tile";
 import { Badge, Card, LinkButton, PageHeader, tableClass } from "@/components/ui";
@@ -40,10 +40,10 @@ export default async function EntitiesPage({ searchParams }: { searchParams: Pro
   const month = monthKey(new Date());
 
   const [{ data: salesRaw }, { data: contactsRaw }, { data: subsRaw }, { data: apptRaw }, { data: leadsRaw }] = await Promise.all([
-    supabase.from("sales").select("*").in("entity_id", ids).gte("sold_at", agadirToIso(`${month}-01`, "00:00")),
+    supabase.from("sales").select("*").in("entity_id", ids).gte("sold_at", localToIso(`${month}-01`, "00:00")),
     supabase.from("contacts").select("*").overlaps("entity_ids", ids).eq("status", "client"),
     supabase.from("subscriptions").select("*").in("entity_id", ids).eq("status", "actif"),
-    supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", agadirToIso(today, "00:00")).lt("starts_at", agadirToIso(addDaysKey(today, 1), "00:00")),
+    supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", localToIso(today, "00:00")).lt("starts_at", localToIso(addDaysKey(today, 1), "00:00")),
     supabase.from("leads").select("*").in("entity_id", ids).in("stage", ["nouveau", "contacte", "essai", "offre"]),
   ]);
   const sales = ((salesRaw ?? []) as Sale[]).filter((s) => s.status !== "remboursee");
@@ -88,7 +88,7 @@ export default async function EntitiesPage({ searchParams }: { searchParams: Pro
     <div className="space-y-5">
       <PageHeader
         title="Établissements"
-        subtitle={`Le groupe Moov'Up à Agadir · ${scope.allowed.length} établissement${scope.allowed.length > 1 ? "s" : ""}`}
+        subtitle={`Le groupe Gymora · ${scope.allowed.length} établissement${scope.allowed.length > 1 ? "s" : ""}`}
         actions={
           isDirection ? (
             <LinkButton href="/etablissements/nouveau" variant="brand">

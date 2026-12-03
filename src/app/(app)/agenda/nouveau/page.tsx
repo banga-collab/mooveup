@@ -10,7 +10,7 @@ import { loadAppointmentFormData } from "@/components/agenda/form-data";
 
 export const metadata = { title: "Nouveau rendez-vous" };
 
-/** Prochaine demi-heure à Agadir (entre 08:00 et 20:30) */
+/** Prochaine demi-heure en heure locale (entre 08:00 et 20:30) */
 function nextSlot() {
   const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Africa/Casablanca" }).format(new Date());
   let m = Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));

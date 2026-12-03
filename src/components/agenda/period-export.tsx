@@ -18,7 +18,7 @@ const COLUMNS: ExportColumn[] = [
   { key: "prix", label: "Prix", kind: "money" },
 ];
 
-/** Export (Excel / PDF / CSV, en-tête Moov'Up) des rendez-vous d'une période */
+/** Export (Excel / PDF / CSV, en-tête Gymora) des rendez-vous d'une période */
 export function PeriodExport({ title, rows, filters, totals }: { title: string; rows: ExportRow[]; filters: ExportFilter[]; totals: ExportRow }) {
   return (
     <ExportMenu

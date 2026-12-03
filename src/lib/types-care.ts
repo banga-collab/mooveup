@@ -1,5 +1,5 @@
 /**
- * Dossiers clinique / institut / barbier et Moov'Up Kids.
+ * Dossiers clinique / institut / barbier et Gymora Kids.
  * Types, libellés, modèles de consentement et règles d'accès.
  */
 import type { EntityId } from "./entities";
@@ -8,7 +8,7 @@ import type { Profile } from "./types";
 /* ---------- Accès ---------- */
 
 /** Établissements qui tiennent un dossier de soins */
-export const CARE_ENTITIES: EntityId[] = ["clinic", "institut", "evolve"];
+export const CARE_ENTITIES: EntityId[] = ["clinic", "institut", "men"];
 /** Établissements dont l'équipe peut voir les données médicales */
 export const MEDICAL_ENTITIES: EntityId[] = ["clinic", "institut"];
 
@@ -192,7 +192,7 @@ export type CarePhoto = {
   created_at: string;
 };
 
-/* ---------- Moov'Up Kids ---------- */
+/* ---------- Gymora Kids ---------- */
 
 export type KidsGroup = {
   id: string;

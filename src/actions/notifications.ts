@@ -2,7 +2,7 @@
 
 import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { addDaysKey, agadirToIso, dayKey, mad } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, mad } from "@/lib/utils";
 import { DEFAULT_ALERT_QTY, type StockSetting } from "@/lib/types-ops";
 import type { Appointment, CatalogItem, Contact, Lead, Sale, Subscription, Task } from "@/lib/types";
 import type { CashSession } from "@/lib/types-finance";
@@ -43,7 +43,7 @@ export async function getNotifications(): Promise<AppNotification[]> {
   const old = new Date(Date.now() - 30 * 86_400_000).toISOString();
 
   const [appts, items, settings, cash, subs, unpaid, reviews, tasks, bookings, leads, complaints] = await Promise.all([
-    supabase.from("appointments").select("*").in("entity_id", ids).eq("status", "prevu").gte("starts_at", agadirToIso(tomorrow, "00:00")).lt("starts_at", agadirToIso(addDaysKey(tomorrow, 1), "00:00")),
+    supabase.from("appointments").select("*").in("entity_id", ids).eq("status", "prevu").gte("starts_at", localToIso(tomorrow, "00:00")).lt("starts_at", localToIso(addDaysKey(tomorrow, 1), "00:00")),
     desk ? supabase.from("catalog_items").select("*").in("entity_id", ids).eq("kind", "produit").eq("active", true) : none,
     desk ? supabase.from("stock_settings").select("*").in("entity_id", ids) : none,
     desk ? supabase.from("cash_sessions").select("*").in("entity_id", ids).eq("day", today).eq("status", "cloturee") : none,

@@ -59,7 +59,7 @@ export function CompanyForm({
           <Input name="ice" inputMode="numeric" defaultValue={company?.ice ?? ""} placeholder="001234567000089" className="tabular-nums" />
         </Field>
         <Field label="Adresse">
-          <Input name="address" defaultValue={company?.address ?? ""} placeholder="Boulevard…, Agadir" />
+          <Input name="address" defaultValue={company?.address ?? ""} placeholder="Boulevard…, Casablanca" />
         </Field>
       </div>
 

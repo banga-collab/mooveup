@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moov'Up CRM : coquille de l'application (vues enregistrées, notifications lues)
+-- Gymora CRM : coquille de l'application (vues enregistrées, notifications lues)
 -- À exécuter après schema.sql
 -- =====================================================================
 

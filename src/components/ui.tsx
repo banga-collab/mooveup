@@ -4,9 +4,9 @@ import { ChevronDown } from "lucide-react";
 import { cn, initials } from "@/lib/utils";
 
 /*
- * Système de design minimaliste Moov'Up :
+ * Système de design minimaliste Gymora :
  * fond gris très clair, surfaces blanches, bordures fines, une seule couleur
- * d'action (bleu Moov'Up), l'orange réservé à l'action principale (Encaisser).
+ * d'action (violet Gymora), le citron vert réservé à l'action principale (Encaisser).
  */
 
 /* ---------- Boutons ---------- */

@@ -1,7 +1,7 @@
 import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId } from "@/lib/data";
-import { addDaysKey, agadirToIso, dayKey } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey } from "@/lib/utils";
 import type { Appointment, CatalogItem, Contact, Profile, Sale } from "@/lib/types";
 import type { CashSession } from "@/lib/types-finance";
 import { DEFAULT_ALERT_QTY, type StockSetting } from "@/lib/types-ops";
@@ -26,8 +26,8 @@ export default async function CaissePage({ searchParams }: { searchParams: Promi
       .from("sales")
       .select("*")
       .in("entity_id", allowedIds)
-      .gte("sold_at", agadirToIso(today, "00:00"))
-      .lt("sold_at", agadirToIso(addDaysKey(today, 1), "00:00")),
+      .gte("sold_at", localToIso(today, "00:00"))
+      .lt("sold_at", localToIso(addDaysKey(today, 1), "00:00")),
     supabase.from("stock_settings").select("*").in("entity_id", allowedIds),
     supabase.from("cash_sessions").select("*").in("entity_id", allowedIds).eq("day", today),
     supabase.from("cash_sessions").select("*").in("entity_id", allowedIds).eq("status", "cloturee").gte("day", addDaysKey(today, -14)).order("day", { ascending: false }),

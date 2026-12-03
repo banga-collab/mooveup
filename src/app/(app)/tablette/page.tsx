@@ -4,7 +4,7 @@ import { byId, getTeam } from "@/lib/data";
 import { entity } from "@/lib/entities";
 import { getLang } from "@/lib/i18n";
 import { LangProvider } from "@/lib/i18n/client";
-import { agadirToIso, dayKey } from "@/lib/utils";
+import { localToIso, dayKey } from "@/lib/utils";
 import type { Appointment, Contact } from "@/lib/types";
 import type { Checkin } from "@/lib/types-access";
 import { TabletShell, type TabletAppt, type TabletEntry } from "@/components/tablet/tablet-shell";
@@ -21,8 +21,8 @@ export default async function TabletPage() {
 
   const today = dayKey();
   const [{ data: rows }, { data: apptRows }, team] = await Promise.all([
-    supabase.from("checkins").select("*").in("entity_id", deskIds).gte("created_at", agadirToIso(today, "00:00")).order("created_at", { ascending: false }).limit(60),
-    supabase.from("appointments").select("*").in("entity_id", deskIds).gte("starts_at", agadirToIso(today, "00:00")).lt("starts_at", agadirToIso(today, "23:59")).order("starts_at"),
+    supabase.from("checkins").select("*").in("entity_id", deskIds).gte("created_at", localToIso(today, "00:00")).order("created_at", { ascending: false }).limit(60),
+    supabase.from("appointments").select("*").in("entity_id", deskIds).gte("starts_at", localToIso(today, "00:00")).lt("starts_at", localToIso(today, "23:59")).order("starts_at"),
     getTeam(scope),
   ]);
   const checkins = (rows ?? []) as Checkin[];

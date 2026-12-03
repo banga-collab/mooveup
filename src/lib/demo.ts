@@ -13,18 +13,18 @@ export const DEMO_RECEPTION = "00000000-0000-4000-8000-000000000003";
 
 /** Comptes de démonstration (données fictives, mode démo uniquement) */
 export const DEMO_ACCOUNTS = [
-  { email: "direction@moovup.ma", password: "direction2026", userId: DEMO_DIRECTION, label: "Direction", name: "Yassine Moov'Up", space: "Direction · tous les établissements" },
-  { email: "lady@moovup.ma", password: "manager2026", userId: DEMO_MANAGER, label: "Manager", name: "Houda Bennis", space: "Manager · Lady Moov'Up & Kids" },
-  { email: "accueil.anais@moovup.ma", password: "accueil2026", userId: DEMO_RECEPTION, label: "Réception", name: "Meryem Ait Ali", space: "Réception · Anais Clinic & Institut" },
+  { email: "direction@gymora.app", password: "direction2026", userId: DEMO_DIRECTION, label: "Direction", name: "Yassine Alaoui", space: "Direction · tous les établissements" },
+  { email: "lady@gymora.app", password: "manager2026", userId: DEMO_MANAGER, label: "Manager", name: "Houda Bennis", space: "Manager · Gymora Lady & Kids" },
+  { email: "accueil.spa@gymora.app", password: "accueil2026", userId: DEMO_RECEPTION, label: "Réception", name: "Meryem Ait Ali", space: "Réception · Gymora Spa & Beauty" },
 ];
 
 type Row = Record<string, any>;
 export type DB = Record<string, Row[]>;
 
-const g = globalThis as unknown as { __moovupCrmV6?: DB };
+const g = globalThis as unknown as { __gymoraCrmV6?: DB };
 export function demoDb(): DB {
-  if (!g.__moovupCrmV6) g.__moovupCrmV6 = seed();
-  return g.__moovupCrmV6;
+  if (!g.__gymoraCrmV6) g.__gymoraCrmV6 = seed();
+  return g.__gymoraCrmV6;
 }
 
 /* ---------- Faux constructeur de requêtes ---------- */
@@ -169,7 +169,7 @@ export function demoClient(userId: string | null) {
   return {
     from: (table: string) => new Query(table),
     auth: {
-      getUser: async () => ({ data: { user: userId ? { id: userId, email: "demo@moovup.ma" } : null }, error: null }),
+      getUser: async () => ({ data: { user: userId ? { id: userId, email: "demo@gymora.app" } : null }, error: null }),
       signOut: async () => ({ error: null }),
       signInWithPassword: async () => ({ error: null }),
       signUp: async () => ({ data: { session: {} }, error: null }),

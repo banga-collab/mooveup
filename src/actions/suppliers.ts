@@ -120,7 +120,7 @@ export async function createSupplierFromName(name: string) {
     const cats = [...new Set(rows.map((x) => x.category))];
     const { data } = await supabase
       .from("suppliers")
-      .insert({ name: clean, contact_name: null, phone: null, email: null, city: "Agadir", entity_ids: ents, product_ids: [], notes: null, categories: cats, documents: [], active: true })
+      .insert({ name: clean, contact_name: null, phone: null, email: null, city: "Casablanca", entity_ids: ents, product_ids: [], notes: null, categories: cats, documents: [], active: true })
       .select()
       .single();
     sup = data as SupplierFull | null;

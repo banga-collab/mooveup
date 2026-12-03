@@ -32,7 +32,7 @@ export type SnapMember = {
 export type AccessSnapshot = {
   /** Date de téléchargement (ISO) */
   at: string;
-  /** Jour de calcul des droits (AAAA-MM-JJ, Agadir) */
+  /** Jour de calcul des droits (AAAA-MM-JJ, Casablanca) */
   day: string;
   desk: string;
   ids: EntityId[];

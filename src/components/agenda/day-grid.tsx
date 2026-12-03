@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useOptimistic, useRef, useState, useTransition, type PointerEvent as RPointerEvent } from "react";
 import { DoorOpen, Plus, Repeat, UserRound } from "lucide-react";
 import { entity } from "@/lib/entities";
-import { APPT_STATUS_LABEL, agadirToIso, cn, dayKey, fmtTime } from "@/lib/utils";
+import { APPT_STATUS_LABEL, localToIso, cn, dayKey, fmtTime } from "@/lib/utils";
 import type { SeriesAppointment } from "@/lib/types-agenda";
 import { moveAppointment, restoreAppointment } from "@/actions/agenda-plus";
 import { Avatar } from "@/components/ui";
@@ -170,7 +170,7 @@ export function TimeGrid({
   /** Enregistre un déplacement : optimiste + annulation */
   const commit = (a: GridAppt, col: GridColumn, start: number, dur: number) => {
     const staffId = mode === "day" ? col.staffId : a.staff_id;
-    const startsAt = agadirToIso(col.date, hhmm(start));
+    const startsAt = localToIso(col.date, hhmm(start));
     if (startsAt === a.starts_at && staffId === a.staff_id && dur === a.duration_min) return;
     const prev: Patch = { id: a.id, starts_at: a.starts_at, staff_id: a.staff_id, duration_min: a.duration_min };
     startTransition(async () => {
@@ -571,7 +571,7 @@ export function TimeGrid({
                           height: h,
                           insetInlineStart: `calc(${(lane / shown) * 100}% + 3px)`,
                           width: `calc(${100 / shown}% - 6px)`,
-                          borderInlineStartColor: e?.color ?? "#1a6d8e",
+                          borderInlineStartColor: e?.color ?? "#7048e8",
                           ...(done || !e ? {} : { background: e.soft }),
                         }}
                         data-appt

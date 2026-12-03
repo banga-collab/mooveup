@@ -18,7 +18,7 @@ import { matchesQuery } from "@/lib/search-match";
 import { ContactLink } from "@/components/quick-view/contact-link";
 import { NoResults, ResultCount, clearHref, hasFilters, sortRows } from "@/components/reports/list-kit";
 
-export const metadata = { title: "Moov'Up Kids" };
+export const metadata = { title: "Gymora Kids" };
 
 type View = "presences" | "groupes" | "familles" | "anniversaires";
 const VIEWS: View[] = ["presences", "groupes", "familles", "anniversaires"];
@@ -31,12 +31,12 @@ export default async function KidsPage({ searchParams }: { searchParams: Promise
     const hidden = scope.allowed.some((e) => e.id === "kids");
     return (
       <div>
-        <PageHeader title="Moov'Up Kids" />
+        <PageHeader title="Gymora Kids" />
         <Card>
           <Empty
             icon={<Baby />}
-            title={hidden ? "Moov'Up Kids est masqué par le filtre" : "Moov'Up Kids n'est pas dans votre périmètre"}
-            text={hidden ? "Choisissez « Moov'Up Kids » ou « Tous » dans le sélecteur d'établissement en haut de l'écran." : "Demandez l'accès à la direction si vous travaillez avec les enfants."}
+            title={hidden ? "Gymora Kids est masqué par le filtre" : "Gymora Kids n'est pas dans votre périmètre"}
+            text={hidden ? "Choisissez « Gymora Kids » ou « Tous » dans le sélecteur d'établissement en haut de l'écran." : "Demandez l'accès à la direction si vous travaillez avec les enfants."}
           />
         </Card>
       </div>
@@ -322,7 +322,7 @@ export default async function KidsPage({ searchParams }: { searchParams: Promise
       {familyList.length ? (
         <ul className="divide-y divide-line border-t border-line">
           {familyList.map((f) => {
-            const wa = waLink(f.phone, `Bonjour ${f.name.split(" ")[0]}, ici l'équipe Moov'Up Kids.`);
+            const wa = waLink(f.phone, `Bonjour ${f.name.split(" ")[0]}, ici l'équipe Gymora Kids.`);
             return (
               <li key={f.key} className="flex flex-wrap items-center gap-3 px-5 py-3">
                 <div className="min-w-0 flex-1">
@@ -372,7 +372,7 @@ export default async function KidsPage({ searchParams }: { searchParams: Promise
             const passed = dKey < today;
             const turning = (age(c.birth_date) ?? 0) + (passed || dKey === today ? 0 : 1);
             const parent = mainParent(c, childByContact.get(c.id));
-            const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, toute l'équipe Moov'Up Kids souhaite un très joyeux anniversaire à ${c.full_name.split(" ")[0]} pour ses ${turning} ans !`);
+            const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, toute l'équipe Gymora Kids souhaite un très joyeux anniversaire à ${c.full_name.split(" ")[0]} pour ses ${turning} ans !`);
             const g = groupsOfKid(c.id)[0];
             return (
               <li key={c.id} className={cn("flex flex-wrap items-center gap-3 px-5 py-3", passed && "opacity-60")}>
@@ -409,7 +409,7 @@ export default async function KidsPage({ searchParams }: { searchParams: Promise
   return (
     <div>
       <PageHeader
-        title="Moov'Up Kids"
+        title="Gymora Kids"
         subtitle="Groupes, appel du jour, familles et anniversaires"
         actions={
           canManage ? (

@@ -1,7 +1,7 @@
-# Moov'Up CRM — brief V2 (commun à tous les agents)
+# Gymora CRM — brief V2 (commun à tous les agents)
 
-Projet : `C:\Users\Guest 1\Documents\MoovUp-CRM` — Next.js 15.5 App Router, React 19, TypeScript strict, Tailwind v4, Supabase, lucide-react, recharts 3. Pas de nouveau package npm.
-CRM du **groupe Moov'Up (Agadir)**, 7 établissements (`src/lib/entities.ts`) : Moov'Up Sports, Lady Moov'Up, Moov'Up Kids, Power Gym (sport) ; Anais Beauty Clinic (médecine esthétique) ; Anais Institut (beauté/hammam) ; Evolve Hommes (barbier). Utilisateurs = l'équipe (rôles `direction | manager | reception | staff`).
+Projet : `C:\Users\Guest 1\Documents\Gymora-CRM` — Next.js 15.5 App Router, React 19, TypeScript strict, Tailwind v4, Supabase, lucide-react, recharts 3. Pas de nouveau package npm.
+CRM du **groupe Gymora**, 7 établissements (`src/lib/entities.ts`) : Gymora Centre, Gymora Lady, Gymora Kids, Gymora Power (sport) ; Gymora Spa (médecine esthétique) ; Gymora Beauty (beauté/hammam) ; Gymora Men (barbier). Utilisateurs = l'équipe (rôles `direction | manager | reception | staff`).
 
 ## PRIORITÉ ABSOLUE DE L'UTILISATEUR : UI/UX « très très utile, minimaliste, très bon »
 Le design vient d'être refait en **minimaliste**. Respecte-le strictement :
@@ -21,9 +21,9 @@ Le design vient d'être refait en **minimaliste**. Respecte-le strictement :
 ## Règles techniques
 1. **Périmètre** : `.in("entity_id", scope.ids)` ; contacts : `.overlaps("entity_ids", scope.ids)`. À l'insertion, refuser un `entity_id` hors `scope.allowed`.
 2. **Faux client démo** : select(cols,{count,head}), insert, update, delete, upsert, eq, neq, in, gte, gt, lt, lte, ilike, is, not, or("a.ilike.%x%,b.ilike.%x%"), contains, overlaps, order, limit, single, maybeSingle. **Pas de jointures** : charger séparément + `byId`. Une table inconnue renvoie `[]` (elle est créée à la 1re insertion).
-3. **Tes tables** : types dans `src/lib/types-<module>.ts` ; SQL (create table + RLS avec `can_see_entity(entity_id)` / `my_role()` / `is_direction()` déjà définies) dans `supabase/<module>.sql` ; données de démo réalistes dans `src/lib/seed/<module>.ts` (fonction déjà branchée, reçoit `db` en lecture et des helpers `uid, rnd, pick, int, day, at` ; renvoie `{ ta_table: rows }`). Le cache démo est sur `globalThis.__moovupCrmV2` : **ne touche pas `demo.ts`** ; le serveur sera relancé à la fin.
+3. **Tes tables** : types dans `src/lib/types-<module>.ts` ; SQL (create table + RLS avec `can_see_entity(entity_id)` / `my_role()` / `is_direction()` déjà définies) dans `supabase/<module>.sql` ; données de démo réalistes dans `src/lib/seed/<module>.ts` (fonction déjà branchée, reçoit `db` en lecture et des helpers `uid, rnd, pick, int, day, at` ; renvoie `{ ta_table: rows }`). Le cache démo est sur `globalThis.__gymoraCrmV2` : **ne touche pas `demo.ts`** ; le serveur sera relancé à la fin.
 4. Server actions dans `src/actions/<module>.ts` ("use server"), `(state: FormState, formData) => Promise<FormState>` pour `ActionForm`. Ajoute une ligne `activities` sur la fiche client pour les événements importants.
-5. Dates : fuseau Africa/Casablanca via utils (`dayKey`, `agadirToIso`, `isoToAgadir`, `addDaysKey`, `daysUntil`).
+5. Dates : fuseau Africa/Casablanca via utils (`dayKey`, `localToIso`, `isoToLocal`, `addDaysKey`, `daysUntil`).
 6. Rôles : pages de gestion protégées (`requireManager()` / `requireDirection()` selon `nav.ts`).
 7. **Propriété des fichiers** : ne crée/modifie QUE les fichiers de ta mission. Besoin d'un helper ? mets-le dans tes fichiers.
 8. Vérification : `npx tsc --noEmit` + `npx eslint <tes fichiers>` propres. **Ne lance ni `next dev` ni `next build`.** Si un serveur répond sur `http://localhost:3200`, tu peux `curl -s -b "demo_user=00000000-0000-4000-8000-000000000001" http://localhost:3200/<route>` (direction ; `...0002` manager lady+kids ; `...0003` réception clinic+institut ; cookie `scope=<id>` pour un établissement).

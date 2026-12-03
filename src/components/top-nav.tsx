@@ -60,7 +60,7 @@ export function TopNav({
       {/* Ligne 1 : logo, rubriques, outils */}
       <div className="mx-auto flex h-14 max-w-[1280px] items-center gap-4 px-6 xl:gap-6 xl:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label={t("nav.home")}>
-          <Image src="/logo.png" alt="Moov'Up" width={473} height={136} priority className="h-auto max-h-8 w-auto max-w-[104px] object-contain" />
+          <Image src="/logo.png" alt="Gymora" width={473} height={136} priority className="h-auto max-h-8 w-auto max-w-[104px] object-contain" />
         </Link>
         <nav className="flex min-w-0 items-center gap-1" aria-label={t("nav.main")}>
           {groups.map((g) => {

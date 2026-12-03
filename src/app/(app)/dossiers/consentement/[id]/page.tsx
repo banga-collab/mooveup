@@ -16,7 +16,7 @@ export default async function ConsentPrintPage({ params }: { params: Promise<{ i
   const { data } = await supabase.from("consents").select("*").eq("id", id).maybeSingle();
   const consent = data as Consent | null;
   const allowed = scope.allowed.map((e) => e.id);
-  const base: EntityId[] = canSeeMedical(me) ? CARE_ENTITIES : ["evolve"];
+  const base: EntityId[] = canSeeMedical(me) ? CARE_ENTITIES : ["men"];
   const careIds = base.filter((e) => allowed.includes(e));
   if (!consent || !careIds.includes(consent.entity_id)) notFound();
 
@@ -40,7 +40,7 @@ export default async function ConsentPrintPage({ params }: { params: Promise<{ i
             <p className="text-[13px] font-semibold" style={{ color: e?.color }}>
               {e?.name}
             </p>
-            <p className="text-xs text-muted">Groupe Moov&apos;Up · Agadir</p>
+            <p className="text-xs text-muted">Groupe Gymora</p>
           </div>
           <p className="text-right text-xs text-muted">
             Document n° {consent.id.slice(-8).toUpperCase()}

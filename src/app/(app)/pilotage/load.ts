@@ -7,7 +7,7 @@ import type { Scope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { ENTITIES, type Entity } from "@/lib/entities";
 import type { Appointment, Contact, Lead, Sale, Subscription } from "@/lib/types";
-import { addDaysKey, agadirToIso, dayKey, madShort } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, madShort } from "@/lib/utils";
 import {
   addMonthsKey,
   daysInMonth,
@@ -53,7 +53,7 @@ async function rows<T>(make: () => unknown): Promise<T[]> {
   }
 }
 
-/* ---------- Heure locale (Agadir) en un seul appel ---------- */
+/* ---------- Heure locale en un seul appel ---------- */
 
 const partsFmt = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Africa/Casablanca",
@@ -120,10 +120,10 @@ export async function loadExec(scope: Scope) {
   const prevMonth = lastFull;
   const n1Month = addMonthsKey(month, -12);
 
-  const salesFrom = agadirToIso(`${addMonthsKey(month, -15)}-01`, "00:00");
+  const salesFrom = localToIso(`${addMonthsKey(month, -15)}-01`, "00:00");
   const d180 = addDaysKey(today, -180);
-  const apptFrom = agadirToIso(d180, "00:00");
-  const apptTo = agadirToIso(addDaysKey(today, 45), "00:00");
+  const apptFrom = localToIso(d180, "00:00");
+  const apptTo = localToIso(addDaysKey(today, 45), "00:00");
 
   const [sales, subs, appts, contacts, checkins, reviews, expenses, leads, shifts, targets, openTasks] = await Promise.all([
     rows<Pick<Sale, "id" | "entity_id" | "contact_id" | "total_mad" | "paid_mad" | "status" | "sold_at">>(() =>
@@ -139,7 +139,7 @@ export async function loadExec(scope: Scope) {
     rows<CheckinRow>(() => supabase.from("checkins").select("contact_id, entity_id, created_at").in("entity_id", ids).gte("created_at", apptFrom).order("id")),
     rows<ReviewRow>(() => supabase.from("reviews").select("contact_id, entity_id, rating, handled, created_at").in("entity_id", ids).gte("created_at", apptFrom).order("id")),
     rows<ExpenseRow>(() => supabase.from("expenses").select("entity_id, date, amount_mad").in("entity_id", ids).gte("date", `${addMonthsKey(month, -4)}-01`).order("id")),
-    rows<Pick<Lead, "id" | "entity_id" | "stage" | "created_at">>(() => supabase.from("leads").select("id, entity_id, stage, created_at").in("entity_id", ids).gte("created_at", agadirToIso(addDaysKey(today, -90), "00:00")).order("id")),
+    rows<Pick<Lead, "id" | "entity_id" | "stage" | "created_at">>(() => supabase.from("leads").select("id, entity_id, stage, created_at").in("entity_id", ids).gte("created_at", localToIso(addDaysKey(today, -90), "00:00")).order("id")),
     rows<ShiftRow>(() => supabase.from("shifts").select("entity_id, profile_id, date, start_time, end_time, kind").in("entity_id", ids).gte("date", addDaysKey(today, -14)).lt("date", today).order("id")),
     rows<TargetRow>(() => supabase.from("monthly_targets").select("id, entity_id, amount_mad").in("entity_id", ids)),
     rows<{ contact_id: string | null }>(() => supabase.from("tasks").select("contact_id").eq("done", false).ilike("title", "Relance fidélisation%")),

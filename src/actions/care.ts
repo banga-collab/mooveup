@@ -7,7 +7,7 @@ import { DEMO } from "@/lib/demo";
 import { flash } from "@/lib/flash";
 import type { EntityId } from "@/lib/entities";
 import type { Contact, Profile } from "@/lib/types";
-import { agadirToIso, dayKey, str } from "@/lib/utils";
+import { localToIso, dayKey, str } from "@/lib/utils";
 import {
   CARE_ENTITIES,
   canSeeMedical,
@@ -30,7 +30,7 @@ const BUCKET = "care-photos";
 
 /** Établissements où l'utilisateur peut tenir un dossier de soins */
 function careEntitiesFor(me: Profile, allowed: EntityId[]): EntityId[] {
-  const base = canSeeMedical(me) ? CARE_ENTITIES : (["evolve"] as EntityId[]);
+  const base = canSeeMedical(me) ? CARE_ENTITIES : (["men"] as EntityId[]);
   return base.filter((e) => allowed.includes(e));
 }
 
@@ -127,7 +127,7 @@ export async function createTreatment(contactId: string, _s: FormState, fd: Form
     entity_id: entityId,
     contact_id: contactId,
     appointment_id: appt,
-    performed_at: agadirToIso(date, time),
+    performed_at: localToIso(date, time),
     kind,
     service: service.slice(0, 160),
     practitioner_id: practitioner,

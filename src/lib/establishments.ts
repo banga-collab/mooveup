@@ -7,7 +7,7 @@ import { createClient } from "./supabase/server";
 import { DEFAULT_ENTITIES, ENTITY_ICONS, registerEntities, softOf, type Entity, type EntityAudience, type EntityIconName, type EntityId, type EntityKind } from "./entities";
 
 export type Establishment = {
-  /** Identifiant court (slug), ex. « sports », « agadir-bay » */
+  /** Identifiant court (slug), ex. « sports », « casa-bay » */
   id: string;
   name: string;
   short: string;
@@ -70,7 +70,7 @@ export async function activeEstablishments() {
   return (await loadEstablishments()).filter((e) => e.active !== false);
 }
 
-/** Identifiant court à partir d'un nom : « Moov'Up Bay » → « moovup-bay » */
+/** Identifiant court à partir d'un nom : « Gymora Bay » → « gymora-bay » */
 export function slugify(s: string) {
   return s
     .normalize("NFD")

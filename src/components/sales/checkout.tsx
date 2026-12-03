@@ -36,7 +36,7 @@ export type { CartLine } from "./pos-types";
 type Line = CartLine & { priceText: string; showDisc?: boolean };
 type Held = { id: string; at: string; entity_id: string; lines: Line[]; contact: PickerContact | null; discMode: "mad" | "pct"; discText: string };
 
-const HELD_KEY = "moovup-pos-held";
+const HELD_KEY = "gymora-pos-held";
 const toNum = (s: string) => {
   const n = Number(s.replace(/\s/g, "").replace(",", "."));
   return Number.isFinite(n) ? n : 0;

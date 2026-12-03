@@ -58,7 +58,7 @@ export function EntityMark({ id, size = 36, className }: { id: string | null | u
   return (
     <span
       className={cn("grid shrink-0 place-items-center rounded-lg", className)}
-      style={{ width: size, height: size, background: e ? e.soft : "#eef6f9", color: e ? e.color : "#1a6d8e" }}
+      style={{ width: size, height: size, background: e ? e.soft : "#f4f1fe", color: e ? e.color : "#7048e8" }}
     >
       <EntityIcon id={id ?? null} style={{ width: size * 0.5, height: size * 0.5 }} strokeWidth={2} />
     </span>

@@ -90,7 +90,7 @@ export const shellAr: Dict = {
   "entity.power.tagline": "كمال الأجسام والقوة",
   "entity.clinic.tagline": "طب التجميل",
   "entity.institut.tagline": "تجميل، حمّام وراحة",
-  "entity.evolve.tagline": "حلاقة وعناية بالرجال",
+  "entity.men.tagline": "حلاقة وعناية بالرجال",
 
   /* ---------- التنبيهات ---------- */
   "notif.title": "التنبيهات",
@@ -241,7 +241,7 @@ export const shellAr: Dict = {
   /* ---------- تسجيل الدخول ---------- */
   "auth.login": "تسجيل الدخول",
   "auth.signup": "إنشاء حسابي",
-  "auth.loginText": "سجّل دخولك إلى نظام مجموعة Moov'Up.",
+  "auth.loginText": "سجّل دخولك إلى نظام مجموعة جيمورا.",
   "auth.signupText": "أول حساب يُنشأ يصبح حساب الإدارة العامة. الحسابات التالية تصادق عليها الإدارة.",
   "auth.fullName": "الاسم الكامل",
   "auth.fullNamePh": "الاسم والنسب",
@@ -265,11 +265,11 @@ export const shellAr: Dict = {
   "auth.err.rate": "محاولات كثيرة. أعد المحاولة بعد بضع دقائق.",
   "auth.err.demo": "إنشاء الحسابات معطّل في الوضع التجريبي: استعمل أحد الحسابات التجريبية.",
   "auth.demo.direction": "الإدارة العامة · كل المؤسسات",
-  "auth.demo.manager": "مدير · Lady Moov'Up و Kids",
-  "auth.demo.reception": "الاستقبال · Anais Clinic و Institut",
-  "auth.group": "مجموعة Moov'Up · أكادير",
+  "auth.demo.manager": "مدير · Gymora Lady و Kids",
+  "auth.demo.reception": "الاستقبال · Gymora Spa و Beauty",
+  "auth.group": "مجموعة جيمورا",
   "auth.headline": "نظام واحد لسبع مؤسسات.",
-  "auth.pitch": "Moov'Up Sports و Lady و Kids و Power Gym و Anais Clinic و Anais Institut و Evolve Hommes: الزبائن والمبيعات والمواعيد في مكان واحد.",
+  "auth.pitch": "نظام واحد لكل أنديتك: الزبائن والمبيعات والمواعيد في مكان واحد.",
   "auth.point1": "عرض المجموعة أو كل مؤسسة على حدة",
   "auth.point2": "الزبائن المحتملون، المتابعات وحملات واتساب",
   "auth.point3": "الصندوق، الاشتراكات ورقم المعاملات",

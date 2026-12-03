@@ -3,8 +3,8 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /** Sons de l'accueil (bip vert / rouge), désactivables ; préférence gardée sur l'appareil */
-const KEY = "moovup.sound";
-const EVENT = "moovup:sound";
+const KEY = "gymora.sound";
+const EVENT = "gymora:sound";
 
 function soundOn() {
   try {

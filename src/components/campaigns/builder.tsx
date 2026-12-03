@@ -166,7 +166,7 @@ export function CampaignBuilder({ entities, defaultEntityIds, tags, initial, tod
 
   const firstEnt = entities.find((e) => ents.includes(e.id)) ?? entities[0];
   const previewName = count?.sample[0] ? firstName(count.sample[0]) : "Salma";
-  const preview = personalize(message, previewName, firstEnt?.short ?? "Moov'Up");
+  const preview = personalize(message, previewName, firstEnt?.short ?? "Gymora");
   const n = count?.n ?? 0;
 
   return (
@@ -341,7 +341,7 @@ export function CampaignBuilder({ entities, defaultEntityIds, tags, initial, tod
 
           <Card className="p-4">
             <p className="mb-3 text-[13px] font-medium text-muted">Aperçu</p>
-            <MessageBubble channel={channel} text={preview} sender={firstEnt?.short ?? "Moov'Up"} />
+            <MessageBubble channel={channel} text={preview} sender={firstEnt?.short ?? "Gymora"} />
           </Card>
 
           <Card className="space-y-2.5 p-4">

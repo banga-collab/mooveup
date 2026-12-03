@@ -22,7 +22,7 @@ type View = "suivis" | "consentements" | "fiches";
 
 export default async function DossiersPage({ searchParams }: { searchParams: Promise<{ v?: string; q?: string; etab?: string; delai?: string; tri?: string }> }) {
   const [sp, me, scope] = await Promise.all([searchParams, getProfile(), getScope()]);
-  const base: EntityId[] = canSeeMedical(me) ? CARE_ENTITIES : ["evolve"];
+  const base: EntityId[] = canSeeMedical(me) ? CARE_ENTITIES : ["men"];
   const ids = base.filter((e) => scope.ids.includes(e));
 
   if (!ids.length) {
@@ -30,7 +30,7 @@ export default async function DossiersPage({ searchParams }: { searchParams: Pro
       <div>
         <PageHeader title="Dossiers de soins" />
         <Card>
-          <Empty icon={<Lock />} title="Aucun établissement de soins dans votre périmètre" text="Choisissez Anais Clinic, Anais Institut ou « Tous » dans le sélecteur du haut." />
+          <Empty icon={<Lock />} title="Aucun établissement de soins dans votre périmètre" text="Choisissez Gymora Spa, Gymora Beauty ou « Tous » dans le sélecteur du haut." />
         </Card>
       </div>
     );

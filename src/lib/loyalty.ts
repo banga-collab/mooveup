@@ -1,5 +1,5 @@
 /**
- * Fidélité du groupe Moov'Up : un seul programme pour les 7 établissements
+ * Fidélité du groupe Gymora : un seul programme pour les 7 établissements
  * (points gagnés au sport, dépensés à l'institut…), cartes cadeaux et parrainage.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */

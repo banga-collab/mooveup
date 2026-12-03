@@ -7,7 +7,7 @@ import QRCode from "qrcode";
 import { createClient as createSupabase, type SupabaseClient } from "@supabase/supabase-js";
 import { DEMO, demoClient } from "./demo";
 import { ENTITIES, type EntityId } from "./entities";
-import { addDaysKey, agadirToIso, dayKey, daysUntil, fmtDate, fmtTime, mad } from "./utils";
+import { addDaysKey, localToIso, dayKey, daysUntil, fmtDate, fmtTime, mad } from "./utils";
 import type { Appointment, Sale, Subscription } from "./types";
 import type { Checkin, MemberCard } from "./types-access";
 import { CODE_ALPHABET, formatCode } from "@/components/access/code";
@@ -18,7 +18,7 @@ import "@/lib/supabase/paginate";
 /** Établissements à abonnement : l'accès se contrôle par l'abonnement */
 export const SPORT_ENTITIES = ENTITIES.filter((e) => e.kind === "sport").map((e) => e.id);
 /** Établissements proposés à la réservation en ligne (dans cet ordre) */
-export const BOOKABLE: EntityId[] = ["institut", "clinic", "evolve", "sports", "kids"];
+export const BOOKABLE: EntityId[] = ["institut", "clinic", "men", "sports", "kids"];
 /** Jours de fermeture (0 = dimanche) */
 export const CLOSED_DAYS: Partial<Record<EntityId, number[]>> = { clinic: [0] };
 export const OPEN_HOUR = 9;
@@ -138,8 +138,8 @@ export async function loadAccessData(supabase: SupabaseClient, contactId: string
       .select("*")
       .eq("contact_id", contactId)
       .in("entity_id", entityIds)
-      .gte("starts_at", agadirToIso(today, "00:00"))
-      .lt("starts_at", agadirToIso(today, "23:59")),
+      .gte("starts_at", localToIso(today, "00:00"))
+      .lt("starts_at", localToIso(today, "23:59")),
   ]);
   return { subs: (subs ?? []) as Subscription[], sales: (sales ?? []) as Sale[], appts: (appts ?? []) as Appointment[] };
 }
@@ -214,7 +214,7 @@ export function computeSlots({ date, entityId, duration, staffIds, appts, now = 
   const out: { time: string; staffId: string | null }[] = [];
   for (let m = OPEN_HOUR * 60; m + duration <= CLOSE_HOUR * 60; m += 30) {
     const time = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-    const start = new Date(agadirToIso(date, time)).getTime();
+    const start = new Date(localToIso(date, time)).getTime();
     if (start < now + 30 * 60_000) continue;
     const clash = busy.filter((a) => overlap(start, duration, new Date(a.starts_at).getTime(), a.duration_min));
     if (!staffIds.length) {

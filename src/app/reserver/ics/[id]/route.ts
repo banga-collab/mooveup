@@ -20,16 +20,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const settings: Settings = { ...DEFAULT_SETTINGS, ...((s as Partial<Settings> | null) ?? {}) };
   const start = new Date(b.starts_at);
   const end = new Date(start.getTime() + b.duration_min * 60_000);
-  const place = entity(b.entity_id)?.name ?? "Moov'Up";
+  const place = entity(b.entity_id)?.name ?? "Gymora";
 
   const body = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Moov'Up//Reservation//FR",
+    "PRODID:-//Gymora//Reservation//FR",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${b.id}@moovup.ma`,
+    `UID:${b.id}@gymora.app`,
     `DTSTAMP:${ics(new Date())}`,
     `DTSTART:${ics(start)}`,
     `DTEND:${ics(end)}`,
@@ -48,7 +48,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   return new NextResponse(body, {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `attachment; filename="moovup-${b.ref}.ics"`,
+      "Content-Disposition": `attachment; filename="gymora-${b.ref}.ics"`,
       "Cache-Control": "no-store",
     },
   });

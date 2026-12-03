@@ -21,7 +21,7 @@ export type AppointmentSeries = {
   freq: RepeatFreq;
   /** Premier jour AAAA-MM-JJ */
   start_date: string;
-  /** Heure HH:MM à Agadir */
+  /** Heure HH:MM en heure locale */
   time: string;
   duration_min: number;
   price_mad: number;

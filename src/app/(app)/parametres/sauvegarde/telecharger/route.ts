@@ -30,7 +30,7 @@ const noStore = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosnif
  * Téléchargements de la page Sauvegarde (direction uniquement) :
  *  - sans paramètre : sauvegarde complète JSON (en flux) ;
  *  - ?table=<nom>   : une table en CSV brut (séparateur « ; », réimportable) ;
- *    `&format=xlsx` ou `&format=pdf` : la même table avec l'en-tête Moov'Up ;
+ *    `&format=xlsx` ou `&format=pdf` : la même table avec l'en-tête Gymora ;
  *  - ?fichier=<nom> : une sauvegarde automatique conservée dans le stockage.
  */
 export async function GET(req: NextRequest) {
@@ -83,7 +83,7 @@ export async function GET(req: NextRequest) {
       const doc = tableDoc({
         title: `Table ${tableLabel(table)}`,
         subtitle: rows.length >= limit ? `${limit.toLocaleString("fr-FR")} premières lignes` : undefined,
-        fileName: `moovup-${table}`,
+        fileName: `gymora-${table}`,
         filters: [{ label: "Table", value: table }],
         columns: [...keys].map((k) => ({ key: k, label: k })),
         rows,
@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
     }
     await logBackup(user, "sauvegarde.csv", `Table « ${table} » exportée en CSV`, { table }, actor);
     return new Response(tableCsvStream(db, table), {
-      headers: { ...noStore, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="moovup-${table}-${dayKey()}.csv"` },
+      headers: { ...noStore, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="gymora-${table}-${dayKey()}.csv"` },
     });
   }
 

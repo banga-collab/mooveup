@@ -29,14 +29,14 @@ export default async function PublicReviewPage({ params }: { params: Promise<{ t
     }
   }
   const ent = entity(review?.entity_id);
-  const name = ent?.name ?? "Moov'Up";
-  const google = settings.google_review_url || `https://www.google.com/search?q=${encodeURIComponent(`${name} Agadir avis`)}`;
+  const name = ent?.name ?? "Gymora";
+  const google = settings.google_review_url || `https://www.google.com/search?q=${encodeURIComponent(`${name} avis`)}`;
 
   return (
     <main className="flex min-h-dvh items-start justify-center bg-canvas px-4 py-10 sm:items-center">
       <div className="w-full max-w-sm rounded-xl border border-line bg-white p-6">
         <div className="mb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Groupe Moov&apos;Up</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">Groupe Gymora</p>
           <p className="mt-1 flex items-center justify-center gap-2 text-sm font-semibold text-ink">
             {ent && <span className="size-2 rounded-full" style={{ background: ent.color }} />}
             {name}

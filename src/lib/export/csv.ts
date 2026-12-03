@@ -1,6 +1,6 @@
 import type { ExportSheet, ExportValue } from "./types";
 
-/* CSV UTF-8 (BOM) séparé par « ; » (Excel en français), avec l'en-tête Moov'Up en tête de fichier. */
+/* CSV UTF-8 (BOM) séparé par « ; » (Excel en français), avec l'en-tête Gymora en tête de fichier. */
 
 export function csvCell(v: ExportValue): string {
   if (v === null || v === undefined) return "";

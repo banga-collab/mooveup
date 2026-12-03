@@ -21,7 +21,7 @@ export function SupplierForm({ supplier, entities }: { supplier: SupplierFull | 
         <SectionTitle>Identité</SectionTitle>
         <div className="grid gap-3.5 sm:grid-cols-2 [&>*]:min-w-0">
           <Field label="Nom usuel">
-            <Input name="name" defaultValue={s?.name ?? ""} required autoFocus={!s} placeholder="Ex. : Clim Service Agadir" />
+            <Input name="name" defaultValue={s?.name ?? ""} required autoFocus={!s} placeholder="Ex. : Clim Service Casablanca" />
           </Field>
           <Field label="Raison sociale" hint="Telle qu'elle figure sur les factures">
             <Input name="legal_name" defaultValue={s?.legal_name ?? ""} placeholder="Ex. : CLIM SERVICE SARL" />
@@ -57,7 +57,7 @@ export function SupplierForm({ supplier, entities }: { supplier: SupplierFull | 
             <Input name="address" defaultValue={s?.address ?? ""} placeholder="Rue, quartier" />
           </Field>
           <Field label="Ville">
-            <Input name="city" defaultValue={s?.city ?? "Agadir"} />
+            <Input name="city" defaultValue={s?.city ?? "Casablanca"} />
           </Field>
         </div>
 

@@ -117,8 +117,8 @@ function pilotageDoc(d: ExecData, sp: URLSearchParams, where: string): ReportDoc
               unit: "mad",
               labels: d.chart.map((c) => c.label),
               series: [
-                { name: "Réel", values: d.chart.map((c) => c.real ?? null), color: "#1a6d8e" },
-                { name: "Prévision", values: d.chart.map((c) => c.forecast ?? null), color: "#e8782a", dashed: true },
+                { name: "Réel", values: d.chart.map((c) => c.real ?? null), color: "#7048e8" },
+                { name: "Prévision", values: d.chart.map((c) => c.forecast ?? null), color: "#8cc61d", dashed: true },
               ],
               band: { low: d.chart.map((c) => c.band?.[0] ?? null), high: d.chart.map((c) => c.band?.[1] ?? null) },
             },

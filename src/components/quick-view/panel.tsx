@@ -32,7 +32,7 @@ type ExAction = { type: "add"; ex: Exchange } | { type: "del"; id: string };
 const KIND_LABEL: Partial<Record<ActivityKind, string>> = { note: "Note", appel: "Appel", whatsapp: "WhatsApp", email: "E-mail" };
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 /** Événement émis après une annulation (toast) : l'aperçu se recharge */
-const REFRESH_EVENT = "moovup:refresh";
+const REFRESH_EVENT = "gymora:refresh";
 
 /** Panneau d'aperçu rapide d'un client (droite sur bureau, plein écran sur mobile) */
 export function QuickViewPanel({ id }: { id: string }) {

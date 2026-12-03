@@ -30,7 +30,7 @@ const TOTALS: ExportColumn[] = [
   { key: "total", label: "Commission totale", kind: "money" },
 ];
 
-/** Export des commissions du mois avec l'en-tête Moov'Up. `?format=xlsx` (défaut) | `pdf` | `csv` */
+/** Export des commissions du mois avec l'en-tête Gymora. `?format=xlsx` (défaut) | `pdf` | `csv` */
 export async function GET(req: Request) {
   await requireManager();
   const scope = await getScope();

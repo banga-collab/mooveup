@@ -90,7 +90,7 @@ export const shellEn: Dict = {
   "entity.power.tagline": "Weights and strength",
   "entity.clinic.tagline": "Aesthetic medicine",
   "entity.institut.tagline": "Beauty, hammam and wellness",
-  "entity.evolve.tagline": "Barber and men's grooming",
+  "entity.men.tagline": "Barber and men's grooming",
 
   /* ---------- Notifications (the number is shown first) ---------- */
   "notif.title": "Notifications",
@@ -241,7 +241,7 @@ export const shellEn: Dict = {
   /* ---------- Sign-in ---------- */
   "auth.login": "Sign in",
   "auth.signup": "Create my account",
-  "auth.loginText": "Sign in to the Moov'Up group CRM.",
+  "auth.loginText": "Sign in to the Gymora group CRM.",
   "auth.signupText": "The first account created becomes Management. The following ones are approved by management.",
   "auth.fullName": "Full name",
   "auth.fullNamePh": "First Last",
@@ -265,11 +265,11 @@ export const shellEn: Dict = {
   "auth.err.rate": "Too many attempts. Try again in a few minutes.",
   "auth.err.demo": "Account creation is disabled in demo mode: use one of the demo accounts.",
   "auth.demo.direction": "Management · all locations",
-  "auth.demo.manager": "Manager · Lady Moov'Up & Kids",
-  "auth.demo.reception": "Front desk · Anais Clinic & Institut",
-  "auth.group": "Moov'Up Group · Agadir",
+  "auth.demo.manager": "Manager · Gymora Lady & Kids",
+  "auth.demo.reception": "Front desk · Gymora Spa & Beauty",
+  "auth.group": "Gymora Group",
   "auth.headline": "One CRM for seven locations.",
-  "auth.pitch": "Moov'Up Sports, Lady, Kids, Power Gym, Anais Clinic, Anais Institut and Evolve Hommes: clients, sales and appointments in one place.",
+  "auth.pitch": "One CRM for all your clubs: clients, sales and appointments in one place.",
   "auth.point1": "Group view or per location",
   "auth.point2": "Leads, follow-ups and WhatsApp campaigns",
   "auth.point3": "Checkout, memberships and revenue",

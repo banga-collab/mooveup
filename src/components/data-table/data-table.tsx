@@ -17,7 +17,7 @@ import type { BulkAction, CellValue, DataColumn, DataRow } from "./types";
  * Tableau intelligent (lignes déjà filtrées côté serveur) :
  * tri par colonne mémorisé dans l'URL (`?tri=col&ordre=asc`), colonnes visibles
  * mémorisées par tableau (localStorage), export Excel / PDF / CSV de la vue avec l'en-tête
- * Moov'Up (colonnes visibles, lignes filtrées et triées), « Afficher plus »,
+ * Gymora (colonnes visibles, lignes filtrées et triées), « Afficher plus »,
  * sélection multiple + actions groupées, cartes sous 640 px, lignes cliquables,
  * en-tête collant.
  */
@@ -83,7 +83,7 @@ export function DataTable({
   const sp = useSearchParams();
 
   /* ----- Colonnes visibles (localStorage, par tableau) ----- */
-  const storageKey = `moovup.table.${id}.hidden`;
+  const storageKey = `gymora.table.${id}.hidden`;
   const stored = useSyncExternalStore(subscribeStorage, () => readStorage(storageKey), () => null);
   const hidden = useMemo(() => {
     let keys: string[] | null = null;
@@ -172,7 +172,7 @@ export function DataTable({
     });
   };
 
-  /* ----- Export (Excel / PDF / CSV, en-tête Moov'Up) ----- */
+  /* ----- Export (Excel / PDF / CSV, en-tête Gymora) ----- */
   const doExport = async (format: ExportFormat, only?: string[]) => {
     const cols = visible.filter((c) => !c.noExport && !c.srOnly);
     const list = only ? sorted.filter((r) => only.includes(r.id)) : sorted;
@@ -479,7 +479,7 @@ function ColumnsMenu({ columns, hidden, onChange, onReset }: { columns: DataColu
 }
 
 /* ---------- Utilitaires ---------- */
-const EVT = "moovup-table-columns";
+const EVT = "gymora-table-columns";
 function subscribeStorage(cb: () => void) {
   window.addEventListener("storage", cb);
   window.addEventListener(EVT, cb);

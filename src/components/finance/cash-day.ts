@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { addDaysKey, agadirToIso } from "@/lib/utils";
+import { addDaysKey, localToIso } from "@/lib/utils";
 import type { PayMethod, Sale } from "@/lib/types";
 import type { AuditEntry, CashTotals, Expense } from "@/lib/types-finance";
 
@@ -14,9 +14,9 @@ type MoveRow = { kind: "depot" | "retrait"; amount_mad: number };
 const zero = () => Object.fromEntries(METHODS.map((m) => [m, 0])) as Record<PayMethod, number>;
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Bornes ISO d'une journée à Agadir */
+/** Bornes ISO d'une journée en heure locale */
 export function dayBounds(day: string) {
-  return { start: agadirToIso(day, "00:00"), end: agadirToIso(addDaysKey(day, 1), "00:00") };
+  return { start: localToIso(day, "00:00"), end: localToIso(addDaysKey(day, 1), "00:00") };
 }
 
 /**

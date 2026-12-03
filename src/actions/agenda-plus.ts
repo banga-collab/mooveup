@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, getScope } from "@/lib/auth";
 import { entity, type EntityId } from "@/lib/entities";
-import { APPT_STATUS_LABEL, addDaysKey, agadirToIso, fmtDate, fmtTime, isoToAgadir, parseNum, str } from "@/lib/utils";
+import { APPT_STATUS_LABEL, addDaysKey, localToIso, fmtDate, fmtTime, isoToLocal, parseNum, str } from "@/lib/utils";
 import type { AppointmentStatus, CatalogItem, Contact, Profile } from "@/lib/types";
 import type { AppointmentSeries, ApptSnapshot, QuickResult, SeriesAppointment, StatusSnapshot } from "@/lib/types-agenda";
 import { REPEAT_LABEL } from "@/lib/types-agenda";
@@ -44,8 +44,8 @@ async function staffBusy(supabase: DB, staffId: string, from: string, to: string
     .from("appointments")
     .select("*")
     .eq("staff_id", staffId)
-    .gte("starts_at", agadirToIso(addDaysKey(from, -1), "00:00"))
-    .lt("starts_at", agadirToIso(addDaysKey(to, 2), "00:00"));
+    .gte("starts_at", localToIso(addDaysKey(from, -1), "00:00"))
+    .lt("starts_at", localToIso(addDaysKey(to, 2), "00:00"));
   return ((data ?? []) as SeriesAppointment[]).filter((a) => !INACTIVE.includes(a.status));
 }
 
@@ -84,7 +84,7 @@ export async function moveAppointment(
     if (p.entity_ids.length && !p.entity_ids.includes(appt.entity_id)) return { ok: false, error: `${p.full_name} ne travaille pas chez ${entity(appt.entity_id)?.short ?? "cet établissement"}.` };
   }
 
-  const startsAt = agadirToIso(target.date, target.time);
+  const startsAt = localToIso(target.date, target.time);
   if (staffId) {
     const clash = (await staffBusy(supabase, staffId, target.date, target.date)).find((b) => b.id !== id && overlap(startsAt, duration, b.starts_at, b.duration_min));
     if (clash) return { ok: false, error: `Créneau occupé : ${clash.service} de ${fmtTime(clash.starts_at)} à ${fmtTime(endIso(clash.starts_at, clash.duration_min))}.` };
@@ -108,7 +108,7 @@ export async function moveAppointment(
   }
   refresh(appt.contact_id);
   const message = moved
-    ? `Déplacé ${target.date !== isoToAgadir(appt.starts_at).date ? `au ${shortDay(target.date)} ` : ""}à ${target.time}${who ? ` · ${who}` : ""}`
+    ? `Déplacé ${target.date !== isoToLocal(appt.starts_at).date ? `au ${shortDay(target.date)} ` : ""}à ${target.time}${who ? ` · ${who}` : ""}`
     : staffId !== appt.staff_id
       ? `Attribué à ${who ?? "personne"}`
       : `Durée : ${duration} min`;
@@ -117,7 +117,7 @@ export async function moveAppointment(
 
 /** Remet un rendez-vous dans son état précédent (annulation d'un déplacement) */
 export async function restoreAppointment(snap: ApptSnapshot): Promise<QuickResult> {
-  const { date, time } = isoToAgadir(snap.starts_at);
+  const { date, time } = isoToLocal(snap.starts_at);
   const r = await moveAppointment(snap.id, { date, time, staff_id: snap.staff_id, duration_min: snap.duration_min });
   return r.ok ? { ok: true, prev: undefined, message: "Déplacement annulé" } : r;
 }
@@ -287,7 +287,7 @@ async function createSeries(formData: FormData): Promise<FormState> {
   if (v.staff_id) {
     const busy = await staffBusy(supabase, v.staff_id, dates[0]!, dates[dates.length - 1]!);
     conflicts = dates.filter((d) => {
-      const s = agadirToIso(d, v.time);
+      const s = localToIso(d, v.time);
       return busy.some((b) => overlap(s, v.duration_min, b.starts_at, b.duration_min));
     });
   }
@@ -331,7 +331,7 @@ async function createSeries(formData: FormData): Promise<FormState> {
       item_id: v.item_id,
       service: v.service,
       staff_id: v.staff_id,
-      starts_at: agadirToIso(d, v.time),
+      starts_at: localToIso(d, v.time),
       duration_min: v.duration_min,
       status: "prevu",
       room: v.room,
@@ -344,7 +344,7 @@ async function createSeries(formData: FormData): Promise<FormState> {
     contact_id: contactId,
     entity_id: v.entity_id,
     kind: "rdv",
-    body: `Série de ${keep.length} rendez-vous : ${v.service}, ${REPEAT_LABEL[freq].toLowerCase()} à ${v.time}, du ${fmtDate(agadirToIso(keep[0]!, v.time), { day: "numeric", month: "long" })} au ${fmtDate(agadirToIso(keep[keep.length - 1]!, v.time), { day: "numeric", month: "long" })} (${entity(v.entity_id)?.short ?? ""})${conflicts.length ? ` — ${conflicts.length} date${conflicts.length > 1 ? "s" : ""} écartée${conflicts.length > 1 ? "s" : ""}` : ""}`,
+    body: `Série de ${keep.length} rendez-vous : ${v.service}, ${REPEAT_LABEL[freq].toLowerCase()} à ${v.time}, du ${fmtDate(localToIso(keep[0]!, v.time), { day: "numeric", month: "long" })} au ${fmtDate(localToIso(keep[keep.length - 1]!, v.time), { day: "numeric", month: "long" })} (${entity(v.entity_id)?.short ?? ""})${conflicts.length ? ` — ${conflicts.length} date${conflicts.length > 1 ? "s" : ""} écartée${conflicts.length > 1 ? "s" : ""}` : ""}`,
     author_id: profile.id,
   });
   if (!contact.entity_ids.includes(v.entity_id)) await supabase.from("contacts").update({ entity_ids: [...contact.entity_ids, v.entity_id] }).eq("id", contactId);
@@ -367,13 +367,13 @@ async function updateSeries(id: string, formData: FormData): Promise<FormState> 
 
   const { data } = await supabase.from("appointments").select("*").eq("series_id", appt.series_id).gte("starts_at", appt.starts_at);
   const rows = ((data ?? []) as SeriesAppointment[]).filter((a) => a.id === id || a.status === "prevu" || a.status === "confirme").sort((a, b) => (a.starts_at < b.starts_at ? -1 : 1));
-  const shift = daysBetween(isoToAgadir(appt.starts_at).date, v.date);
-  const plan = rows.map((a) => ({ a, date: addDaysKey(isoToAgadir(a.starts_at).date, shift) }));
+  const shift = daysBetween(isoToLocal(appt.starts_at).date, v.date);
+  const plan = rows.map((a) => ({ a, date: addDaysKey(isoToLocal(a.starts_at).date, shift) }));
   const ids = new Set(rows.map((a) => a.id));
 
   if (v.staff_id && plan.length) {
     const busy = (await staffBusy(supabase, v.staff_id, plan[0]!.date, plan[plan.length - 1]!.date)).filter((b) => !ids.has(b.id));
-    const conflicts = plan.filter((p) => busy.some((b) => overlap(agadirToIso(p.date, v.time), v.duration_min, b.starts_at, b.duration_min))).map((p) => p.date);
+    const conflicts = plan.filter((p) => busy.some((b) => overlap(localToIso(p.date, v.time), v.duration_min, b.starts_at, b.duration_min))).map((p) => p.date);
     if (conflicts.length) return { error: `Impossible de modifier toute la série : ${conflicts.length} date${conflicts.length > 1 ? "s" : ""} en conflit (${listDates(conflicts)}). Modifiez seulement cette séance ou changez l'horaire.` };
   }
 
@@ -386,7 +386,7 @@ async function updateSeries(id: string, formData: FormData): Promise<FormState> 
         item_id: v.item_id,
         service: v.service,
         staff_id: v.staff_id,
-        starts_at: agadirToIso(p.date, v.time),
+        starts_at: localToIso(p.date, v.time),
         duration_min: v.duration_min,
         room: v.room,
         price_mad: v.price_mad,
@@ -403,7 +403,7 @@ async function updateSeries(id: string, formData: FormData): Promise<FormState> 
     contact_id: appt.contact_id,
     entity_id: v.entity_id,
     kind: "rdv",
-    body: `Série modifiée : ${plan.length} séance${plan.length > 1 ? "s" : ""} de ${v.service} à ${v.time} à partir du ${fmtDate(agadirToIso(v.date, v.time), { day: "numeric", month: "long" })}`,
+    body: `Série modifiée : ${plan.length} séance${plan.length > 1 ? "s" : ""} de ${v.service} à ${v.time} à partir du ${fmtDate(localToIso(v.date, v.time), { day: "numeric", month: "long" })}`,
     author_id: profile.id,
   });
   refresh(appt.contact_id);

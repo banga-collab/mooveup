@@ -75,7 +75,7 @@ export default async function CompanyInvoicePage({ params }: { params: Promise<{
           <header className="flex flex-wrap items-start justify-between gap-5">
             <div className="flex min-w-0 items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Moov'Up" className="h-9 w-auto shrink-0 object-contain" />
+              <img src="/logo.png" alt="Gymora" className="h-9 w-auto shrink-0 object-contain" />
               <div className="min-w-0 border-l border-line pl-3">
                 <p className="text-sm font-semibold leading-tight text-ink">{settings.company_name}</p>
                 <p className="text-xs text-muted">{settings.address}</p>

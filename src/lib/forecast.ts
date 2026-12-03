@@ -82,7 +82,7 @@ const PRIOR: Record<string, { ramadan: number; ete: number }> = {
   kids: { ramadan: -0.15, ete: 0.15 },
   clinic: { ramadan: -0.2, ete: -0.1 },
   institut: { ramadan: -0.08, ete: 0.1 },
-  evolve: { ramadan: 0.05, ete: 0.05 },
+  men: { ramadan: 0.05, ete: 0.05 },
 };
 const PRIOR_BY_KIND: Record<EntityKind, { ramadan: number; ete: number }> = {
   sport: { ramadan: -0.2, ete: -0.1 },

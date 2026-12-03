@@ -101,7 +101,7 @@ export function LeadForm({
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           <Field label="Établissement *">
             <span className="relative block">
-              <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ background: current?.color ?? "#1a6d8e" }} />
+              <span className="pointer-events-none absolute left-3 top-1/2 z-10 size-2 -translate-y-1/2 rounded-full" style={{ background: current?.color ?? "#7048e8" }} />
               <Select name="entity_id" value={entityId} onChange={(e) => setEntityId(e.target.value)} className="pl-7">
                 {entities.map((e) => (
                   <option key={e.id} value={e.id}>

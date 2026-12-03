@@ -1,5 +1,5 @@
 import type { RepeatFreq } from "@/lib/types-agenda";
-import { addDaysKey, isoToAgadir } from "@/lib/utils";
+import { addDaysKey, isoToLocal } from "@/lib/utils";
 
 /** Nombre maximal de séances dans une série */
 export const MAX_OCCURRENCES = 52;
@@ -48,9 +48,9 @@ export function shortDay(date: string) {
   return new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 }
 
-/** Minutes depuis minuit (heure d'Agadir) d'une date ISO */
+/** Minutes depuis minuit (heure locale) d'une date ISO */
 export function minutesOf(iso: string) {
-  const { time } = isoToAgadir(iso);
+  const { time } = isoToLocal(iso);
   return Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 }
 

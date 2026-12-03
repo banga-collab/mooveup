@@ -2,16 +2,16 @@
 export function GET() {
   const manifest = {
     id: "/espace",
-    name: "Moov'Up · Mon espace",
-    short_name: "Moov'Up",
-    description: "Carte d'accès, rendez-vous, abonnements et points de fidélité du groupe Moov'Up Agadir.",
+    name: "Gymora · Mon espace",
+    short_name: "Gymora",
+    description: "Carte d'accès, rendez-vous, abonnements et points de fidélité du groupe Gymora.",
     lang: "fr",
     start_url: "/espace",
     scope: "/espace",
     display: "standalone",
     orientation: "portrait",
     background_color: "#f7f8fa",
-    theme_color: "#1a6d8e",
+    theme_color: "#7048e8",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

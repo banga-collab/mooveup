@@ -1,5 +1,5 @@
 -- ============================================================
--- Moov'Up CRM : entreprises partenaires (conventions salariés)
+-- Gymora CRM : entreprises partenaires (conventions salariés)
 -- et facturation mensuelle groupée. À exécuter après schema.sql.
 -- ============================================================
 

@@ -15,7 +15,7 @@ function screenshots(): NonNullable<MetadataRoute.Manifest["screenshots"]> {
       .sort()
       .map((f) => {
         const wide = f.toLowerCase().startsWith("large");
-        return { src: `/screenshots/${f}`, sizes: wide ? "1920x1080" : "1080x1920", type: "image/png", form_factor: wide ? "wide" : "narrow", label: "Moov'Up CRM" };
+        return { src: `/screenshots/${f}`, sizes: wide ? "1920x1080" : "1080x1920", type: "image/png", form_factor: wide ? "wide" : "narrow", label: "Gymora CRM" };
       });
   } catch {
     return [];
@@ -28,9 +28,9 @@ export default function manifest(): MetadataRoute.Manifest {
   const shots = screenshots();
   return {
     id: "/",
-    name: "Moov'Up CRM",
-    short_name: "Moov'Up",
-    description: "CRM du groupe Moov'Up Agadir : accueil, caisse, agenda et clients des 7 établissements.",
+    name: "Gymora CRM",
+    short_name: "Gymora",
+    description: "CRM du groupe Gymora : accueil, caisse, agenda et clients des 7 établissements.",
     lang: "fr",
     start_url: "/",
     scope: "/",
@@ -38,7 +38,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display_override: ["standalone", "minimal-ui"],
     orientation: "any",
     background_color: "#f8fafc",
-    theme_color: "#1a6d8e",
+    theme_color: "#7048e8",
     categories: ["business", "productivity"],
     prefer_related_applications: false,
     icons: [

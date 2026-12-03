@@ -4,7 +4,7 @@ import { Ban, CalendarDays, CalendarPlus, CircleDollarSign, DoorOpen, Phone, Rep
 import { getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId, getTeam } from "@/lib/data";
-import { APPT_STATUS_LABEL, addDaysKey, agadirToIso, cn, dayKey, fmtTime, mad, madShort, pct } from "@/lib/utils";
+import { APPT_STATUS_LABEL, addDaysKey, localToIso, cn, dayKey, fmtTime, mad, madShort, pct } from "@/lib/utils";
 import type { AppointmentStatus, Contact } from "@/lib/types";
 import type { AppointmentSeries, SeriesAppointment } from "@/lib/types-agenda";
 import { REPEAT_LABEL } from "@/lib/types-agenda";
@@ -71,8 +71,8 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
     .from("appointments")
     .select("*")
     .in("entity_id", entityIds)
-    .gte("starts_at", agadirToIso(from, "00:00"))
-    .lt("starts_at", agadirToIso(to, "00:00"))
+    .gte("starts_at", localToIso(from, "00:00"))
+    .lt("starts_at", localToIso(to, "00:00"))
     .order("starts_at");
   const rawWeek = (weekRows ?? []) as SeriesAppointment[];
 

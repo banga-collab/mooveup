@@ -21,7 +21,7 @@ export async function getContacts(scope: Scope): Promise<Contact[]> {
   return (data ?? []) as Contact[];
 }
 
-/** Clé AAAA-MM d'une date à Agadir */
+/** Clé AAAA-MM d'une date en heure locale */
 const monthFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit" });
 export function monthKey(d: string | Date) {
   return monthFmt.format(new Date(d)).slice(0, 7);

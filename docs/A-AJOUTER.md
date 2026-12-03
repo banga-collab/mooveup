@@ -1,6 +1,6 @@
-# Moov'Up : ce qui reste à ajouter
+# Gymora : ce qui reste à ajouter
 
-Liste des manques et des améliorations possibles pour le **CRM général** (Moov'Up CRM) et le **CRM coaching** (Moov'Up Coach).
+Liste des manques et des améliorations possibles pour le **CRM général** (Gymora CRM) et le **CRM coaching** (Gymora Coach).
 Cocher une case quand c'est fait.
 
 > **Priorité conseillée** : commencer par la partie 1 (n° 1 à 3), puis le n° 7 (mettre le CRM coaching au niveau du CRM général), puis les « gains rapides » de la partie 4.
@@ -67,7 +67,7 @@ Cocher une case quand c'est fait.
 ### Croissance
 - [ ] **API ouverte et webhooks** pour brancher d'autres outils
 - [ ] **Application mobile native** sur l'App Store et Google Play (aujourd'hui : application web installable)
-- [ ] **Multi-sites prêt** : si un nouveau Moov'Up ouvre, l'ajouter en quelques clics
+- [ ] **Multi-sites prêt** : si un nouveau Gymora ouvre, l'ajouter en quelques clics
 
 ---
 
@@ -75,7 +75,7 @@ Cocher une case quand c'est fait.
 
 | | Démo en ligne | Code |
 |---|---|---|
-| CRM général | https://mooveup-p7vw.vercel.app (direction@moovup.ma / direction2026) | `Documents\MoovUp-CRM` · github.com/banga-collab/mooveup |
-| CRM coaching | https://coaching-nine-kohl.vercel.app (admin@moovup.ma / moovup2026) | `Documents\MoovUp-Coach` · github.com/banga-collab/Coaching |
+| CRM général | démo locale `npm run dev:demo` (direction@gymora.app / direction2026) | dossier du projet |
+| CRM coaching | voir le projet Gymora Coach | dépôt séparé |
 
-Documents existants : `docs/MISE-EN-LIGNE.md`, `docs/Presentation-MoovUp-CRM.pdf`, `docs/Flux-de-donnees-MoovUp.pdf` (CRM général) et `docs/Presentation-MoovUp-Coach.pdf` (CRM coaching).
+Documents existants : `docs/MISE-EN-LIGNE.md` et `docs/IDENTIFIANTS-DEMO.txt`.

@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { byId, getTeam } from "@/lib/data";
 import { entity, type EntityId } from "@/lib/entities";
 import type { Appointment, Profile } from "@/lib/types";
-import { dayKey, fmtDate, isoToAgadir } from "@/lib/utils";
+import { dayKey, fmtDate, isoToLocal } from "@/lib/utils";
 import {
   CARE_ENTITIES,
   canSeeMedical,
@@ -49,7 +49,7 @@ export async function ContactDossier({ contact, scope, me }: ContactTabProps) {
         <Empty
           icon={<FileHeart />}
           title="Pas de dossier pour ce client"
-          text="Le dossier (fiche santé, séances, consentements, photos) concerne les clients d'Anais Clinic, d'Anais Institut et d'Evolve, la fiche parents ceux de Moov'Up Kids. Il s'ouvre dès le premier rendez-vous dans l'un de ces établissements."
+          text="Le dossier (fiche santé, séances, consentements, photos) concerne les clients de Gymora Spa, de Gymora Beauty et de Gymora Men, la fiche parents ceux de Gymora Kids. Il s'ouvre dès le premier rendez-vous dans l'un de ces établissements."
           action={
             <LinkButton href={`/agenda/nouveau?contact=${contact.id}`} variant="brand">
               <CalendarPlus /> Prendre rendez-vous
@@ -70,7 +70,7 @@ export async function ContactDossier({ contact, scope, me }: ContactTabProps) {
 
 async function CareDossier({ contact, scope, me }: ContactTabProps) {
   const medical = canSeeMedical(me);
-  const base: EntityId[] = medical ? CARE_ENTITIES : ["evolve"];
+  const base: EntityId[] = medical ? CARE_ENTITIES : ["men"];
   const careIds = base.filter((e) => scope.ids.includes(e) && contact.entity_ids.includes(e));
   const ids = careIds.length ? careIds : base.filter((e) => scope.ids.includes(e));
 
@@ -84,7 +84,7 @@ async function CareDossier({ contact, scope, me }: ContactTabProps) {
           text={
             hidden
               ? "Choisissez « Tous » ou l'établissement de soins dans le sélecteur du haut pour voir le dossier."
-              : "Les données de soins et de santé sont réservées à l'équipe d'Anais Clinic et d'Anais Institut, et à la direction."
+              : "Les données de soins et de santé sont réservées à l'équipe de Gymora Spa et de Gymora Beauty, et à la direction."
           }
         />
       </Card>
@@ -120,7 +120,7 @@ async function CareDossier({ contact, scope, me }: ContactTabProps) {
     .filter((a) => !recorded.has(a.id) && needsRecord(a.service))
     .slice(0, 6)
     .map((a) => {
-      const { date, time } = isoToAgadir(a.starts_at);
+      const { date, time } = isoToLocal(a.starts_at);
       return { id: a.id, entity_id: a.entity_id, service: a.service, staff_id: a.staff_id, date, time, label: `${fmtDate(a.starts_at, { day: "numeric", month: "short" })} · ${a.service}` };
     });
   const previous: Record<string, PrevRecord> = {};
@@ -273,7 +273,7 @@ async function CareDossier({ contact, scope, me }: ContactTabProps) {
     </Card>
   ) : (
     <Card>
-      <Empty icon={<Lock />} title="Données médicales réservées" text="La fiche santé est visible uniquement par l'équipe d'Anais Clinic, d'Anais Institut et la direction." />
+      <Empty icon={<Lock />} title="Données médicales réservées" text="La fiche santé est visible uniquement par l'équipe de Gymora Spa, de Gymora Beauty et la direction." />
     </Card>
   );
 

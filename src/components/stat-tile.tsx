@@ -19,12 +19,12 @@ function Sparkline({ data, id }: { data: number[]; id: string }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="h-7 w-24 shrink-0" preserveAspectRatio="none" aria-hidden>
       <defs>
         <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#1a6d8e" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#1a6d8e" stopOpacity="0" />
+          <stop offset="0%" stopColor="#7048e8" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#7048e8" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={`${d} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} />
-      <path d={d} fill="none" stroke="#1a6d8e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path d={d} fill="none" stroke="#7048e8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

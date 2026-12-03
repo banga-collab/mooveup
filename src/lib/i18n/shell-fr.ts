@@ -90,7 +90,7 @@ export const shellFr: Dict = {
   "entity.power.tagline": "Musculation et force",
   "entity.clinic.tagline": "Médecine esthétique",
   "entity.institut.tagline": "Beauté, hammam et bien-être",
-  "entity.evolve.tagline": "Barbier et soins pour hommes",
+  "entity.men.tagline": "Barbier et soins pour hommes",
 
   /* ---------- Notifications (le nombre est affiché devant) ---------- */
   "notif.title": "Notifications",
@@ -241,7 +241,7 @@ export const shellFr: Dict = {
   /* ---------- Connexion ---------- */
   "auth.login": "Connexion",
   "auth.signup": "Créer mon compte",
-  "auth.loginText": "Connecte-toi au CRM du groupe Moov'Up.",
+  "auth.loginText": "Connecte-toi au CRM du groupe Gymora.",
   "auth.signupText": "Le premier compte créé devient Direction. Les suivants sont validés par la direction.",
   "auth.fullName": "Nom complet",
   "auth.fullNamePh": "Prénom Nom",
@@ -265,11 +265,11 @@ export const shellFr: Dict = {
   "auth.err.rate": "Trop de tentatives. Réessaie dans quelques minutes.",
   "auth.err.demo": "Création de compte désactivée en mode démo : utilise un des comptes de démonstration.",
   "auth.demo.direction": "Direction · tous les établissements",
-  "auth.demo.manager": "Manager · Lady Moov'Up & Kids",
-  "auth.demo.reception": "Réception · Anais Clinic & Institut",
-  "auth.group": "Groupe Moov'Up · Agadir",
+  "auth.demo.manager": "Manager · Gymora Lady & Kids",
+  "auth.demo.reception": "Réception · Gymora Spa & Beauty",
+  "auth.group": "Groupe Gymora",
   "auth.headline": "Un seul CRM pour sept établissements.",
-  "auth.pitch": "Moov'Up Sports, Lady, Kids, Power Gym, Anais Clinic, Anais Institut et Evolve Hommes : clients, ventes et rendez-vous au même endroit.",
+  "auth.pitch": "Un seul CRM pour tous vos clubs : clients, ventes et rendez-vous au même endroit.",
   "auth.point1": "Vue groupe ou par établissement",
   "auth.point2": "Prospects, relances et campagnes WhatsApp",
   "auth.point3": "Caisse, abonnements et chiffre d'affaires",

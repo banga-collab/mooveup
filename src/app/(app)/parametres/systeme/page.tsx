@@ -159,7 +159,7 @@ export default async function SystemePage() {
           where: "inventez une longue phrase aléatoire d'au moins 32 caractères",
           valid: (v) => (v.length >= 16 ? null : "elle est trop courte (16 caractères minimum, 32 conseillés)"),
         }),
-        envCheck("NEXT_PUBLIC_SITE_URL", "Adresse publique du site", { why: "liens d'avis, de réservation et retour CMI", where: "ex. https://crm.moovup.ma", valid: httpsUrl }),
+        envCheck("NEXT_PUBLIC_SITE_URL", "Adresse publique du site", { why: "liens d'avis, de réservation et retour CMI", where: "ex. https://crm.gymora.app", valid: httpsUrl }),
         {
           label: "Aucune clé secrète exposée au navigateur",
           status: leaked.length ? "ko" : "ok",

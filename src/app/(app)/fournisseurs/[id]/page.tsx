@@ -72,7 +72,7 @@ export default async function FournisseurPage({ params, searchParams }: { params
     const str = u.toString();
     return `/fournisseurs/${id}${str ? `?${str}` : ""}`;
   };
-  const wa = waLink(s.whatsapp ?? s.phone, `Bonjour ${s.contact_name ?? ""}, ici le groupe Moov'Up Agadir. `.replace("  ", " "));
+  const wa = waLink(s.whatsapp ?? s.phone, `Bonjour ${s.contact_name ?? ""}, ici le groupe Gymora. `.replace("  ", " "));
   const docs = s.documents ?? [];
 
   return (

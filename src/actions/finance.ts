@@ -246,7 +246,7 @@ async function resolveSupplier(
     if (found) return { id: found.id, name: found.name };
     const { data } = await supabase
       .from("suppliers")
-      .insert({ name: fresh, contact_name: null, phone: str(fd.get("supplier_phone"))?.slice(0, 30) ?? null, email: null, city: "Agadir", entity_ids: [entityId], product_ids: [], notes: null, categories: [category], documents: [], active: true })
+      .insert({ name: fresh, contact_name: null, phone: str(fd.get("supplier_phone"))?.slice(0, 30) ?? null, email: null, city: "Casablanca", entity_ids: [entityId], product_ids: [], notes: null, categories: [category], documents: [], active: true })
       .select()
       .single();
     const sup = data as SupplierFull | null;

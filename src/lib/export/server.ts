@@ -16,7 +16,7 @@ import { EXPORT_FORMATS, type ExportFormat, type ExportMeta, type ExportTableInp
  * Utilisation dans une route :  return exportResponse(doc, readFormat(req, "xlsx"), req);
  */
 
-/** Métadonnées d'export de l'utilisateur connecté (heure d'Agadir) */
+/** Métadonnées d'export de l'utilisateur connecté (heure locale) */
 export async function exportMeta(): Promise<ExportMeta> {
   const [p, scope] = await Promise.all([getProfile(), getScope()]);
   const now = new Date();
@@ -88,7 +88,7 @@ export async function renderExport(doc: ReportDoc, format: ExportFormat, meta: E
     return new Response(csv, { headers: { ...headers, "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": disposition("attachment", `${base}.csv`) } });
   }
   const logo = await loadLogo(origin);
-  const bytes = buildXlsx({ sheets, header, logo, footer: `Groupe Moov'Up · ${doc.title} · ${meta.at}`, title: doc.title, author: meta.by });
+  const bytes = buildXlsx({ sheets, header, logo, footer: `Groupe Gymora · ${doc.title} · ${meta.at}`, title: doc.title, author: meta.by });
   return new Response(bytes as unknown as BodyInit, {
     headers: {
       ...headers,

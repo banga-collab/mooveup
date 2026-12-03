@@ -9,7 +9,7 @@ import { ENTITY_ICON_MAP } from "@/components/entity-icon";
 import { AUDIENCES, ENTITY_ICONS, KIND_LABEL, softOf, type Entity, type EntityIconName, type EntityKind } from "@/lib/entities";
 import { cn } from "@/lib/utils";
 
-const COLORS = ["#1a6d8e", "#d9467a", "#e9a213", "#c2410c", "#7c4dcc", "#b4774a", "#334155", "#0f766e", "#2563eb", "#16a34a", "#db2777", "#9333ea"];
+const COLORS = ["#7048e8", "#d9467a", "#e9a213", "#c2410c", "#7c4dcc", "#b4774a", "#334155", "#0f766e", "#2563eb", "#16a34a", "#db2777", "#9333ea"];
 
 const ICON_LABEL: Record<EntityIconName, string> = {
   Dumbbell: "Haltère",
@@ -47,10 +47,10 @@ export function EstablishmentForm({ action, initial, cancelHref }: { action: (s:
       <div className="space-y-5 rounded-xl border border-line bg-white p-5">
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           <Field label="Nom complet">
-            <Input name="name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder="ex. Moov'Up Founty" autoFocus={!initial} />
+            <Input name="name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder="ex. Gymora Anfa" autoFocus={!initial} />
           </Field>
           <Field label="Nom court" hint="Affiché dans les menus et les badges">
-            <Input name="short" value={short} onChange={(e) => setShort(e.target.value)} maxLength={32} placeholder={name || "ex. Founty"} />
+            <Input name="short" value={short} onChange={(e) => setShort(e.target.value)} maxLength={32} placeholder={name || "ex. Anfa"} />
           </Field>
           <Field label="Type d'activité">
             <Select name="kind" defaultValue={initial?.kind ?? "sport"}>
@@ -128,7 +128,7 @@ export function EstablishmentForm({ action, initial, cancelHref }: { action: (s:
 
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           <Field label="Adresse">
-            <Input name="address" defaultValue={initial?.address ?? ""} maxLength={200} placeholder="ex. Bd du 20 Août, Agadir" />
+            <Input name="address" defaultValue={initial?.address ?? ""} maxLength={200} placeholder="ex. Bd du 20 Août, Casablanca" />
           </Field>
           <Field label="Téléphone">
             <Input name="phone" type="tel" defaultValue={initial?.phone ?? ""} maxLength={30} placeholder="05 28 .. .. .." />

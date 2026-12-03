@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { byId, lastMonths, monthKey } from "@/lib/data";
 import { KIND_LABEL } from "@/lib/entities";
 import type { Appointment, CatalogItem, CatalogKind, Contact, Lead, Profile, Sale, Subscription } from "@/lib/types";
-import { APPT_STATUS_LABEL, CATALOG_KIND_LABEL, CONTACT_STATUS_LABEL, ROLE_LABEL, addDaysKey, agadirToIso, dayKey, fmtDate, fmtTime, mad, madShort } from "@/lib/utils";
+import { APPT_STATUS_LABEL, CATALOG_KIND_LABEL, CONTACT_STATUS_LABEL, ROLE_LABEL, addDaysKey, localToIso, dayKey, fmtDate, fmtTime, mad, madShort } from "@/lib/utils";
 import { setScope } from "../../scope-actions";
 import { Avatar, Badge, Card, CardHeader, Empty, LinkButton, PageHeader } from "@/components/ui";
 import { SolidTile } from "@/components/stat-tile";
@@ -41,10 +41,10 @@ export default async function EntityPage({ params }: { params: Promise<{ id: str
   const nowIso = new Date().toISOString();
 
   const [{ data: salesRaw }, { count: clients }, { data: subsRaw }, { count: rdvToday }, { data: leadsRaw }, { data: teamRaw }, { data: catalogRaw }, { data: latestRaw }, { data: nextRaw }] = await Promise.all([
-    supabase.from("sales").select("*").eq("entity_id", e.id).gte("sold_at", agadirToIso(`${months[0]!.key}-01`, "00:00")),
+    supabase.from("sales").select("*").eq("entity_id", e.id).gte("sold_at", localToIso(`${months[0]!.key}-01`, "00:00")),
     supabase.from("contacts").select("id", { count: "exact", head: true }).overlaps("entity_ids", [e.id]).eq("status", "client"),
     supabase.from("subscriptions").select("*").eq("entity_id", e.id).eq("status", "actif"),
-    supabase.from("appointments").select("id", { count: "exact", head: true }).eq("entity_id", e.id).neq("status", "annule").gte("starts_at", agadirToIso(today, "00:00")).lt("starts_at", agadirToIso(addDaysKey(today, 1), "00:00")),
+    supabase.from("appointments").select("id", { count: "exact", head: true }).eq("entity_id", e.id).neq("status", "annule").gte("starts_at", localToIso(today, "00:00")).lt("starts_at", localToIso(addDaysKey(today, 1), "00:00")),
     supabase.from("leads").select("*").eq("entity_id", e.id).in("stage", ["nouveau", "contacte", "essai", "offre"]),
     supabase.from("profiles").select("*").eq("active", true).order("full_name"),
     supabase.from("catalog_items").select("*").eq("entity_id", e.id).eq("active", true).order("price_mad"),

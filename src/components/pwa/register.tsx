@@ -9,7 +9,7 @@ import { useTabletLock } from "@/components/tablet/lock";
 /** Évènement « beforeinstallprompt » (Chrome / Edge / Android) : non typé dans lib.dom */
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
-const DISMISS_KEY = "moovup.install.dismissed";
+const DISMISS_KEY = "gymora.install.dismissed";
 const DISMISS_DAYS = 30;
 
 function dismissedRecently() {

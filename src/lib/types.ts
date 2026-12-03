@@ -30,7 +30,7 @@ export type Contact = {
   /** Établissements fréquentés */
   entity_ids: EntityId[];
   status: ContactStatus;
-  /** Pour Moov'Up Kids : nom du parent */
+  /** Pour Gymora Kids : nom du parent */
   guardian_name: string | null;
   notes: string | null;
   owner_id: string | null;

@@ -201,7 +201,7 @@ export async function importEmployees(companyId: string, _s: FormState, fd: Form
           email: null,
           sex: null,
           birth_date: null,
-          city: "Agadir",
+          city: "Casablanca",
           source: null,
           tags: [CORPORATE_TAG],
           entity_ids: [company.entity_id],

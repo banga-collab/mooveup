@@ -29,7 +29,7 @@ const COLUMNS: ExportColumn[] = [
 
 /**
  * Export comptable des ventes (mêmes filtres et recherche que la page /ventes),
- * avec l'en-tête Moov'Up. `?format=xlsx` (défaut) | `pdf` | `csv`.
+ * avec l'en-tête Gymora. `?format=xlsx` (défaut) | `pdf` | `csv`.
  */
 export async function GET(req: Request) {
   await getProfile();

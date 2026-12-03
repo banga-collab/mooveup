@@ -12,7 +12,7 @@ export default function SetupPage() {
   return (
     <main className="grid min-h-dvh place-items-center bg-canvas px-5 py-12">
       <div className="w-full max-w-lg animate-fade-up rounded-3xl border border-line bg-white p-8 shadow-pop">
-        <Image src="/logo.png" alt="Complexe Moov'Up Sports" width={473} height={136} className="mx-auto h-auto w-48" />
+        <Image src="/logo.png" alt="Gymora Centre" width={473} height={136} className="mx-auto h-auto w-48" />
         <h1 className="mt-8 text-center font-display text-2xl font-extrabold">Encore une étape</h1>
         <p className="mt-1 text-center text-sm text-muted">L&apos;application n&apos;est pas encore reliée à sa base de données.</p>
         <ol className="mt-8 space-y-5">

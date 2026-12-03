@@ -150,8 +150,8 @@ export function CommandPalette({ role }: { role: Role }) {
     const m = path.match(DETAIL);
     if (!m) return;
     const id = setTimeout(() => {
-      const label = document.title.replace(/\s·\sMoov'Up CRM$/, "").trim();
-      if (!label || label === "Moov'Up CRM") return;
+      const label = document.title.replace(/\s·\sGymora CRM$/, "").trim();
+      if (!label || label === "Gymora CRM") return;
       const group = DETAIL_GROUP[m[1]!.toLowerCase()] ?? "clients";
       pushRecent({ id: m[2]!, group, label, href: path, contact_id: group === "clients" ? m[2] : undefined });
     }, 900);

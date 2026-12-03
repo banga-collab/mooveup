@@ -2,11 +2,11 @@ import type { SeedDB, SeedHelpers } from "./index";
 
 /** Identifiants fixes des comptes adhérents de démonstration (cookie « demo_member ») */
 export const DEMO_MEMBER_LADY = "00000000-0000-4000-8100-000000000001";
-export const DEMO_MEMBER_EVOLVE = "00000000-0000-4000-8100-000000000002";
+export const DEMO_MEMBER_MEN = "00000000-0000-4000-8100-000000000002";
 
 /**
  * Espace adhérent : deux comptes de démonstration rattachés à de vrais clients de la démo
- * (une adhérente Lady Moov'Up avec abonnement actif et points, un client Evolve Hommes).
+ * (une adhérente Gymora Lady avec abonnement actif et points, un client Gymora Men).
  * N'utilise pas les helpers aléatoires pour ne pas décaler les données des autres modules.
  */
 export function seedMember(db: SeedDB, h: SeedHelpers): SeedDB {
@@ -33,13 +33,13 @@ export function seedMember(db: SeedDB, h: SeedHelpers): SeedDB {
     .filter((c) => ladyActive.has(c.id) && c.status === "client")
     .sort((a, b) => (points.get(b.id) ?? 0) - (points.get(a.id) ?? 0) || count(sales, b.id) - count(sales, a.id))[0];
 
-  const evolve = contacts
-    .filter((c) => c.entity_ids?.includes("evolve") && c.status === "client" && c.id !== lady?.id)
+  const men = contacts
+    .filter((c) => c.entity_ids?.includes("men") && c.status === "client" && c.id !== lady?.id)
     .sort((a, b) => count(appts, b.id) + count(sales, b.id) - (count(appts, a.id) + count(sales, a.id)))[0];
 
   const member_accounts = [
     lady && { id: "00000000-0000-4000-8200-000000000001", user_id: DEMO_MEMBER_LADY, contact_id: lady.id, email: lady.email, phone: lady.phone, last_login_at: null, created_at: h.at(-20, "18:30") },
-    evolve && { id: "00000000-0000-4000-8200-000000000002", user_id: DEMO_MEMBER_EVOLVE, contact_id: evolve.id, email: evolve.email, phone: evolve.phone, last_login_at: null, created_at: h.at(-8, "12:10") },
+    men && { id: "00000000-0000-4000-8200-000000000002", user_id: DEMO_MEMBER_MEN, contact_id: men.id, email: men.email, phone: men.phone, last_login_at: null, created_at: h.at(-8, "12:10") },
   ].filter(Boolean) as SeedDB[string];
 
   return { member_accounts, member_requests: [] };

@@ -3,7 +3,7 @@ import { chartSvg, donutSvg, valueFmt } from "./svg";
 import type { ExportMeta, ExportTable, ReportBlock, ReportDoc } from "./types";
 
 /*
- * Page HTML imprimable (A4) : en-tête Moov'Up, métadonnées d'export, sections
+ * Page HTML imprimable (A4) : en-tête Gymora, métadonnées d'export, sections
  * (indicateurs, graphiques SVG, tableaux), pied de page « Page X / Y ».
  * Ouverte dans un nouvel onglet, elle lance l'impression (→ « Enregistrer au format PDF »).
  */
@@ -79,7 +79,7 @@ export function buildPrintHtml(doc: ReportDoc, meta: ExportMeta, count: number, 
   const landscape = doc.landscape ?? maxCols > 8;
   const filters = (doc.filters ?? []).map((f) => (f.label ? `${f.label} : ${f.value}` : f.value)).join(" · ");
   const label = doc.countLabel ?? (count > 1 ? "lignes" : "ligne");
-  const footer = `Groupe Moov'Up · ${doc.title} · exporté le ${meta.at} par ${meta.by}`;
+  const footer = `Groupe Gymora · ${doc.title} · exporté le ${meta.at} par ${meta.by}`;
   const logo = opts.logoSrc ?? "/logo.png";
 
   const sections = doc.sections
@@ -91,7 +91,7 @@ export function buildPrintHtml(doc: ReportDoc, meta: ExportMeta, count: number, 
 
   return `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>${escHtml(doc.title)} — Moov'Up</title>
+<title>${escHtml(doc.title)} — Gymora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -103,12 +103,12 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; font: 9.5pt/1.45 Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #111827; background: #eef0f3; }
 .toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #e5e7eb; font-size: 13px; color: #6b7280; }
 .toolbar button { font: 500 13px Inter, system-ui, sans-serif; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; color: #111827; cursor: pointer; }
-.toolbar button.primary { background: #1a6d8e; border-color: #1a6d8e; color: #fff; }
+.toolbar button.primary { background: #7048e8; border-color: #7048e8; color: #fff; }
 .sheet { background: #fff; width: 100%; max-width: ${landscape ? "297mm" : "210mm"}; margin: 16px auto; padding: 12mm; border: 1px solid #e5e7eb; border-radius: 6px; }
-.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 2px solid #1a6d8e; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 2px solid #7048e8; }
 .head img { height: 40px; width: auto; }
 .head .t { text-align: right; min-width: 0; }
-.group { margin: 0; color: #1a6d8e; font-weight: 600; font-size: 8.5pt; letter-spacing: .06em; text-transform: uppercase; }
+.group { margin: 0; color: #7048e8; font-weight: 600; font-size: 8.5pt; letter-spacing: .06em; text-transform: uppercase; }
 h1 { margin: 2px 0 0; font-size: 15pt; font-weight: 600; line-height: 1.25; }
 .sub { margin: 1px 0 0; color: #6b7280; font-size: 9.5pt; }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 16px; margin: 10px 0 6px; padding: 8px 10px; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 8.5pt; }
@@ -146,7 +146,7 @@ table.legend { font-size: 8.5pt; } table.legend td { border-bottom: 1px solid #f
 .desc dt { color: #6b7280; } .desc dd { margin: 0; font-weight: 500; text-align: right; }
 .list { margin: 0; padding: 0; list-style: none; } .list li { position: relative; padding: 3px 0 3px 14px; border-bottom: 1px solid #f1f5f9; }
 .list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
-.list li.bad::before { background: #e8782a; } .list li.good::before { background: #059669; }
+.list li.bad::before { background: #8cc61d; } .list li.good::before { background: #059669; }
 .text { margin: 0; color: #374151; }
 .empty { margin: 0; padding: 10px; color: #6b7280; text-align: center; border: 1px dashed #e5e7eb; border-radius: 6px; }
 .end { margin-top: 18px; padding-top: 6px; border-top: 1px solid #e5e7eb; color: #9ca3af; font-size: 7.5pt; text-align: center; }
@@ -156,16 +156,16 @@ table.legend { font-size: 8.5pt; } table.legend td { border-bottom: 1px solid #f
 <body>
 <div class="toolbar"><span>Aperçu avant impression · choisissez « Enregistrer au format PDF » comme imprimante</span><button type="button" class="primary" onclick="window.print()">Imprimer / PDF</button><button type="button" onclick="window.close()">Fermer</button></div>
 <main class="sheet">
-<header class="head"><img src="${escHtml(logo)}" alt="Moov'Up"><div class="t"><p class="group">Groupe Moov'Up</p><h1>${escHtml(doc.title)}</h1>${doc.subtitle ? `<p class="sub">${escHtml(doc.subtitle)}</p>` : ""}</div></header>
+<header class="head"><img src="${escHtml(logo)}" alt="Gymora"><div class="t"><p class="group">Groupe Gymora</p><h1>${escHtml(doc.title)}</h1>${doc.subtitle ? `<p class="sub">${escHtml(doc.subtitle)}</p>` : ""}</div></header>
 <dl class="meta">
 <div><dt>Établissement(s)</dt><dd>${escHtml(meta.scope)}</dd></div>
 ${filters ? `<div><dt>Filtres appliqués</dt><dd>${escHtml(filters)}</dd></div>` : ""}
 <div><dt>Exporté par</dt><dd>${escHtml(meta.by)} · ${escHtml(meta.role)}</dd></div>
-<div><dt>Date et heure (Agadir)</dt><dd>${escHtml(meta.at)}</dd></div>
+<div><dt>Date et heure (heure locale)</dt><dd>${escHtml(meta.at)}</dd></div>
 <div><dt>Contenu</dt><dd>${count} ${escHtml(label)}</dd></div>
 </dl>
 ${sections}
-<p class="end">Document interne du Groupe Moov'Up · ${escHtml(meta.at)} · ${escHtml(meta.by)}</p>
+<p class="end">Document interne du Groupe Gymora · ${escHtml(meta.at)} · ${escHtml(meta.by)}</p>
 </main>
 ${
   opts.autoPrint === false

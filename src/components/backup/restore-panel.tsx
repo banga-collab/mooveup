@@ -74,7 +74,7 @@ export function RestorePanel({ known, demo }: { known: Known[]; demo: boolean })
       if (!parsed.ok) setError(parsed.error);
       else setPreview({ name: file.name, size: file.size, created_at: parsed.created_at, source: parsed.source, tables: parsed.tables });
     } catch {
-      setError("Fichier illisible : ce n'est pas un fichier JSON valide. Choisissez le fichier « moovup-sauvegarde-AAAA-MM-JJ.json » téléchargé depuis cette page.");
+      setError("Fichier illisible : ce n'est pas un fichier JSON valide. Choisissez le fichier « gymora-sauvegarde-AAAA-MM-JJ.json » téléchargé depuis cette page.");
     } finally {
       setReading(false);
     }
@@ -276,7 +276,7 @@ export function RestorePanel({ known, demo }: { known: Known[]; demo: boolean })
                   </span>
                 </p>
                 <label className="flex cursor-pointer items-start gap-2.5 text-[13px] text-ink">
-                  <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-0.5 size-4 accent-[#1a6d8e]" />
+                  <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-0.5 size-4 accent-[#7048e8]" />
                   <span>1. J&apos;ai compris : les données actuelles ayant le même identifiant seront remplacées.</span>
                 </label>
                 <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end [&>*]:min-w-0">

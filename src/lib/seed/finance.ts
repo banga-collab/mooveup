@@ -29,17 +29,17 @@ export function seedFinance(db: SeedDB, h: SeedHelpers): SeedDB {
   const settings: Row[] = [
     {
       id: 1,
-      company_name: "Groupe Moov'Up SARL",
-      address: "N°40 Hay El Mohammadi, Agadir",
+      company_name: "Groupe Gymora SARL",
+      address: "N°40 Hay El Mohammadi, Casablanca",
       phone: "05 28 23 40 40",
-      email: "contact@moovup.ma",
+      email: "contact@gymora.app",
       ice: "002871436000057",
-      rc: "Agadir 48213",
+      rc: "Casablanca 48213",
       if_number: "52104873",
       patente: "48631209",
       vat_rate: 20,
-      invoice_footer: "Groupe Moov'Up SARL au capital de 100 000 MAD · Merci de votre confiance, à très bientôt !",
-      google_review_url: "https://g.page/r/CbMoovUpAgadir2026/review",
+      invoice_footer: "Groupe Gymora SARL au capital de 100 000 MAD · Merci de votre confiance, à très bientôt !",
+      google_review_url: "https://g.page/r/CbGymora2026/review",
       loyalty_points_per_10mad: 1,
       loyalty_point_value_mad: 0.5,
       referral_bonus_points: 200,
@@ -69,33 +69,33 @@ export function seedFinance(db: SeedDB, h: SeedHelpers): SeedDB {
   /* ---------- Dépenses ---------- */
   const expenses: Row[] = [];
   const productSupplier: Record<string, string[]> = {
-    sports: ["Nutri Sport Maroc", "Hygiène Souss Distribution"],
-    lady: ["Nutri Sport Maroc", "Hygiène Souss Distribution"],
-    kids: ["Hygiène Souss Distribution", "Jouets & Sport Agadir"],
-    power: ["Nutri Sport Maroc", "Hygiène Souss Distribution"],
-    clinic: ["Pharma Agadir", "Medika Maroc"],
+    sports: ["Nutri Sport Maroc", "Hygiène Atlas Distribution"],
+    lady: ["Nutri Sport Maroc", "Hygiène Atlas Distribution"],
+    kids: ["Hygiène Atlas Distribution", "Jouets & Sport Casablanca"],
+    power: ["Nutri Sport Maroc", "Hygiène Atlas Distribution"],
+    clinic: ["Pharma Casablanca", "Medika Maroc"],
     institut: ["Cosmétiques Atlas", "Hammam Pro Distribution"],
-    evolve: ["Barber Pro Maroc", "Cosmétiques Atlas"],
+    men: ["Barber Pro Maroc", "Cosmétiques Atlas"],
   };
   const ENTRETIEN: [string, string][] = [
-    ["Réparation climatisation", "Clim Service Agadir"],
-    ["Plomberie vestiaires", "Plomberie Talborjt"],
+    ["Réparation climatisation", "Clim Service Casablanca"],
+    ["Plomberie vestiaires", "Plomberie Maârif"],
     ["Changement d'ampoules", "Électricité Bensergao"],
     ["Entretien du matériel", "Technofit Maroc"],
-    ["Produits ménagers", "Marjane Agadir"],
+    ["Produits ménagers", "Marjane Casablanca"],
   ];
   const FOURNITURES: [string, string][] = [
-    ["Papier caisse", "Bureau Plus Agadir"],
-    ["Serviettes", "Marjane Agadir"],
-    ["Eau pour les clients", "Marjane Agadir"],
+    ["Papier caisse", "Bureau Plus Casablanca"],
+    ["Serviettes", "Marjane Casablanca"],
+    ["Eau pour les clients", "Marjane Casablanca"],
     ["Fournitures de bureau", "Librairie Al Massira"],
-    ["Gobelets", "Marjane Agadir"],
+    ["Gobelets", "Marjane Casablanca"],
   ];
   const MARKETING: [string, string][] = [
     ["Publicité Instagram", "Meta Ads"],
     ["Campagne Facebook", "Meta Ads"],
-    ["Flyers", "Imprimerie Founty"],
-    ["Spot radio", "Radio Plus Agadir"],
+    ["Flyers", "Imprimerie Anfa"],
+    ["Spot radio", "Radio Plus Casablanca"],
   ];
   const add = (entity_id: string, date: string, category: ExpenseCategory, amount: number, method: ExpenseMethod, note: string | null, supplier: string | null) => {
     if (date > today) return;
@@ -143,9 +143,9 @@ export function seedFinance(db: SeedDB, h: SeedHelpers): SeedDB {
     }
   }
   // Petites sorties de caisse aujourd'hui
-  add("sports", today, "fournitures", 180, "especes", "Bouteilles d'eau pour l'accueil", "Marjane Agadir");
+  add("sports", today, "fournitures", 180, "especes", "Bouteilles d'eau pour l'accueil", "Marjane Casablanca");
   add("institut", today, "produits", 95, "especes", "Huiles de massage", "Cosmétiques Atlas");
-  add("evolve", today, "produits", 60, "especes", "Lames de rasoir", "Barber Pro Maroc");
+  add("men", today, "produits", 60, "especes", "Lames de rasoir", "Barber Pro Maroc");
   expenses.sort((a, b) => (a.date < b.date ? -1 : 1));
 
   /* ---------- Clôtures de caisse (3 dernières semaines) ---------- */
@@ -220,7 +220,7 @@ export function seedFinance(db: SeedDB, h: SeedHelpers): SeedDB {
         });
       }
     }
-    // Aujourd'hui : caisse ouverte partout sauf Moov'Up Kids
+    // Aujourd'hui : caisse ouverte partout sauf Gymora Kids
     if (e.id !== "kids") {
       const cashier = pick(deskOf(e.id));
       const openedAt = at(0, "08:30") < new Date().toISOString() ? at(0, "08:30") : new Date().toISOString();

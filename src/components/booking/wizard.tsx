@@ -218,7 +218,7 @@ export function BookingWizard({
               </Field>
               <label className="flex items-start gap-2.5 text-[13px] text-slate-600">
                 <input type="checkbox" name="consent" required className="mt-0.5 size-4 shrink-0" />
-                <span>J&apos;accepte que Moov&apos;Up utilise ces coordonnées pour gérer mon rendez-vous et me contacter (téléphone, WhatsApp).</span>
+                <span>J&apos;accepte que Gymora utilise ces coordonnées pour gérer mon rendez-vous et me contacter (téléphone, WhatsApp).</span>
               </label>
               {deposit > 0 && (
                 <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-[13px] text-slate-600">

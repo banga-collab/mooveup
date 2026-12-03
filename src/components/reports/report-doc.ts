@@ -41,7 +41,7 @@ export function reportsDoc(d: ReportsData): ReportDoc {
             type: "chart",
             title: "CA mensuel",
             subtitle: d.ents.length > 1 ? "Par établissement" : undefined,
-            chart: { type: "bars", labels, stacked: true, unit: "mad", series: d.ents.map((e) => ({ name: e.short, color: d.ents.length > 1 ? e.color : "#1a6d8e", values: d.stacked.map((r) => Number(r[e.id] ?? 0)) })) },
+            chart: { type: "bars", labels, stacked: true, unit: "mad", series: d.ents.map((e) => ({ name: e.short, color: d.ents.length > 1 ? e.color : "#7048e8", values: d.stacked.map((r) => Number(r[e.id] ?? 0)) })) },
           },
           ...(d.multi
             ? [{ type: "chart" as const, half: true, title: "Répartition du CA", subtitle: "Part de chaque établissement", chart: { type: "donut" as const, items: d.byEntity.map((x) => ({ label: x.name, value: x.value, color: x.color })), center: d.n > 1 ? `${d.n} mois` : "ce mois", unit: "mad" as const } }]

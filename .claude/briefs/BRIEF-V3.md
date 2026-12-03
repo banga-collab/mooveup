@@ -1,4 +1,4 @@
-# Moov'Up CRM — brief V3 : UX « très très bonne » + recherche et filtres partout
+# Gymora CRM — brief V3 : UX « très très bonne » + recherche et filtres partout
 
 Lis d'abord ENTIÈREMENT `.claude/briefs/BRIEF-V2.md` (règles techniques, design minimaliste, faux client démo, propriété des fichiers) : il reste valable. Ce brief ajoute la phase UX.
 

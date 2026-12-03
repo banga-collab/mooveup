@@ -3,9 +3,9 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /** Verrouillage simple de la tablette : code à 4 chiffres gardé sur l'appareil (localStorage) */
-const PIN = "moovup.tablet.pin";
-const LOCKED = "moovup.tablet.locked";
-const EVENT = "moovup:tablet-lock";
+const PIN = "gymora.tablet.pin";
+const LOCKED = "gymora.tablet.locked";
+const EVENT = "gymora:tablet-lock";
 
 const read = (k: string) => {
   try {

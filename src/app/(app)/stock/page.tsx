@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowLeftRight, Boxes, ClipboardList, Plus, ShoppingBag,
 import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId, monthKey } from "@/lib/data";
-import { addDaysKey, agadirToIso, dayKey, mad, madShort } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, mad, madShort } from "@/lib/utils";
 import type { CatalogItem, Profile, Sale, SaleItem } from "@/lib/types";
 import type { PurchaseOrder, StockMovement, StockSetting, Supplier } from "@/lib/types-ops";
 import { validateInventory } from "@/actions/stock";
@@ -33,7 +33,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
   const canWrite = me.role !== "staff";
   const supabase = await createClient();
   const today = dayKey();
-  const monthStart = agadirToIso(`${monthKey(new Date())}-01`, "00:00");
+  const monthStart = localToIso(`${monthKey(new Date())}-01`, "00:00");
 
   const [{ data: cat }, { data: st }, { data: sup }, { data: po }, { data: sa }] = await Promise.all([
     supabase.from("catalog_items").select("*").in("entity_id", scope.ids).eq("kind", "produit").order("name"),
@@ -123,7 +123,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
     const period = PERIODS.some((p) => p.id === sp.periode) ? sp.periode! : "30";
     const product = rows.some((r) => r.item.id === sp.produit) ? sp.produit! : "";
     let q = supabase.from("stock_movements").select("*").in("entity_id", scope.ids);
-    if (period !== "tout") q = q.gte("created_at", agadirToIso(addDaysKey(today, -Number(period)), "00:00"));
+    if (period !== "tout") q = q.gte("created_at", localToIso(addDaysKey(today, -Number(period)), "00:00"));
     if (product) q = q.eq("item_id", product);
     const [{ data: mv }, { data: pr }] = await Promise.all([q.order("created_at", { ascending: false }).limit(300), supabase.from("profiles").select("*")]);
     content = <MovementsTab rows={rows} sp={sp} moves={(mv ?? []) as StockMovement[]} people={byId(pr as Profile[])} product={product} period={period} canWrite={canWrite} />;

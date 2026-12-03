@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, getScope } from "@/lib/auth";
 import { entity, type EntityId } from "@/lib/entities";
-import { APPT_STATUS_LABEL, addDaysKey, agadirToIso, fmtDate, fmtTime, isoToAgadir, parseNum, str } from "@/lib/utils";
+import { APPT_STATUS_LABEL, addDaysKey, localToIso, fmtDate, fmtTime, isoToLocal, parseNum, str } from "@/lib/utils";
 import type { Appointment, AppointmentStatus, CatalogItem, Contact } from "@/lib/types";
 import type { FormState } from "@/components/action-form";
 import { logAudit } from "@/lib/audit";
@@ -64,7 +64,7 @@ export async function saveAppointment(_state: FormState, formData: FormData): Pr
     if (!existing) return { error: "Rendez-vous introuvable." };
   }
 
-  const startsAt = agadirToIso(date, time);
+  const startsAt = localToIso(date, time);
   const startMs = new Date(startsAt).getTime();
 
   // Conflit praticien : bloquant
@@ -73,8 +73,8 @@ export async function saveAppointment(_state: FormState, formData: FormData): Pr
       .from("appointments")
       .select("*")
       .eq("staff_id", staffId)
-      .gte("starts_at", agadirToIso(addDaysKey(date, -1), "00:00"))
-      .lt("starts_at", agadirToIso(addDaysKey(date, 1), "00:00"));
+      .gte("starts_at", localToIso(addDaysKey(date, -1), "00:00"))
+      .lt("starts_at", localToIso(addDaysKey(date, 1), "00:00"));
     const clash = ((sameDay ?? []) as Appointment[]).find(
       (a) => a.id !== id && a.status !== "annule" && a.status !== "absent" && overlaps(startMs, duration, new Date(a.starts_at).getTime(), a.duration_min),
     );
@@ -133,7 +133,7 @@ export async function saveAppointment(_state: FormState, formData: FormData): Pr
   revalidatePath("/");
   revalidatePath(`/contacts/${contactId}`);
   await flash(existing ? "Rendez-vous modifié" : `Rendez-vous ajouté · ${fmtDate(startsAt, { day: "numeric", month: "short" })} à ${fmtTime(startsAt)}`);
-  redirect(`/agenda?date=${isoToAgadir(startsAt).date}`);
+  redirect(`/agenda?date=${isoToLocal(startsAt).date}`);
 }
 
 /** Change le statut d'un rendez-vous (actions rapides). */
@@ -183,5 +183,5 @@ export async function deleteAppointment(id: string) {
   revalidatePath("/");
   revalidatePath(`/contacts/${appt.contact_id}`);
   await flash("Rendez-vous supprimé");
-  redirect(`/agenda?date=${isoToAgadir(appt.starts_at).date}`);
+  redirect(`/agenda?date=${isoToLocal(appt.starts_at).date}`);
 }

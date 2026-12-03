@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moov'Up CRM · Module Accueil : cartes membres (QR), entrées, réservations en ligne
+-- Gymora CRM · Module Accueil : cartes membres (QR), entrées, réservations en ligne
 -- À exécuter après schema.sql (utilise my_role(), can_see_entity(), can_see_any()).
 -- =====================================================================
 

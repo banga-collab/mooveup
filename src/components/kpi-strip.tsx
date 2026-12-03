@@ -19,8 +19,8 @@ export type KpiItem = {
   alert?: boolean;
 };
 
-const KEY = (id: string) => `moovup.kpi.${id}`;
-const EVENT = "moovup:kpi";
+const KEY = (id: string) => `gymora.kpi.${id}`;
+const EVENT = "gymora:kpi";
 
 function read(id: string): "0" | "1" | null {
   try {

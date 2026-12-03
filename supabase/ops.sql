@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moov'Up CRM — Planning équipe, pointage, commissions et stock
+-- Gymora CRM — Planning équipe, pointage, commissions et stock
 -- À exécuter après schema.sql (utilise can_see_entity, can_see_any, my_role).
 -- =====================================================================
 

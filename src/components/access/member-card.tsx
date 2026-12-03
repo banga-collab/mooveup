@@ -7,7 +7,7 @@ export function MemberCardView({ name, code, svg, entityIds }: { name: string; c
   return (
     <div className="flex aspect-[85.6/54] w-full max-w-[342px] overflow-hidden rounded-xl border border-line bg-white print:w-[85.6mm] print:max-w-none print:rounded-[3mm]">
       <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
-        <Image src="/logo.png" alt="Moov'Up" width={473} height={136} className="h-auto w-24" />
+        <Image src="/logo.png" alt="Gymora" width={473} height={136} className="h-auto w-24" />
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold leading-tight text-ink">{name}</p>
           {names && <p className="mt-0.5 truncate text-[10.5px] text-muted">{names}</p>}

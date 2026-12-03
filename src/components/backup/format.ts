@@ -1,11 +1,11 @@
 /**
  * Format du fichier de sauvegarde (partagé entre le serveur et le navigateur).
  * {
- *   "format": "moovup-crm-sauvegarde", "version": 1, "created_at": "…", "source": "demo" | "supabase",
+ *   "format": "gymora-crm-sauvegarde", "version": 1, "created_at": "…", "source": "demo" | "supabase",
  *   "tables": { "contacts": [ … ], … }, "counts": { "contacts": 123, … }, "errors": { … }
  * }
  */
-export const BACKUP_FORMAT = "moovup-crm-sauvegarde";
+export const BACKUP_FORMAT = "gymora-crm-sauvegarde";
 export const BACKUP_VERSION = 1;
 
 export type ParsedBackup =
@@ -14,9 +14,9 @@ export type ParsedBackup =
 
 /** Vérifie la forme d'un fichier de sauvegarde déjà lu (JSON.parse) */
 export function parseBackup(obj: unknown): ParsedBackup {
-  if (!obj || typeof obj !== "object") return { ok: false, error: "Ce fichier n'est pas une sauvegarde Moov'Up (contenu illisible)." };
+  if (!obj || typeof obj !== "object") return { ok: false, error: "Ce fichier n'est pas une sauvegarde Gymora (contenu illisible)." };
   const o = obj as Record<string, unknown>;
-  if (o.format !== BACKUP_FORMAT) return { ok: false, error: "Ce fichier n'est pas une sauvegarde Moov'Up CRM. Choisissez un fichier « moovup-sauvegarde-AAAA-MM-JJ.json »." };
+  if (o.format !== BACKUP_FORMAT) return { ok: false, error: "Ce fichier n'est pas une sauvegarde Gymora CRM. Choisissez un fichier « gymora-sauvegarde-AAAA-MM-JJ.json »." };
   if (typeof o.version !== "number" || o.version > BACKUP_VERSION) return { ok: false, error: "Sauvegarde créée par une version plus récente du CRM : mettez l'application à jour avant de la restaurer." };
   if (!o.tables || typeof o.tables !== "object" || Array.isArray(o.tables)) return { ok: false, error: "Sauvegarde incomplète : la liste des tables est absente." };
   const tables: Record<string, Record<string, unknown>[]> = {};

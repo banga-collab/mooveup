@@ -18,7 +18,7 @@ function sameSecret(given: string | null | undefined, secret: string) {
  * Sauvegarde automatique (planifiée chaque nuit dans vercel.json).
  * GET /api/backup?secret=<CRON_SECRET>  ou en-tête « Authorization: Bearer <CRON_SECRET> »
  * (Vercel Cron envoie automatiquement cet en-tête quand CRON_SECRET est défini).
- * Écrit moovup-sauvegarde-AAAA-MM-JJ.json dans le bucket privé « sauvegardes »
+ * Écrit gymora-sauvegarde-AAAA-MM-JJ.json dans le bucket privé « sauvegardes »
  * et ne garde que les 30 plus récentes. En démo : sauvegarde simulée.
  */
 export async function GET(req: NextRequest) {

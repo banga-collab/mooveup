@@ -116,8 +116,8 @@ export function parseCsv(text: string): { headers: string[]; rows: string[][]; d
 export function templateCsv() {
   const lines = [
     ["Nom", "Téléphone", "E-mail", "Sexe", "Date de naissance", "Ville", "Tags", "Notes"],
-    ["Salma Bennani", "06 12 34 56 78", "salma.bennani@gmail.com", "F", "14/03/1992", "Agadir", "VIP", "Préfère WhatsApp"],
-    ["Youssef El Amrani", "0661223344", "", "H", "1988-07-02", "Inezgane", "Parrain, Entreprise partenaire", ""],
+    ["Salma Bennani", "06 12 34 56 78", "salma.bennani@gmail.com", "F", "14/03/1992", "Casablanca", "VIP", "Préfère WhatsApp"],
+    ["Youssef El Amrani", "0661223344", "", "H", "1988-07-02", "Mohammedia", "Parrain, Entreprise partenaire", ""],
   ];
   return "﻿" + lines.map((l) => l.map((v) => (/[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)).join(";")).join("\r\n");
 }

@@ -11,7 +11,7 @@ import { ENTITIES, entity, type EntityId } from "./entities";
 import type { Appointment, Contact, Sale, Subscription } from "./types";
 import type { AutomationKey, AutomationRule, MessageLog, Review } from "./types-loyalty";
 import { getSettings } from "./settings";
-import { addDaysKey, agadirHour, agadirToIso, dayKey, fmtDate, fmtTime, mad } from "./utils";
+import { addDaysKey, localHour, localToIso, dayKey, fmtDate, fmtTime, mad } from "./utils";
 import { fetchAll, firstName } from "./loyalty";
 import { sendAndLog } from "./whatsapp";
 import { AUTOMATIONS, renderTemplate, type AutomationDef } from "@/components/automations/defs";
@@ -79,13 +79,13 @@ async function computeTargets(supabase: SupabaseClient, ids: EntityId[], keys: S
   const [contacts, appts, subs, unpaid, recentSales, recentReviews] = await Promise.all([
     fetchAll<Contact>(() => supabase.from("contacts").select("*").overlaps("entity_ids", ids)),
     need("rdv_veille") || need("rdv_confirmation") || need("avis")
-      ? fetchAll<Appointment>(() => supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", since36h).lt("starts_at", agadirToIso(addDaysKey(today, 60), "00:00")))
+      ? fetchAll<Appointment>(() => supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", since36h).lt("starts_at", localToIso(addDaysKey(today, 60), "00:00")))
       : Promise.resolve([] as Appointment[]),
     need("abo_j7") || need("abo_j1") || need("inactif_21")
       ? fetchAll<Subscription>(() => supabase.from("subscriptions").select("*").in("entity_id", ids).eq("status", "actif"))
       : Promise.resolve([] as Subscription[]),
     need("impaye")
-      ? fetchAll<Sale>(() => supabase.from("sales").select("*").in("entity_id", ids).in("status", ["impayee", "partielle"]).gte("sold_at", agadirToIso(addDaysKey(today, -60), "00:00")))
+      ? fetchAll<Sale>(() => supabase.from("sales").select("*").in("entity_id", ids).in("status", ["impayee", "partielle"]).gte("sold_at", localToIso(addDaysKey(today, -60), "00:00")))
       : Promise.resolve([] as Sale[]),
     need("avis") ? fetchAll<Sale>(() => supabase.from("sales").select("*").in("entity_id", ids).gte("sold_at", since36h)) : Promise.resolve([] as Sale[]),
     need("avis") ? fetchAll<Pick<Review, "appointment_id" | "sale_id">>(() => supabase.from("reviews").select("appointment_id, sale_id").gte("created_at", addDaysKey(today, -10))) : Promise.resolve([]),
@@ -95,12 +95,12 @@ async function computeTargets(supabase: SupabaseClient, ids: EntityId[], keys: S
   const push = (key: AutomationKey, contactId: string | null, eid: EntityId, vars: Record<string, string>, ref: string | null, review?: Target["review"]) => {
     const c = contactId ? cById.get(contactId) : undefined;
     if (!c || !keys.has(key)) return;
-    out.push({ key, contact: c, entity_id: eid, ref_id: ref, review, vars: { prenom: firstName(c.full_name), etablissement: entity(eid)?.short ?? "Moov'Up", ...vars } });
+    out.push({ key, contact: c, entity_id: eid, ref_id: ref, review, vars: { prenom: firstName(c.full_name), etablissement: entity(eid)?.short ?? "Gymora", ...vars } });
   };
 
   // Rendez-vous
-  const tomorrowStart = agadirToIso(tomorrow, "00:00");
-  const afterTomorrow = agadirToIso(addDaysKey(tomorrow, 1), "00:00");
+  const tomorrowStart = localToIso(tomorrow, "00:00");
+  const afterTomorrow = localToIso(addDaysKey(tomorrow, 1), "00:00");
   for (const a of appts) {
     const vars = { date: longDate(a.starts_at), heure: fmtTime(a.starts_at), service: a.service };
     const upcoming = a.status === "prevu" || a.status === "confirme";
@@ -110,7 +110,7 @@ async function computeTargets(supabase: SupabaseClient, ids: EntityId[], keys: S
 
   // Abonnements qui expirent
   for (const s of subs) {
-    const vars = { date: longDate(agadirToIso(s.end_date, "12:00")), service: s.name };
+    const vars = { date: longDate(localToIso(s.end_date, "12:00")), service: s.name };
     if (s.end_date === addDaysKey(today, 7)) push("abo_j7", s.contact_id, s.entity_id, vars, s.id);
     if (s.end_date === tomorrow) push("abo_j1", s.contact_id, s.entity_id, vars, s.id);
   }
@@ -120,7 +120,7 @@ async function computeTargets(supabase: SupabaseClient, ids: EntityId[], keys: S
     const sportIds = ids.filter((id) => ENTITIES.find((e) => e.id === id)?.kind === "sport");
     const sportSubs = subs.filter((s) => sportIds.includes(s.entity_id) && s.start_date <= addDaysKey(today, -21));
     if (sportSubs.length) {
-      const since21 = agadirToIso(addDaysKey(today, -21), "00:00");
+      const since21 = localToIso(addDaysKey(today, -21), "00:00");
       const cids = [...new Set(sportSubs.map((s) => s.contact_id))];
       const [visits, sales] = await Promise.all([
         fetchAll<{ contact_id: string; entity_id: string | null }>(() => supabase.from("activities").select("contact_id, entity_id").eq("kind", "visite").gte("created_at", since21).in("contact_id", cids)),
@@ -164,7 +164,7 @@ async function computeTargets(supabase: SupabaseClient, ids: EntityId[], keys: S
 
   // Impayés
   for (const s of unpaid) {
-    if (s.sold_at > agadirToIso(addDaysKey(today, -3), "00:00")) continue;
+    if (s.sold_at > localToIso(addDaysKey(today, -3), "00:00")) continue;
     push("impaye", s.contact_id, s.entity_id, { montant: mad(Number(s.total_mad) - Number(s.paid_mad)), date: fmtDate(s.sold_at, { day: "numeric", month: "long" }), service: s.number }, s.id);
   }
   return out;
@@ -223,7 +223,7 @@ async function plan(supabase: SupabaseClient, entityIds: EntityId[], rules: Rule
 export async function runAutomations(opts: { supabase: SupabaseClient; entityIds: EntityId[]; authorId: string | null; origin: string; scheduled?: boolean; only?: AutomationKey }): Promise<RunSummary> {
   const { supabase, entityIds, authorId, origin } = opts;
   const summary: RunSummary = { sent: 0, simulated: 0, failed: 0, skipped: 0, already: 0, byRule: {} };
-  const hour = agadirHour();
+  const hour = localHour();
   if (opts.scheduled && (hour < 8 || hour >= 21)) return summary;
 
   const [rules, settings] = await Promise.all([loadRules(supabase), getSettings()]);

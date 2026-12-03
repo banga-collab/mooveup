@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { entity, type EntityId } from "@/lib/entities";
 import type { Appointment, CampaignChannel, CampaignSegment, Contact, Sale, Subscription } from "@/lib/types";
-import { addDaysKey, agadirToIso, dayKey } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey } from "@/lib/utils";
 
 export type Recipient = {
   id: string;
@@ -54,7 +54,7 @@ export async function resolveRecipients(segment: CampaignSegment, channel: Campa
 
   if (segment.inactive_days) {
     const since = addDaysKey(today, -segment.inactive_days);
-    const sinceIso = agadirToIso(since, "00:00");
+    const sinceIso = localToIso(since, "00:00");
     const [{ data: sales }, { data: appts }] = await Promise.all([
       supabase.from("sales").select("*").in("entity_id", ids).gte("sold_at", sinceIso),
       supabase.from("appointments").select("*").in("entity_id", ids).gte("starts_at", sinceIso).lte("starts_at", new Date().toISOString()),
@@ -68,6 +68,6 @@ export async function resolveRecipients(segment: CampaignSegment, channel: Campa
 
   return list.map((c) => {
     const eid = ref.get(c.id) ?? c.entity_ids.find((e) => ids.includes(e)) ?? ids[0]!;
-    return { id: c.id, full_name: c.full_name, phone: c.phone, email: c.email, entity_id: eid, entity_short: entity(eid)?.short ?? "Moov'Up" };
+    return { id: c.id, full_name: c.full_name, phone: c.phone, email: c.email, entity_id: eid, entity_short: entity(eid)?.short ?? "Gymora" };
   });
 }

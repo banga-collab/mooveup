@@ -12,7 +12,7 @@ import { Badge, buttonClass, Card, CardHeader, Empty, Field, Input, Select } fro
 
 const RELATIONS = ["Mère", "Père", "Tuteur", "Grand-parent", "Autre"];
 
-/** Fiche enfant Moov'Up Kids : parents, autorisations, groupes et présence */
+/** Fiche enfant Gymora Kids : parents, autorisations, groupes et présence */
 export async function KidsChildPanel({ contact }: { contact: Contact }) {
   const supabase = await createClient();
   const since = addDaysKey(dayKey(), -28);
@@ -29,7 +29,7 @@ export async function KidsChildPanel({ contact }: { contact: Contact }) {
   const rate = attendanceRate(attendance);
   const years = age(contact.birth_date);
   const parentPhone = child?.parent1_phone ?? contact.phone;
-  const wa = waLink(parentPhone, `Bonjour, ici l'équipe Moov'Up Kids au sujet de ${contact.full_name.split(" ")[0]}.`);
+  const wa = waLink(parentPhone, `Bonjour, ici l'équipe Gymora Kids au sujet de ${contact.full_name.split(" ")[0]}.`);
 
   const perm = (ok: boolean | undefined, label: string) => (
     <span className={cn("inline-flex items-center gap-1 text-[13px]", ok ? "text-emerald-700" : "text-red-600")}>

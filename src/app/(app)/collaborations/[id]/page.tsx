@@ -26,7 +26,7 @@ export default async function CollaborationPage({ params }: { params: Promise<{ 
   const { data: author } = p.created_by ? await supabase.from("profiles").select("*").eq("id", p.created_by).maybeSingle() : { data: null };
 
   const d = p.end_date ? daysUntil(p.end_date) : null;
-  const wa = waLink(p.contact_phone, `Bonjour ${p.contact_name ?? ""}, ici le groupe Moov'Up Agadir. `.replace("  ", " "));
+  const wa = waLink(p.contact_phone, `Bonjour ${p.contact_name ?? ""}, ici le groupe Gymora. `.replace("  ", " "));
   const social = p.social ? (p.social.startsWith("http") ? p.social : p.social.startsWith("@") ? `https://instagram.com/${p.social.slice(1)}` : null) : null;
   const next: { s: Partnership["status"]; label: string; icon: React.ReactNode }[] =
     p.status === "discussion"

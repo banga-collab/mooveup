@@ -38,7 +38,7 @@ export default async function MemberTicketPage({ params }: { params: Promise<{ i
       <article className="rounded-xl border border-line bg-white p-5 print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-4 border-b border-line pb-4">
           <div>
-            <Image src="/logo.png" alt="Moov'Up" width={473} height={136} className="h-auto w-24" />
+            <Image src="/logo.png" alt="Gymora" width={473} height={136} className="h-auto w-24" />
             <p className="mt-2 text-sm font-semibold text-ink">{ent?.name ?? settings.company_name}</p>
             <p className="text-xs text-muted">{settings.address}</p>
             <p className="text-xs text-muted">{settings.phone}</p>

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Moov'Up CRM · Espace adhérent (portail client /espace)
+-- Gymora CRM · Espace adhérent (portail client /espace)
 -- À exécuter après schema.sql, access.sql et loyalty.sql.
 --
 -- Un adhérent est un compte Supabase Auth créé depuis /espace/inscription avec

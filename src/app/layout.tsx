@@ -11,13 +11,13 @@ const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"
 const arabic = Noto_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], preload: false, display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Moov'Up CRM", template: "%s · Moov'Up CRM" },
-  description: "CRM du groupe Moov'Up Agadir : Sports, Lady, Kids, Power Gym, Anais Clinic, Anais Institut, Evolve Hommes",
+  title: { default: "Gymora CRM", template: "%s · Gymora CRM" },
+  description: "Gymora CRM : un seul CRM pour tous vos clubs (clients, ventes, rendez-vous, accès et fidélité)",
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1a6d8e" },
+    { media: "(prefers-color-scheme: light)", color: "#7048e8" },
     { media: "(prefers-color-scheme: dark)", color: "#0e1116" },
   ],
   width: "device-width",

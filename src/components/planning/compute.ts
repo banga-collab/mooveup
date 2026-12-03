@@ -1,7 +1,7 @@
 import type { Scope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { byId } from "@/lib/data";
-import { agadirToIso, dayKey } from "@/lib/utils";
+import { localToIso, dayKey } from "@/lib/utils";
 import type { Appointment, CatalogItem, Sale, SaleItem } from "@/lib/types";
 import type { CommissionRule } from "@/lib/types-ops";
 import { findRule, groupByPerson, type CommissionLine } from "./lib";
@@ -9,10 +9,10 @@ import { findRule, groupByPerson, type CommissionLine } from "./lib";
 /** Commissions d'un mois (AAAA-MM) sur le périmètre */
 export async function computeCommissions(scope: Scope, month: string) {
   const supabase = await createClient();
-  const from = agadirToIso(`${month}-01`, "00:00");
+  const from = localToIso(`${month}-01`, "00:00");
   const [y, m] = month.split("-").map(Number) as [number, number];
   const next = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
-  const to = agadirToIso(`${next}-01`, "00:00");
+  const to = localToIso(`${next}-01`, "00:00");
 
   const [{ data: ap }, { data: sa }, { data: cat }, { data: ru }] = await Promise.all([
     supabase.from("appointments").select("*").in("entity_id", scope.ids).eq("status", "termine").gte("starts_at", from).lt("starts_at", to),

@@ -1,5 +1,5 @@
 /**
- * Les établissements du groupe Moov'Up (Agadir).
+ * Les établissements du groupe Gymora.
  * Liste de départ côté code (couleurs, icônes, type d'activité) ; la liste réelle vient de la table
  * `establishments` (voir lib/establishments.ts) et est enregistrée ici au chargement (`registerEntities`),
  * pour que `entity(id)`, `ENTITIES` et `ENTITY_IDS` connaissent aussi les établissements ajoutés depuis l'application.
@@ -7,7 +7,7 @@
 export type EntityKind = "sport" | "beaute" | "clinique";
 
 /** Identifiants des établissements d'origine (les nouveaux établissements ont un identifiant libre, typé de la même façon) */
-export type EntityId = "sports" | "lady" | "kids" | "power" | "clinic" | "institut" | "evolve";
+export type EntityId = "sports" | "lady" | "kids" | "power" | "clinic" | "institut" | "men";
 
 /** Icônes proposées pour un établissement (lucide, voir components/entity-icon.tsx) */
 export const ENTITY_ICONS = [
@@ -61,11 +61,11 @@ export type Entity = {
 const DEFAULTS: Entity[] = [
   {
     id: "sports",
-    name: "Complexe Moov'Up Sports",
-    short: "Moov'Up Sports",
+    name: "Gymora Centre",
+    short: "Gymora Centre",
     kind: "sport",
-    color: "#1a6d8e",
-    soft: "#eef6f9",
+    color: "#7048e8",
+    soft: "#f4f1fe",
     icon: "Dumbbell",
     tagline: "Musculation, fitness, piscine et football",
     activities: ["Musculation", "Fitness", "Piscine", "Football", "Coaching personnel", "Cours collectifs"],
@@ -73,8 +73,8 @@ const DEFAULTS: Entity[] = [
   },
   {
     id: "lady",
-    name: "Lady Moov'Up",
-    short: "Lady Moov'Up",
+    name: "Gymora Lady",
+    short: "Gymora Lady",
     kind: "sport",
     color: "#d9467a",
     soft: "#fdf0f5",
@@ -85,8 +85,8 @@ const DEFAULTS: Entity[] = [
   },
   {
     id: "kids",
-    name: "Moov'Up Kids",
-    short: "Moov'Up Kids",
+    name: "Gymora Kids",
+    short: "Gymora Kids",
     kind: "sport",
     color: "#e9a213",
     soft: "#fdf7e7",
@@ -97,8 +97,8 @@ const DEFAULTS: Entity[] = [
   },
   {
     id: "power",
-    name: "Moov'Up Power Gym",
-    short: "Power Gym",
+    name: "Gymora Power",
+    short: "Gymora Power",
     kind: "sport",
     color: "#c2410c",
     soft: "#fdf1ea",
@@ -109,8 +109,8 @@ const DEFAULTS: Entity[] = [
   },
   {
     id: "clinic",
-    name: "Anais Beauty Clinic",
-    short: "Anais Clinic",
+    name: "Gymora Spa",
+    short: "Gymora Spa",
     kind: "clinique",
     color: "#7c4dcc",
     soft: "#f4effc",
@@ -121,8 +121,8 @@ const DEFAULTS: Entity[] = [
   },
   {
     id: "institut",
-    name: "Anais Institut",
-    short: "Anais Institut",
+    name: "Gymora Beauty",
+    short: "Gymora Beauty",
     kind: "beaute",
     color: "#b4774a",
     soft: "#faf3ee",
@@ -132,9 +132,9 @@ const DEFAULTS: Entity[] = [
     audience: "Femmes",
   },
   {
-    id: "evolve",
-    name: "Evolve Hommes",
-    short: "Evolve Hommes",
+    id: "men",
+    name: "Gymora Men",
+    short: "Gymora Men",
     kind: "beaute",
     color: "#334155",
     soft: "#f1f4f7",

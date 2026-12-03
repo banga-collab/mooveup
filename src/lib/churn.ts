@@ -279,7 +279,7 @@ function pickEntity(main: string | null, hits: Hit[], a: Agg | undefined, entity
 
 function suggest(main: Hit, fullName: string, entityId: string): { action: ChurnAction; waText: string } {
   const e = entity(entityId);
-  const where = e?.short ?? "Moov'Up";
+  const where = e?.short ?? "Gymora";
   const hi = `Bonjour ${firstName(fullName)},`;
   const visit = e?.kind === "sport" ? "séance" : "rendez-vous";
   switch (main.signal) {

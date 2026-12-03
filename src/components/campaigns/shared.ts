@@ -13,7 +13,7 @@ export const CHANNEL_META: Record<CampaignChannel, { label: string; color: strin
 
 export const STATUS_META: Record<CampaignStatus, { label: string; color: string; soft: string }> = {
   brouillon: { label: "Brouillon", color: "#64748b", soft: "#f1f5f9" },
-  programmee: { label: "Programmée", color: "#c9611a", soft: "#fdf3eb" },
+  programmee: { label: "Programmée", color: "#6d9e13", soft: "#f7fde8" },
   envoyee: { label: "Envoyée", color: "#059669", soft: "#ecfdf5" },
 };
 

@@ -3,7 +3,7 @@ import { CalendarClock, CheckCircle2, Receipt, UserRound } from "lucide-react";
 import { getScope, type Scope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getContacts, getTeam } from "@/lib/data";
-import { PAY_LABEL, SALE_STATUS_LABEL, addDaysKey, agadirToIso, dayKey, fmtDate, fmtTime, mad } from "@/lib/utils";
+import { PAY_LABEL, SALE_STATUS_LABEL, addDaysKey, localToIso, dayKey, fmtDate, fmtTime, mad } from "@/lib/utils";
 import type { Appointment, CatalogItem, Contact, Sale, SaleItem } from "@/lib/types";
 import { Badge, Card, DescList, Empty, PageHeader } from "@/components/ui";
 import { EntityBadge } from "@/components/entity-icon";
@@ -32,8 +32,8 @@ export default async function ExpressPage({ searchParams }: { searchParams: Prom
       .from("appointments")
       .select("*")
       .in("entity_id", allowedIds)
-      .gte("starts_at", agadirToIso(today, "00:00"))
-      .lt("starts_at", agadirToIso(addDaysKey(today, 60), "00:00")),
+      .gte("starts_at", localToIso(today, "00:00"))
+      .lt("starts_at", localToIso(addDaysKey(today, 60), "00:00")),
   ]);
 
   let deskContacts: DeskContact[] = contacts.map((c) => ({ id: c.id, full_name: c.full_name, phone: c.phone, entity_ids: c.entity_ids }));

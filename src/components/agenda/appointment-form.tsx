@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, CalendarClock, ClipboardList, DoorOpen, Repeat, Save, UserRound } from "lucide-react";
 import type { EntityId } from "@/lib/entities";
 import type { AppointmentStatus } from "@/lib/types";
-import { APPT_STATUS_LABEL, agadirToIso, cn, fmtTime, mad } from "@/lib/utils";
+import { APPT_STATUS_LABEL, localToIso, cn, fmtTime, mad } from "@/lib/utils";
 import { REPEAT_LABEL, type RepeatFreq } from "@/lib/types-agenda";
 import { MAX_OCCURRENCES, isFreq, seriesDates, shortDay } from "./recurrence";
 import { ActionForm, type FormState } from "@/components/action-form";
@@ -102,7 +102,7 @@ export function AppointmentForm({
   const conflicts = useMemo(() => {
     const dur = Number(duration);
     if (!date || !/^\d{1,2}:\d{2}$/.test(time) || !dur) return { staff: null, room: null };
-    const s = new Date(agadirToIso(date, time)).getTime();
+    const s = new Date(localToIso(date, time)).getTime();
     const e = s + dur * 60000;
     const hit = (b: BusySlot) => {
       const bs = new Date(b.starts_at).getTime();
@@ -122,7 +122,7 @@ export function AppointmentForm({
     const clash = new Set<string>();
     if (staffId && dur && /^\d{1,2}:\d{2}$/.test(time)) {
       for (const d of dates) {
-        const s = new Date(agadirToIso(d, time)).getTime();
+        const s = new Date(localToIso(d, time)).getTime();
         const e = s + dur * 60000;
         if (busy.some((b) => b.staff_id === staffId && new Date(b.starts_at).getTime() < e && s < new Date(b.starts_at).getTime() + b.duration_min * 60000)) clash.add(d);
       }

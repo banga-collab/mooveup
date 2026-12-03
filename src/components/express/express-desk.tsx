@@ -5,7 +5,7 @@ import { AlertCircle, AlertTriangle, CalendarClock, Check, Loader2, Minus, Plus,
 import type { EntityId } from "@/lib/entities";
 import type { CatalogKind, PayMethod } from "@/lib/types";
 import type { ExpressMode } from "@/lib/types-agenda";
-import { PAY_LABEL, agadirToIso, cn, fmtTime, mad } from "@/lib/utils";
+import { PAY_LABEL, localToIso, cn, fmtTime, mad } from "@/lib/utils";
 import { expressCheckout } from "@/actions/express";
 import { matchText as matchesQuery } from "@/components/agenda/recurrence";
 import { ContactLink } from "@/components/quick-view/contact-link";
@@ -43,7 +43,7 @@ const phoneKey = (p: string | null) => {
 };
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
-/** Prochain quart d'heure (heure d'Agadir) */
+/** Prochain quart d'heure (heure locale) */
 function nextQuarter() {
   const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Africa/Casablanca" }).format(new Date());
   let m = Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
@@ -144,7 +144,7 @@ export function ExpressDesk({
 
   const conflict = useMemo(() => {
     if (mode !== "rdv" || !staffId || !main || !/^\d{2}:\d{2}$/.test(time)) return null;
-    const s = new Date(agadirToIso(date, time)).getTime();
+    const s = new Date(localToIso(date, time)).getTime();
     const e = s + (main.duration_min ?? 60) * 60000;
     return busy.find((b) => b.staff_id === staffId && new Date(b.starts_at).getTime() < e && s < new Date(b.starts_at).getTime() + b.duration_min * 60000) ?? null;
   }, [mode, staffId, main, date, time, busy]);

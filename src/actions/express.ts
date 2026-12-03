@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getProfile, getScope } from "@/lib/auth";
 import { entity } from "@/lib/entities";
-import { PAY_LABEL, agadirToIso, fmtDate, fmtTime, mad } from "@/lib/utils";
+import { PAY_LABEL, localToIso, fmtDate, fmtTime, mad } from "@/lib/utils";
 import type { CatalogItem, Contact, PayMethod, Profile } from "@/lib/types";
 import type { ExpressInput } from "@/lib/types-agenda";
 import { formatPhone, phoneDigits } from "@/components/contacts/helpers";
@@ -63,7 +63,7 @@ export async function expressCheckout(input: ExpressInput): Promise<ExpressResul
   if (input.mode === "rdv") {
     const r = input.rdv;
     if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || !/^\d{2}:\d{2}$/.test(r.time)) return { error: "Indiquez la date et l'heure du rendez-vous." };
-    rdvStart = agadirToIso(r.date, r.time);
+    rdvStart = localToIso(r.date, r.time);
     if (new Date(rdvStart).getTime() < Date.now() - 6 * 3600_000) return { error: "Le rendez-vous est dans le passé : vérifiez la date." };
     if (r.staff_id) {
       const { data } = await supabase.from("profiles").select("*").eq("id", r.staff_id).maybeSingle();
@@ -74,8 +74,8 @@ export async function expressCheckout(input: ExpressInput): Promise<ExpressResul
         .from("appointments")
         .select("*")
         .eq("staff_id", r.staff_id)
-        .gte("starts_at", agadirToIso(r.date, "00:00"))
-        .lt("starts_at", agadirToIso(r.date, "23:59"));
+        .gte("starts_at", localToIso(r.date, "00:00"))
+        .lt("starts_at", localToIso(r.date, "23:59"));
       const s = new Date(rdvStart).getTime();
       const clash = ((same ?? []) as { starts_at: string; duration_min: number; status: string; service: string }[]).find((a) => {
         if (a.status === "annule" || a.status === "absent") return false;
@@ -111,7 +111,7 @@ export async function expressCheckout(input: ExpressInput): Promise<ExpressResul
         email: null,
         sex: null,
         birth_date: null,
-        city: "Agadir",
+        city: "Casablanca",
         source: "passage",
         tags: [],
         entity_ids: [input.entity_id],

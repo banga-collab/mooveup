@@ -37,7 +37,7 @@ export async function ContactAccess({ contact, scope, me }: ContactTabProps) {
   const svg = await qrSvg(card.code);
   const first = contact.full_name.split(" ")[0];
   const publicUrl = `${origin}/reserver/carte/${card.code}`;
-  const wa = waLink(contact.phone, `Bonjour ${first}, voici votre carte d'accès Moov'Up : ${publicUrl}\nCode : ${card.code}\nPrésentez ce QR code à l'accueil à chaque visite.`);
+  const wa = waLink(contact.phone, `Bonjour ${first}, voici votre carte d'accès Gymora : ${publicUrl}\nCode : ${card.code}\nPrésentez ce QR code à l'accueil à chaque visite.`);
   const canRegen = me.role !== "staff";
 
   return (

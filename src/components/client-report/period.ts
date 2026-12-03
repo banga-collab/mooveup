@@ -1,6 +1,6 @@
 import { addDaysKey, dayKey, fmtDate } from "@/lib/utils";
 
-/* Périodes des rapports clients (fuseau d'Agadir). */
+/* Périodes des rapports clients (fuseau local). */
 
 export type PeriodId = "mois" | "precedent" | "trimestre" | "annee" | "perso";
 

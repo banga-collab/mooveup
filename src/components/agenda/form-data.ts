@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { getTeam, getContacts } from "@/lib/data";
 import type { Scope } from "@/lib/auth";
-import { addDaysKey, agadirToIso, dayKey } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey } from "@/lib/utils";
 import type { Appointment, CatalogItem, Contact } from "@/lib/types";
 import type { BusySlot, FormEntity, FormItem, FormStaff } from "./appointment-form";
 
@@ -21,8 +21,8 @@ export async function loadAppointmentFormData(scope: Scope, opts: { extraContact
       .from("appointments")
       .select("*")
       .in("entity_id", allowedIds)
-      .gte("starts_at", agadirToIso(addDaysKey(from, -1), "00:00"))
-      .lt("starts_at", agadirToIso(addDaysKey(today, 120), "00:00")),
+      .gte("starts_at", localToIso(addDaysKey(from, -1), "00:00"))
+      .lt("starts_at", localToIso(addDaysKey(today, 120), "00:00")),
   ]);
 
   let pickerContacts = contacts;

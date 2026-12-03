@@ -5,7 +5,7 @@ import type { CatalogItem } from "@/lib/types";
 import { BookingWizard, type BookItem } from "@/components/booking/wizard";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: { absolute: "Réserver en ligne · Moov'Up Agadir" } };
+export const metadata = { title: { absolute: "Réserver en ligne · Gymora" } };
 
 export default async function ReservePage({ searchParams }: { searchParams: Promise<{ e?: string; p?: string }> }) {
   const sp = await searchParams;

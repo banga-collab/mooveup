@@ -6,7 +6,7 @@ import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { EntityId } from "@/lib/entities";
 import type { ActivityKind, Campaign, CampaignChannel, Profile } from "@/lib/types";
-import { CHANNEL_LABEL, agadirToIso, str } from "@/lib/utils";
+import { CHANNEL_LABEL, localToIso, str } from "@/lib/utils";
 import type { FormState } from "@/components/action-form";
 import { flash } from "@/lib/flash";
 import { firstName, parseSegment, personalize } from "@/components/campaigns/shared";
@@ -75,7 +75,7 @@ export async function saveCampaign(_state: FormState, formData: FormData): Promi
     const date = str(formData.get("date"));
     const time = str(formData.get("time"));
     if (!date || !time) return { error: "Indiquez la date et l'heure d'envoi." };
-    scheduledAt = agadirToIso(date, time);
+    scheduledAt = localToIso(date, time);
     if (new Date(scheduledAt).getTime() <= Date.now()) return { error: "La date d'envoi doit être dans le futur." };
   }
 

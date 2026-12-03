@@ -5,13 +5,13 @@ import { DEFAULT_ENTITIES } from "../entities";
 type Row = Record<string, any>;
 
 const CONTACT: Record<string, [address: string, phone: string]> = {
-  sports: ["Bd Mohammed V, Agadir", "05 28 84 10 10"],
-  lady: ["Av. Hassan II, Agadir", "05 28 84 10 20"],
-  kids: ["Bd Mohammed V, Agadir", "05 28 84 10 30"],
-  power: ["Hay Dakhla, Agadir", "05 28 84 10 40"],
-  clinic: ["Av. du 29 Février, Agadir", "05 28 84 20 10"],
-  institut: ["Av. du 29 Février, Agadir", "05 28 84 20 20"],
-  evolve: ["Founty, Agadir", "05 28 84 30 10"],
+  sports: ["Bd Mohammed V, Casablanca", "05 28 84 10 10"],
+  lady: ["Av. Hassan II, Casablanca", "05 28 84 10 20"],
+  kids: ["Bd Mohammed V, Casablanca", "05 28 84 10 30"],
+  power: ["Hay Hassani, Casablanca", "05 28 84 10 40"],
+  clinic: ["Av. du 29 Février, Casablanca", "05 28 84 20 10"],
+  institut: ["Av. du 29 Février, Casablanca", "05 28 84 20 20"],
+  men: ["Anfa, Casablanca", "05 28 84 30 10"],
 };
 
 /** Produits vendus en boutique : prix, taux d'achat, seuil, fournisseur, établissements et stock */
@@ -21,17 +21,17 @@ const PRODUCTS: P[] = [
   { name: "Créatine 300 g", category: "Boutique", price: 280, cost: 0.55, alert: 4, supplier: "Atlas", stock: { sports: 9 } },
   { name: "Barre protéinée", category: "Snacking", price: 25, cost: 0.5, alert: 20, supplier: "Atlas", stock: { sports: 64, lady: 0, power: 38 } },
   { name: "Boisson isotonique 50 cl", category: "Snacking", price: 15, cost: 0.45, alert: 24, stock: { sports: 96, lady: 30, kids: 18, power: 52 } },
-  { name: "Bouteille Moov'Up", category: "Boutique", price: 60, cost: 0.35, alert: 10, supplier: "Souss", stock: { lady: 14, kids: 22, power: 12 } },
-  { name: "Serviette microfibre Moov'Up", category: "Boutique", price: 90, cost: 0.4, alert: 6, supplier: "Souss", stock: { sports: 18, lady: 9, power: 4 } },
-  { name: "Tapis de yoga", category: "Boutique", price: 220, cost: 0.5, alert: 3, supplier: "Souss", stock: { sports: 5 } },
-  { name: "Lunettes de natation", category: "Natation", price: 90, cost: 0.45, alert: 5, supplier: "Souss", stock: { sports: 12, kids: 7, lady: 6 } },
-  { name: "Bonnet de bain enfant", category: "Natation", price: 50, cost: 0.4, alert: 6, supplier: "Souss", stock: { kids: 2, sports: 10 } },
-  { name: "Huile d'argan 100 ml", category: "Boutique", price: 150, cost: 0.45, alert: 5, supplier: "Tifaout", stock: { clinic: 8, evolve: 6 } },
-  { name: "Savon noir beldi", category: "Hammam", price: 60, cost: 0.35, alert: 8, supplier: "Tifaout", stock: { institut: 26, evolve: 9 } },
-  { name: "Ghassoul 200 g", category: "Hammam", price: 45, cost: 0.4, alert: 8, supplier: "Tifaout", stock: { institut: 17, evolve: 5 } },
+  { name: "Bouteille Gymora", category: "Boutique", price: 60, cost: 0.35, alert: 10, supplier: "Atlas", stock: { lady: 14, kids: 22, power: 12 } },
+  { name: "Serviette microfibre Gymora", category: "Boutique", price: 90, cost: 0.4, alert: 6, supplier: "Atlas", stock: { sports: 18, lady: 9, power: 4 } },
+  { name: "Tapis de yoga", category: "Boutique", price: 220, cost: 0.5, alert: 3, supplier: "Atlas", stock: { sports: 5 } },
+  { name: "Lunettes de natation", category: "Natation", price: 90, cost: 0.45, alert: 5, supplier: "Atlas", stock: { sports: 12, kids: 7, lady: 6 } },
+  { name: "Bonnet de bain enfant", category: "Natation", price: 50, cost: 0.4, alert: 6, supplier: "Atlas", stock: { kids: 2, sports: 10 } },
+  { name: "Huile d'argan 100 ml", category: "Boutique", price: 150, cost: 0.45, alert: 5, supplier: "Tifaout", stock: { clinic: 8, men: 6 } },
+  { name: "Savon noir beldi", category: "Hammam", price: 60, cost: 0.35, alert: 8, supplier: "Tifaout", stock: { institut: 26, men: 9 } },
+  { name: "Ghassoul 200 g", category: "Hammam", price: 45, cost: 0.4, alert: 8, supplier: "Tifaout", stock: { institut: 17, men: 5 } },
   { name: "Crème solaire SPF 50", category: "Dermo-cosmétique", price: 220, cost: 0.55, alert: 4, stock: { clinic: 11, institut: 6 } },
   { name: "Sérum acide hyaluronique", category: "Dermo-cosmétique", price: 380, cost: 0.5, alert: 3, stock: { clinic: 3 } },
-  { name: "Cire coiffante", category: "Barbier", price: 95, cost: 0.42, alert: 5, stock: { evolve: 14 } },
+  { name: "Cire coiffante", category: "Barbier", price: 95, cost: 0.42, alert: 5, stock: { men: 14 } },
 ];
 
 /** Code EAN-13 marocain (préfixe 611) avec clé de contrôle */
@@ -124,9 +124,9 @@ export function seedEstablishments(db: SeedDB, h: SeedHelpers): SeedDB {
 
   /* ---------- Transferts entre établissements ---------- */
   const PLAN: [from: string, to: string, offset: number, lines: [name: string, qty: number][], note: string | null][] = [
-    ["sports", "power", -21, [["Bouteille Moov'Up", 10], ["Boisson isotonique 50 cl", 24]], "Ouverture du rayon boutique Power Gym"],
-    ["sports", "lady", -13, [["Serviette microfibre Moov'Up", 6]], null],
-    ["institut", "evolve", -9, [["Savon noir beldi", 8], ["Ghassoul 200 g", 6]], "Rupture chez Evolve avant la livraison Tifaout"],
+    ["sports", "power", -21, [["Bouteille Gymora", 10], ["Boisson isotonique 50 cl", 24]], "Ouverture du rayon boutique Gymora Power"],
+    ["sports", "lady", -13, [["Serviette microfibre Gymora", 6]], null],
+    ["institut", "men", -9, [["Savon noir beldi", 8], ["Ghassoul 200 g", 6]], "Rupture chez Gymora Men avant la livraison Tifaout"],
     ["power", "sports", -5, [["Créatine 300 g", 4]], null],
     ["sports", "kids", -2, [["Lunettes de natation", 5], ["Bonnet de bain enfant", 4]], "Stage natation des vacances"],
   ];

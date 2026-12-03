@@ -33,7 +33,7 @@ export default async function KidsParentPage({ params }: { params: Promise<{ id:
     : [first];
   if (!kids.some((k) => k.id === first.id)) kids.unshift(first);
 
-  const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, ici l'équipe Moov'Up Kids.`);
+  const wa = waLink(parent.phone, `Bonjour ${parent.name.split(" ")[0]}, ici l'équipe Gymora Kids.`);
   const second = firstChild?.parent2_name ? { name: firstChild.parent2_name, phone: firstChild.parent2_phone, relation: firstChild.parent2_relation } : null;
 
   const perm = (ok: boolean | undefined, label: string) => (

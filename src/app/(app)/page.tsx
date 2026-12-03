@@ -4,7 +4,7 @@ import { getProfile, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { entity } from "@/lib/entities";
 import { byId, lastMonths, monthKey } from "@/lib/data";
-import { APPT_STATUS_LABEL, addDaysKey, agadirHour, agadirToIso, cn, dayKey, fmtTime, mad, madShort, pct } from "@/lib/utils";
+import { APPT_STATUS_LABEL, addDaysKey, localHour, localToIso, cn, dayKey, fmtTime, mad, madShort, pct } from "@/lib/utils";
 import type { Appointment, AppointmentStatus, Contact, Lead, Sale, Subscription } from "@/lib/types";
 import { ShortcutTile } from "@/components/stat-tile";
 import { KpiStrip } from "@/components/kpi-strip";
@@ -34,9 +34,9 @@ export default async function Dashboard() {
   const from = `${months[0]!.key}-01`;
 
   const [{ data: salesRaw }, { data: apptRaw }, { data: subsRaw }, { data: leadsRaw }, { count: tasksDue }, { count: clientsCount }, { count: newContacts }] = await Promise.all([
-    supabase.from("sales").select("*").in("entity_id", scope.ids).gte("sold_at", agadirToIso(from, "00:00")),
+    supabase.from("sales").select("*").in("entity_id", scope.ids).gte("sold_at", localToIso(from, "00:00")),
     // Aujourd'hui et demain (demain : pour les RDV à confirmer)
-    supabase.from("appointments").select("*").in("entity_id", scope.ids).gte("starts_at", agadirToIso(today, "00:00")).lt("starts_at", agadirToIso(addDaysKey(today, 2), "00:00")).order("starts_at"),
+    supabase.from("appointments").select("*").in("entity_id", scope.ids).gte("starts_at", localToIso(today, "00:00")).lt("starts_at", localToIso(addDaysKey(today, 2), "00:00")).order("starts_at"),
     supabase.from("subscriptions").select("*").in("entity_id", scope.ids).eq("status", "actif"),
     supabase.from("leads").select("*").in("entity_id", scope.ids),
     supabase.from("tasks").select("id", { count: "exact", head: true }).in("entity_id", scope.ids).eq("done", false).lte("due_date", today),
@@ -114,7 +114,7 @@ export default async function Dashboard() {
     }
   }
 
-  const hour = agadirHour();
+  const hour = localHour();
   const hello = hour < 12 ? "Bonjour" : hour < 18 ? "Bon après-midi" : "Bonsoir";
   const first = (me.full_name || "").split(" ")[0];
   const dateLabel = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Casablanca" }).format(new Date());

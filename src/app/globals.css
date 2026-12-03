@@ -3,27 +3,27 @@
 /* La variante dark: suit la classe « dark » posée sur <html> (choix du membre : clair / sombre / système) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ===== Moov'Up CRM : design minimaliste ===== */
+/* ===== Gymora CRM : design minimaliste ===== */
 @theme {
-  --color-brand-50: #eef6f9;
-  --color-brand-100: #d5e9f0;
-  --color-brand-200: #a9d1e0;
-  --color-brand-300: #74b2ca;
-  --color-brand-400: #3f8fae;
-  --color-brand-500: #1a6d8e;
-  --color-brand-600: #155a76;
-  --color-brand-700: #12495f;
-  --color-brand-800: #0f3a4b;
-  --color-brand-900: #0b2a37;
+  --color-brand-50: #f4f1fe;
+  --color-brand-100: #e9e3fd;
+  --color-brand-200: #d4c8fb;
+  --color-brand-300: #b5a1f7;
+  --color-brand-400: #9273f1;
+  --color-brand-500: #7048e8;
+  --color-brand-600: #5b34d1;
+  --color-brand-700: #4a29aa;
+  --color-brand-800: #3b2386;
+  --color-brand-900: #2b1a61;
 
-  --color-accent-50: #fdf3eb;
-  --color-accent-100: #fbe3d0;
-  --color-accent-200: #f6c39d;
-  --color-accent-300: #f1a26a;
-  --color-accent-400: #ec8a45;
-  --color-accent-500: #e8782a;
-  --color-accent-600: #c9611a;
-  --color-accent-700: #a14c14;
+  --color-accent-50: #f7fde8;
+  --color-accent-100: #eefbcd;
+  --color-accent-200: #dcf6a0;
+  --color-accent-300: #c3ee68;
+  --color-accent-400: #a8e03b;
+  --color-accent-500: #8cc61d;
+  --color-accent-600: #6d9e13;
+  --color-accent-700: #537813;
 
   --color-ink: #111827;
   --color-muted: #6b7280;
@@ -84,23 +84,23 @@ html[lang="ar"] body { letter-spacing: 0; }
     --color-slate-800: #dce2e9;
     --color-slate-900: #eef1f5;
 
-    /* Bleu Moov'Up */
-    --color-brand-50: #11252f;
-    --color-brand-100: #15303d;
-    --color-brand-200: #1c4357;
-    --color-brand-300: #2f6a84;
-    --color-brand-600: #6db4d1;
-    --color-brand-700: #8cc5dc;
-    --color-brand-800: #acd6e7;
-    --color-brand-900: #d2e9f2;
+    /* Violet Gymora */
+    --color-brand-50: #1c1633;
+    --color-brand-100: #241b42;
+    --color-brand-200: #33275e;
+    --color-brand-300: #4d3a8f;
+    --color-brand-600: #a68cf5;
+    --color-brand-700: #bba8f8;
+    --color-brand-800: #d0c3fa;
+    --color-brand-900: #e6defd;
 
-    /* Orange */
-    --color-accent-50: #2a1b10;
-    --color-accent-100: #3a2414;
-    --color-accent-200: #5a361b;
-    --color-accent-300: #8a5326;
-    --color-accent-600: #f2a066;
-    --color-accent-700: #f6b98c;
+    /* Citron vert (accent) */
+    --color-accent-50: #1c2410;
+    --color-accent-100: #253214;
+    --color-accent-200: #364a1a;
+    --color-accent-300: #526f22;
+    --color-accent-600: #b5e65a;
+    --color-accent-700: #c9ef85;
 
     /* Vert */
     --color-emerald-50: #0e2720;
@@ -161,12 +161,12 @@ html[lang="ar"] body { letter-spacing: 0; }
     .dark .bg-ink\/30, .dark .bg-slate-900\/20 { background-color: rgb(0 0 0 / 0.55); }
     .dark .bg-slate-900 { background-color: #05070a; }
     .dark .bg-slate-800 { background-color: #1d232c; }
-    .dark .bg-brand-600, .dark .hover\:bg-brand-600:hover { background-color: #155a76; }
-    .dark .bg-brand-700 { background-color: #12495f; }
-    .dark .bg-accent-600, .dark .hover\:bg-accent-600:hover { background-color: #c9611a; }
+    .dark .bg-brand-600, .dark .hover\:bg-brand-600:hover { background-color: #5b34d1; }
+    .dark .bg-brand-700 { background-color: #4a29aa; }
+    .dark .bg-accent-600, .dark .hover\:bg-accent-600:hover { background-color: #6d9e13; }
     .dark .text-brand-500 { color: #5aa7c7; }
-    .dark .border-brand-500 { border-color: #3f8fae; }
-    .dark img[src*="logo.png"] { filter: brightness(1.55) contrast(0.95); }
+    .dark .border-brand-500 { border-color: #9273f1; }
+    .dark img[src*="logo.png"] { content: url("/logo-white.png"); }
   }
 }
 

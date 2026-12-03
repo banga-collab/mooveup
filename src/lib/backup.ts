@@ -164,11 +164,11 @@ export function listTables(): string[] {
   return out;
 }
 
-/** Nom du fichier : moovup-sauvegarde-AAAA-MM-JJ.json (jour à Agadir) */
+/** Nom du fichier : gymora-sauvegarde-AAAA-MM-JJ.json (jour en heure locale) */
 export function backupFileName(d: Date = new Date()) {
-  return `moovup-sauvegarde-${dayKey(d)}.json`;
+  return `gymora-sauvegarde-${dayKey(d)}.json`;
 }
-export const BACKUP_FILE_RE = /^moovup-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/;
+export const BACKUP_FILE_RE = /^gymora-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/;
 
 /* ---------- Clients ---------- */
 

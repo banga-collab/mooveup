@@ -1,10 +1,10 @@
-/* Moov'Up CRM : service worker (application installable + accueil hors ligne).
+/* Gymora CRM : service worker (application installable + accueil hors ligne).
  * - Fichiers statiques : cache (en production, les noms de fichiers changent à chaque version).
  * - Pages : réseau d'abord ; /acces et /tablette sont gardées pour rouvrir l'accueil sans réseau ;
  *   sinon page « hors ligne » sobre.
  * - Les données (actions serveur, RSC) ne sont jamais mises en cache.
  */
-const VERSION = "moovup-v1";
+const VERSION = "gymora-v1";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const DEV = new URL(self.location.href).searchParams.get("dev") === "1";

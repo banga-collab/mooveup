@@ -3,7 +3,7 @@ import type { ChartSpec } from "./types";
 
 /* Graphiques en SVG statique pour les exports PDF (aucune dépendance, rendu net à l'impression). */
 
-export const PALETTE = ["#1a6d8e", "#74b2ca", "#94a3b8", "#12495f", "#cbd5e1", "#e8782a"];
+export const PALETTE = ["#7048e8", "#b5a1f7", "#94a3b8", "#4a29aa", "#cbd5e1", "#8cc61d"];
 const AXIS = "#6b7280";
 const GRID = "#e5e7eb";
 const FONT = `font-family="Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"`;

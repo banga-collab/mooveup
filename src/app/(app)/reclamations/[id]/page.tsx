@@ -26,7 +26,7 @@ export default async function ReclamationPage({ params }: { params: Promise<{ id
   if (!c || !scope.allowed.some((e) => e.id === c.entity_id)) notFound();
   const team = await getTeam({ ...scope, ids: [c.entity_id] });
   const assignee = team.find((p) => p.id === c.assigned_to);
-  const wa = waLink(c.contact_phone, `Bonjour ${c.contact_name ?? ""}, ici ${entity(c.entity_id)?.short ?? "Moov'Up"}. Merci pour votre signalement ${c.ref} : `.replace("  ", " "));
+  const wa = waLink(c.contact_phone, `Bonjour ${c.contact_name ?? ""}, ici ${entity(c.entity_id)?.short ?? "Gymora"}. Merci pour votre signalement ${c.ref} : `.replace("  ", " "));
   const done = c.status === "resolue";
 
   return (

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { isoToAgadir } from "@/lib/utils";
+import { isoToLocal } from "@/lib/utils";
 import { saveAppointmentPlus } from "@/actions/agenda-plus";
 import { REPEAT_LABEL, type AppointmentSeries, type SeriesAppointment } from "@/lib/types-agenda";
 import { PageHeader } from "@/components/ui";
@@ -23,7 +23,7 @@ export default async function EditAppointmentPage({ params }: { params: Promise<
     series = data as AppointmentSeries | null;
   }
 
-  const { date, time } = isoToAgadir(appt.starts_at);
+  const { date, time } = isoToLocal(appt.starts_at);
   const data = await loadAppointmentFormData(scope, { extraContactId: appt.contact_id, aroundDate: date });
   const back = `/agenda?date=${date}&sel=${appt.id}`;
 

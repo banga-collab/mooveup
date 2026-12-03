@@ -9,7 +9,7 @@ import { exportHref } from "@/lib/export/client";
 import type { ExportFormat } from "@/lib/export/types";
 
 const ITEMS: Record<ExportFormat, { label: string; hint: string; icon: typeof FileText }> = {
-  xlsx: { label: "Excel", hint: "Classeur .xlsx avec en-tête Moov'Up", icon: FileSpreadsheet },
+  xlsx: { label: "Excel", hint: "Classeur .xlsx avec en-tête Gymora", icon: FileSpreadsheet },
   pdf: { label: "PDF", hint: "Mise en page A4, impression", icon: FileText },
   csv: { label: "CSV", hint: "Données brutes (séparateur ;)", icon: FileType2 },
 };
@@ -28,7 +28,7 @@ export function ExportMenu({
   compact,
   disabled,
   className,
-  title = "Exporter (Excel, PDF ou CSV) avec l'en-tête Moov'Up",
+  title = "Exporter (Excel, PDF ou CSV) avec l'en-tête Gymora",
 }: {
   href?: string;
   onExport?: (format: ExportFormat) => void | Promise<void>;

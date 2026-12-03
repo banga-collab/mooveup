@@ -1,5 +1,5 @@
 -- =====================================================================
---  Moov'Up CRM : SCRIPT COMPLET DE LA BASE (à exécuter en une seule fois)
+--  Gymora CRM : SCRIPT COMPLET DE LA BASE (à exécuter en une seule fois)
 --  Supabase → SQL Editor → New query → coller tout ce fichier → Run.
 --
 --  Fichier GÉNÉRÉ par « node scripts/build-sql.mjs » : ne pas le modifier à la main.
@@ -16,9 +16,9 @@
 -- #####################################################################
 
 -- =====================================================================
---  Moov'Up CRM : CRM du groupe Moov'Up (Agadir)
+--  Gymora CRM : CRM du groupe Gymora
 --  À coller tel quel dans Supabase → SQL Editor → Run.
---  Établissements : sports, lady, kids, power, clinic, institut, evolve
+--  Établissements : sports, lady, kids, power, clinic, institut, men
 -- =====================================================================
 
 create extension if not exists "pgcrypto";
@@ -302,14 +302,14 @@ create policy "campaigns access" on public.campaigns for all
 -- ##  finance.sql
 -- #####################################################################
 
--- Moov'Up CRM — module Finance & contrôle
+-- Gymora CRM — module Finance & contrôle
 -- Réglages du groupe, clôtures de caisse, dépenses, journal des actions.
 -- À exécuter après schema.sql (utilise my_role(), is_direction(), can_see_entity()).
 
 -- ---------- Réglages (une seule ligne, id = 1) ----------
 create table if not exists public.settings (
   id int primary key default 1 check (id = 1),
-  company_name text not null default 'Groupe Moov''Up',
+  company_name text not null default 'Groupe Gymora',
   address text not null default '',
   phone text not null default '',
   email text not null default '',
@@ -439,7 +439,7 @@ create policy "justificatifs upload" on storage.objects for insert to authentica
 -- #####################################################################
 
 -- ============================================================
--- Moov'Up CRM : fidélité groupe, cartes cadeaux, parrainage,
+-- Gymora CRM : fidélité groupe, cartes cadeaux, parrainage,
 -- rappels WhatsApp automatiques et avis clients.
 -- À exécuter après schema.sql.
 -- ============================================================
@@ -607,7 +607,7 @@ create policy "reviews access" on public.reviews for all using (public.can_see_e
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM · Module Accueil : cartes membres (QR), entrées, réservations en ligne
+-- Gymora CRM · Module Accueil : cartes membres (QR), entrées, réservations en ligne
 -- À exécuter après schema.sql (utilise my_role(), can_see_entity(), can_see_any()).
 -- =====================================================================
 
@@ -696,12 +696,12 @@ create policy "online_bookings access" on public.online_bookings for all
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM : dossiers clinique / institut / barbier et Moov'Up Kids
+-- Gymora CRM : dossiers clinique / institut / barbier et Gymora Kids
 -- À exécuter après schema.sql (utilise my_role(), is_direction(), can_see_entity()).
 -- =====================================================================
 
 -- Accès aux données médicales : direction, ou membre actif (manager, équipe,
--- réception) rattaché à Anais Clinic ou Anais Institut.
+-- réception) rattaché à Gymora Spa ou Gymora Beauty.
 create or replace function public.can_see_medical() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (
@@ -731,7 +731,7 @@ create table if not exists public.care_profiles (
 -- ---------- Fiches techniques par séance ----------
 create table if not exists public.treatment_records (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   appointment_id uuid references public.appointments(id) on delete set null,
   performed_at timestamptz not null default now(),
@@ -754,7 +754,7 @@ create index if not exists treatment_records_next on public.treatment_records (n
 -- ---------- Consentements signés ----------
 create table if not exists public.consents (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   template text not null check (template in ('laser','injection','peeling','epilation','soin')),
   title text not null,
@@ -771,7 +771,7 @@ create index if not exists consents_contact on public.consents (contact_id);
 -- url : chemin dans le bucket privé « care-photos » (Storage) ou data URL en démo.
 create table if not exists public.care_photos (
   id uuid primary key default gen_random_uuid(),
-  entity_id text not null check (entity_id in ('clinic','institut','evolve')),
+  entity_id text not null check (entity_id in ('clinic','institut','men')),
   contact_id uuid not null references public.contacts(id) on delete cascade,
   kind text not null check (kind in ('avant','apres')),
   zone text not null,
@@ -783,7 +783,7 @@ create table if not exists public.care_photos (
 );
 create index if not exists care_photos_contact on public.care_photos (contact_id, taken_on);
 
--- ---------- Moov'Up Kids ----------
+-- ---------- Gymora Kids ----------
 create table if not exists public.kids_groups (
   id uuid primary key default gen_random_uuid(),
   entity_id text not null default 'kids',
@@ -861,7 +861,7 @@ create policy "care_profiles access" on public.care_profiles for all
   using (public.can_see_medical()) with check (public.can_see_medical());
 
 -- Séances, consentements, photos : établissement visible ET accès médical
--- pour la clinique / l'institut ; l'équipe Evolve voit seulement les fiches d'Evolve.
+-- pour la clinique / l'institut ; l'équipe Gymora Men voit seulement les fiches de Gymora Men.
 do $$
 declare t text;
 begin
@@ -869,12 +869,12 @@ begin
     execute format('drop policy if exists "%1$s access" on public.%1$I', t);
     execute format(
       'create policy "%1$s access" on public.%1$I for all
-         using (public.can_see_entity(entity_id) and (entity_id = ''evolve'' or public.can_see_medical()))
-         with check (public.can_see_entity(entity_id) and (entity_id = ''evolve'' or public.can_see_medical()))', t);
+         using (public.can_see_entity(entity_id) and (entity_id = ''men'' or public.can_see_medical()))
+         with check (public.can_see_entity(entity_id) and (entity_id = ''men'' or public.can_see_medical()))', t);
   end loop;
 end $$;
 
--- Kids : toute l'équipe qui a accès à Moov'Up Kids
+-- Kids : toute l'équipe qui a accès à Gymora Kids
 do $$
 declare t text;
 begin
@@ -911,7 +911,7 @@ create policy "care photos delete" on storage.objects for delete
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM — Planning équipe, pointage, commissions et stock
+-- Gymora CRM — Planning équipe, pointage, commissions et stock
 -- À exécuter après schema.sql (utilise can_see_entity, can_see_any, my_role).
 -- =====================================================================
 
@@ -1080,7 +1080,7 @@ create policy "stock_movements sales" on public.stock_movements for insert
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM — Agenda : rendez-vous récurrents (séries)
+-- Gymora CRM — Agenda : rendez-vous récurrents (séries)
 -- À exécuter après schema.sql (utilise can_see_entity, my_role).
 -- =====================================================================
 
@@ -1126,7 +1126,7 @@ create policy "appointment_series write" on public.appointment_series for all
 -- #####################################################################
 
 -- ============================================================
--- Moov'Up CRM : entreprises partenaires (conventions salariés)
+-- Gymora CRM : entreprises partenaires (conventions salariés)
 -- et facturation mensuelle groupée. À exécuter après schema.sql.
 -- ============================================================
 
@@ -1273,7 +1273,7 @@ create policy "company events insert" on public.company_events for insert with c
 -- ##  establishments.sql
 -- #####################################################################
 
--- Moov'Up CRM — établissements, caisse (paiements mixtes, entrées/sorties), stock multi-établissements
+-- Gymora CRM — établissements, caisse (paiements mixtes, entrées/sorties), stock multi-établissements
 -- À exécuter après schema.sql, finance.sql et ops.sql (utilise my_role(), is_direction(), can_see_entity()).
 
 -- ---------- Établissements ----------
@@ -1295,13 +1295,13 @@ create table if not exists public.establishments (
 );
 
 insert into public.establishments (id, name, short, kind, color, icon, tagline, activities, audience, address, phone, position) values
-  ('sports', 'Complexe Moov''Up Sports', 'Moov''Up Sports', 'sport', '#1a6d8e', 'Dumbbell', 'Musculation, fitness, piscine et football', array['Musculation','Fitness','Piscine','Football','Coaching personnel','Cours collectifs'], 'Mixte', 'Bd Mohammed V, Agadir', '05 28 84 10 10', 1),
-  ('lady', 'Lady Moov''Up', 'Lady Moov''Up', 'sport', '#d9467a', 'Flower2', 'Fitness 100 % féminin', array['Fitness','Zumba','Yoga','Pilates','Aquagym','Coaching personnel'], 'Femmes', 'Av. Hassan II, Agadir', '05 28 84 10 20', 2),
-  ('kids', 'Moov''Up Kids', 'Moov''Up Kids', 'sport', '#e9a213', 'Smile', 'Sport et éveil pour les enfants', array['Natation enfants','Football école','Gym enfants','Arts martiaux','Stages vacances','Anniversaires'], 'Enfants', 'Bd Mohammed V, Agadir', '05 28 84 10 30', 3),
-  ('power', 'Moov''Up Power Gym', 'Power Gym', 'sport', '#c2410c', 'Zap', 'Musculation et force', array['Musculation','Powerlifting','CrossTraining','Cardio','Coaching personnel'], 'Mixte', 'Hay Dakhla, Agadir', '05 28 84 10 40', 4),
-  ('clinic', 'Anais Beauty Clinic', 'Anais Clinic', 'clinique', '#7c4dcc', 'Stethoscope', 'Médecine esthétique', array['Consultation','Injections','Laser','Peeling','Soins du visage médicaux','Amincissement'], 'Mixte', 'Av. du 29 Février, Agadir', '05 28 84 20 10', 5),
-  ('institut', 'Anais Institut', 'Anais Institut', 'beaute', '#b4774a', 'Sparkles', 'Beauté, hammam et bien-être', array['Hammam','Massage','Épilation','Soins du visage','Manucure / pédicure','Coiffure'], 'Femmes', 'Av. du 29 Février, Agadir', '05 28 84 20 20', 6),
-  ('evolve', 'Evolve Hommes', 'Evolve Hommes', 'beaute', '#334155', 'Scissors', 'Barbier et soins pour hommes', array['Coupe','Barbe','Soins du visage','Hammam','Massage'], 'Hommes', 'Founty, Agadir', '05 28 84 30 10', 7)
+  ('sports', 'Gymora Centre', 'Gymora Centre', 'sport', '#7048e8', 'Dumbbell', 'Musculation, fitness, piscine et football', array['Musculation','Fitness','Piscine','Football','Coaching personnel','Cours collectifs'], 'Mixte', 'Bd Mohammed V, Casablanca', '05 28 84 10 10', 1),
+  ('lady', 'Gymora Lady', 'Gymora Lady', 'sport', '#d9467a', 'Flower2', 'Fitness 100 % féminin', array['Fitness','Zumba','Yoga','Pilates','Aquagym','Coaching personnel'], 'Femmes', 'Av. Hassan II, Casablanca', '05 28 84 10 20', 2),
+  ('kids', 'Gymora Kids', 'Gymora Kids', 'sport', '#e9a213', 'Smile', 'Sport et éveil pour les enfants', array['Natation enfants','Football école','Gym enfants','Arts martiaux','Stages vacances','Anniversaires'], 'Enfants', 'Bd Mohammed V, Casablanca', '05 28 84 10 30', 3),
+  ('power', 'Gymora Power', 'Gymora Power', 'sport', '#c2410c', 'Zap', 'Musculation et force', array['Musculation','Powerlifting','CrossTraining','Cardio','Coaching personnel'], 'Mixte', 'Hay Hassani, Casablanca', '05 28 84 10 40', 4),
+  ('clinic', 'Gymora Spa', 'Gymora Spa', 'clinique', '#7c4dcc', 'Stethoscope', 'Médecine esthétique', array['Consultation','Injections','Laser','Peeling','Soins du visage médicaux','Amincissement'], 'Mixte', 'Av. du 29 Février, Casablanca', '05 28 84 20 10', 5),
+  ('institut', 'Gymora Beauty', 'Gymora Beauty', 'beaute', '#b4774a', 'Sparkles', 'Beauté, hammam et bien-être', array['Hammam','Massage','Épilation','Soins du visage','Manucure / pédicure','Coiffure'], 'Femmes', 'Av. du 29 Février, Casablanca', '05 28 84 20 20', 6),
+  ('men', 'Gymora Men', 'Gymora Men', 'beaute', '#334155', 'Scissors', 'Barbier et soins pour hommes', array['Coupe','Barbe','Soins du visage','Hammam','Massage'], 'Hommes', 'Anfa, Casablanca', '05 28 84 30 10', 7)
 on conflict (id) do nothing;
 
 alter table public.establishments enable row level security;
@@ -1420,7 +1420,7 @@ create policy "targets delete" on public.monthly_targets for delete
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM · Espace adhérent (portail client /espace)
+-- Gymora CRM · Espace adhérent (portail client /espace)
 -- À exécuter après schema.sql, access.sql et loyalty.sql.
 --
 -- Un adhérent est un compte Supabase Auth créé depuis /espace/inscription avec
@@ -1606,7 +1606,7 @@ create policy "member catalog" on public.catalog_items for select using (active 
 -- #####################################################################
 
 -- =====================================================================
--- Moov'Up CRM : coquille de l'application (vues enregistrées, notifications lues)
+-- Gymora CRM : coquille de l'application (vues enregistrées, notifications lues)
 -- À exécuter après schema.sql
 -- =====================================================================
 
@@ -1674,7 +1674,7 @@ create policy "undo_log own" on public.undo_log for all
 -- ##  v4-business.sql
 -- #####################################################################
 
--- Moov'Up CRM · V4 : fournisseurs, dépenses assignées, collaborations, réclamations par QR code.
+-- Gymora CRM · V4 : fournisseurs, dépenses assignées, collaborations, réclamations par QR code.
 -- À exécuter après schema.sql, finance.sql et ops.sql (utilise my_role(), can_see_entity(), can_see_any()).
 
 -- ---------- Fournisseurs : on étend la table du module stock ----------

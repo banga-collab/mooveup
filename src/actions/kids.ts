@@ -13,7 +13,7 @@ import type { FormState } from "@/components/action-form";
 
 const STATUSES: AttendanceStatus[] = ["present", "absent", "excuse"];
 
-/** Vérifie que l'utilisateur a accès à Moov'Up Kids */
+/** Vérifie que l'utilisateur a accès à Gymora Kids */
 async function kidsCtx() {
   const [me, scope] = await Promise.all([getProfile(), getScope()]);
   if (!scope.allowed.some((e) => e.id === "kids")) return null;
@@ -39,7 +39,7 @@ async function note(supabase: Awaited<ReturnType<typeof createClient>>, contactI
 
 export async function saveGroup(groupId: string | null, _s: FormState, fd: FormData): Promise<FormState> {
   const c = await kidsCtx();
-  if (!c) return { error: "Moov'Up Kids n'est pas dans votre périmètre." };
+  if (!c) return { error: "Gymora Kids n'est pas dans votre périmètre." };
   if (c.me.role !== "direction" && c.me.role !== "manager") return { error: "Seuls la direction et les managers gèrent les groupes." };
 
   const name = str(fd.get("name"));
@@ -112,7 +112,7 @@ export async function deleteGroup(groupId: string) {
 
 export async function enrollChild(groupId: string, _s: FormState, fd: FormData): Promise<FormState> {
   const c = await kidsCtx();
-  if (!c) return { error: "Moov'Up Kids n'est pas dans votre périmètre." };
+  if (!c) return { error: "Gymora Kids n'est pas dans votre périmètre." };
   const group = await getGroup(c.supabase, groupId);
   if (!group) return { error: "Groupe introuvable." };
   const contactId = str(fd.get("contact_id"));
@@ -171,7 +171,7 @@ export async function promoteMember(memberId: string) {
 /** Pointe un enfant (annulable 5 s) ; renvoie { error } pour la mise à jour optimiste */
 export async function markAttendance(groupId: string, contactId: string, date: string, status: AttendanceStatus): Promise<{ error?: string }> {
   const c = await kidsCtx();
-  if (!c) return { error: "Moov'Up Kids n'est pas dans votre périmètre." };
+  if (!c) return { error: "Gymora Kids n'est pas dans votre périmètre." };
   if (!STATUSES.includes(status) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date > dayKey()) return { error: "Impossible de pointer une date future." };
   if (!(await getGroup(c.supabase, groupId))) return { error: "Groupe introuvable." };
   const { data } = await c.supabase.from("kids_attendance").select("*").eq("group_id", groupId).eq("contact_id", contactId).eq("date", date).maybeSingle();
@@ -232,7 +232,7 @@ export async function markAllPresent(groupId: string, date: string) {
 
 export async function saveChild(contactId: string, _s: FormState, fd: FormData): Promise<FormState> {
   const c = await kidsCtx();
-  if (!c) return { error: "Moov'Up Kids n'est pas dans votre périmètre." };
+  if (!c) return { error: "Gymora Kids n'est pas dans votre périmètre." };
   const { data } = await c.supabase.from("contacts").select("*").eq("id", contactId).maybeSingle();
   const contact = data as Contact | null;
   if (!contact || !contact.entity_ids.includes("kids")) return { error: "Enfant introuvable." };

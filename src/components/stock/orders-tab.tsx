@@ -89,7 +89,7 @@ export function OrdersTab({
             {list.map((o) => {
               const s = o.supplier_id ? sup.get(o.supplier_id) : undefined;
               const e = entity(o.entity_id);
-              const text = [`Bonjour${s?.contact_name ? ` ${s.contact_name}` : ""},`, `Voici la commande ${o.number} pour ${e?.name ?? "Moov'Up"} (Agadir) :`, ...(o.lines ?? []).map((l) => `- ${l.qty} × ${l.label}`), "", "Merci de nous confirmer le délai de livraison."].join("\n");
+              const text = [`Bonjour${s?.contact_name ? ` ${s.contact_name}` : ""},`, `Voici la commande ${o.number} pour ${e?.name ?? "Gymora"} :`, ...(o.lines ?? []).map((l) => `- ${l.qty} × ${l.label}`), "", "Merci de nous confirmer le délai de livraison."].join("\n");
               const wa = s ? waLink(s.phone, text) : null;
               return (
                 <li key={o.id}>

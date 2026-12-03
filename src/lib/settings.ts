@@ -35,10 +35,10 @@ export type Settings = {
 
 export const DEFAULT_SETTINGS: Settings = {
   id: 1,
-  company_name: "Groupe Moov'Up",
-  address: "N°40 Hay El Mohammadi, Agadir",
+  company_name: "Groupe Gymora",
+  address: "N°40 Hay El Mohammadi, Casablanca",
   phone: "05 28 00 00 00",
-  email: "contact@moovup.ma",
+  email: "contact@gymora.app",
   ice: "",
   rc: "",
   if_number: "",

@@ -9,7 +9,7 @@ import { dayKey } from "@/lib/utils";
 
 /* ---------- Mois ---------- */
 
-/** Mois courant AAAA-MM (Agadir) */
+/** Mois courant AAAA-MM (heure locale) */
 export function currentMonth() {
   return dayKey().slice(0, 7);
 }

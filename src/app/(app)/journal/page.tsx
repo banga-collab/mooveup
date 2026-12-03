@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronRight, ScrollText } from "lucide-react";
 import { requireManager, getScope } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { addDaysKey, agadirToIso, cn, dayKey, fmtDate, fmtTime } from "@/lib/utils";
+import { addDaysKey, localToIso, cn, dayKey, fmtDate, fmtTime } from "@/lib/utils";
 import type { Sale } from "@/lib/types";
 import type { AuditEntry } from "@/lib/types-finance";
 import { Avatar, Badge, Card, Empty, LinkButton, PageHeader, Segmented } from "@/components/ui";
@@ -34,7 +34,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
   const onlySensitive = sp.sensible === "1";
   const limit = Math.min(2000, Math.max(100, Number(sp.n) || 150));
   const today = dayKey();
-  const since = agadirToIso(addDaysKey(today, -period.days), "00:00");
+  const since = localToIso(addDaysKey(today, -period.days), "00:00");
 
   const { data } = await supabase.from("audit_log").select("*").gte("created_at", since).order("created_at", { ascending: false }).limit(5000);
   // Périmètre : établissements sélectionnés ; actions du groupe (sans établissement) en vue « tout le groupe »

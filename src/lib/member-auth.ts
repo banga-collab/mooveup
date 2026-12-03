@@ -13,7 +13,7 @@ import { DEMO, demoClient, demoDb } from "./demo";
 import { publicDb } from "./access";
 import { createClient } from "./supabase/server";
 import { DEFAULT_SETTINGS, type Settings } from "./settings";
-import { addDaysKey, agadirToIso, dayKey } from "./utils";
+import { addDaysKey, localToIso, dayKey } from "./utils";
 import { seedMember } from "./seed/member";
 import type { Contact } from "./types";
 import type { MemberAccount } from "./types-member";
@@ -39,7 +39,7 @@ export function demoMemberAccounts(): MemberAccount[] {
       pick: (a) => a[0]!,
       int: (min) => min,
       day,
-      at: (n, hhmm) => agadirToIso(day(n), hhmm),
+      at: (n, hhmm) => localToIso(day(n), hhmm),
     });
     db.member_accounts = extra.member_accounts ?? [];
     db.member_requests ??= [];

@@ -4,11 +4,11 @@
  */
 import type { AccessSnapshot, QueuedCheckin } from "./types";
 
-const DB_NAME = "moovup-offline";
+const DB_NAME = "gymora-offline";
 const QUEUE = "queue";
 const KV = "kv";
 /** Évènement émis à chaque changement de la file (badges, compteurs) */
-export const QUEUE_EVENT = "moovup:offline-queue";
+export const QUEUE_EVENT = "gymora:offline-queue";
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 

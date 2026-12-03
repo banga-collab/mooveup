@@ -23,7 +23,7 @@ export type CashSessionStatus = "ouverte" | "cloturee";
 export type CashSession = {
   id: string;
   entity_id: EntityId;
-  /** Journée AAAA-MM-JJ (Agadir) */
+  /** Journée AAAA-MM-JJ (heure locale) */
   day: string;
   status: CashSessionStatus;
   opening_float_mad: number;

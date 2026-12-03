@@ -4,10 +4,10 @@ import { Toaster } from "@/components/toaster";
 import { MemberSwRegister } from "@/components/member/sw-register";
 
 export const metadata: Metadata = {
-  title: { default: "Mon espace", template: "%s · Mon espace Moov'Up" },
-  description: "Espace adhérent du groupe Moov'Up Agadir : carte d'accès, rendez-vous, abonnements et points de fidélité.",
+  title: { default: "Mon espace", template: "%s · Mon espace Gymora" },
+  description: "Espace adhérent du groupe Gymora : carte d'accès, rendez-vous, abonnements et points de fidélité.",
   manifest: "/espace/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Moov'Up", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Gymora", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 

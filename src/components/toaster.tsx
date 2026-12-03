@@ -10,7 +10,7 @@ type Tone = "success" | "error" | "info";
 /** m = message, t = ton, id = unique, u = jeton d'annulation */
 type Toast = { m: string; t: Tone; id: number; u?: string };
 
-const EVENT = "moovup:toast";
+const EVENT = "gymora:toast";
 const UNDO_MS = 5_000;
 const PLAIN_MS = 4_000;
 
@@ -109,7 +109,7 @@ export function Toaster() {
         const res = await undoAction(token);
         setToast({ m: res.message, t: res.ok ? "success" : "error", id: Date.now() });
         // Les panneaux ouverts (aperçu rapide) se rechargent
-        window.dispatchEvent(new Event("moovup:refresh"));
+        window.dispatchEvent(new Event("gymora:refresh"));
         if (res.href && res.href !== window.location.pathname) router.push(res.href);
         else router.refresh();
       } catch {

@@ -84,7 +84,7 @@ export function MonthView({
                 <span className="flex flex-col items-start gap-0.5 sm:hidden" aria-hidden>
                   <span className="flex gap-0.5">
                     {list.slice(0, 3).map((a) => (
-                      <span key={a.id} className="size-1.5 rounded-full" style={{ background: entity(a.entity_id)?.color ?? "#1a6d8e" }} />
+                      <span key={a.id} className="size-1.5 rounded-full" style={{ background: entity(a.entity_id)?.color ?? "#7048e8" }} />
                     ))}
                   </span>
                   <span className="text-[10.5px] font-semibold tabular-nums text-slate-500">{list.length}</span>
@@ -95,7 +95,7 @@ export function MonthView({
                   <span
                     key={a.id}
                     className={cn("flex min-w-0 items-center gap-1 rounded border-s-2 px-1 py-px text-[11.5px] leading-tight", a.status === "absent" && "opacity-55")}
-                    style={{ borderInlineStartColor: entity(a.entity_id)?.color ?? "#1a6d8e", background: inMonth ? entity(a.entity_id)?.soft : undefined }}
+                    style={{ borderInlineStartColor: entity(a.entity_id)?.color ?? "#7048e8", background: inMonth ? entity(a.entity_id)?.soft : undefined }}
                     title={`${fmtTime(a.starts_at)} · ${a.contactName} · ${a.service}`}
                   >
                     <span className="shrink-0 tabular-nums text-slate-500">{fmtTime(a.starts_at)}</span>

@@ -1,7 +1,7 @@
 /**
- * Module d'export commun Moov'Up (Excel .xlsx, PDF imprimable, CSV) avec en-tête :
- * logo, « Groupe Moov'Up », titre, établissement(s), filtres, exporté par (nom + rôle),
- * date/heure d'Agadir, nombre de lignes ; pied de page paginé.
+ * Module d'export commun Gymora (Excel .xlsx, PDF imprimable, CSV) avec en-tête :
+ * logo, « Groupe Gymora », titre, établissement(s), filtres, exporté par (nom + rôle),
+ * date/heure locale, nombre de lignes ; pied de page paginé.
  *
  * - Navigateur : `exportTable({ title, columns, rows, filters, format })` (via POST /api/export)
  * - Bouton prêt à l'emploi : `ExportMenu` (`@/components/data-table/export-menu`)

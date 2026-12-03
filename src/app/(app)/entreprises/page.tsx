@@ -154,7 +154,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             <Empty
               icon={<Briefcase />}
               title="Aucune entreprise partenaire"
-              text="Signez une convention avec une entreprise d'Agadir : ses salariés profitent d'une remise et vous facturez l'entreprise chaque mois."
+              text="Signez une convention avec une entreprise locale : ses salariés profitent d'une remise et vous facturez l'entreprise chaque mois."
               action={
                 <LinkButton href="/entreprises/nouvelle" variant="brand">
                   <Plus /> Ajouter une entreprise

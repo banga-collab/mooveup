@@ -96,7 +96,7 @@ export type MessageLog = {
   error: string | null;
   /** Objet à l'origine de l'envoi (rendez-vous, abonnement, vente…) */
   ref_id: string | null;
-  /** Jour d'envoi AAAA-MM-JJ (Agadir) pour éviter les doublons */
+  /** Jour d'envoi AAAA-MM-JJ (heure locale) pour éviter les doublons */
   day_key: string;
   wa_message_id: string | null;
   author_id: string | null;

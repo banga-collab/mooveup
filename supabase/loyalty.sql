@@ -1,5 +1,5 @@
 -- ============================================================
--- Moov'Up CRM : fidélité groupe, cartes cadeaux, parrainage,
+-- Gymora CRM : fidélité groupe, cartes cadeaux, parrainage,
 -- rappels WhatsApp automatiques et avis clients.
 -- À exécuter après schema.sql.
 -- ============================================================

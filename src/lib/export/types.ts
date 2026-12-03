@@ -1,4 +1,4 @@
-/* Module d'export commun (Excel, PDF imprimable, CSV) avec en-tête Moov'Up. */
+/* Module d'export commun (Excel, PDF imprimable, CSV) avec en-tête Gymora. */
 
 export type ExportFormat = "xlsx" | "pdf" | "csv";
 export const EXPORT_FORMATS: ExportFormat[] = ["xlsx", "pdf", "csv"];
@@ -112,9 +112,9 @@ export type ReportDoc = {
 export type ExportMeta = {
   by: string;
   role: string;
-  /** « 18/11/2026 à 14:32 » (heure d'Agadir) */
+  /** « 18/11/2026 à 14:32 » (heure locale) */
   at: string;
-  /** Date du jour AAAA-MM-JJ (Agadir) pour le nom du fichier */
+  /** Date du jour AAAA-MM-JJ (heure locale) pour le nom du fichier */
   day: string;
   /** Établissement(s) du périmètre */
   scope: string;

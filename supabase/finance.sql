@@ -1,11 +1,11 @@
--- Moov'Up CRM — module Finance & contrôle
+-- Gymora CRM — module Finance & contrôle
 -- Réglages du groupe, clôtures de caisse, dépenses, journal des actions.
 -- À exécuter après schema.sql (utilise my_role(), is_direction(), can_see_entity()).
 
 -- ---------- Réglages (une seule ligne, id = 1) ----------
 create table if not exists public.settings (
   id int primary key default 1 check (id = 1),
-  company_name text not null default 'Groupe Moov''Up',
+  company_name text not null default 'Groupe Gymora',
   address text not null default '',
   phone text not null default '',
   email text not null default '',

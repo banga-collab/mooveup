@@ -1,4 +1,4 @@
--- Moov'Up CRM — établissements, caisse (paiements mixtes, entrées/sorties), stock multi-établissements
+-- Gymora CRM — établissements, caisse (paiements mixtes, entrées/sorties), stock multi-établissements
 -- À exécuter après schema.sql, finance.sql et ops.sql (utilise my_role(), is_direction(), can_see_entity()).
 
 -- ---------- Établissements ----------
@@ -20,13 +20,13 @@ create table if not exists public.establishments (
 );
 
 insert into public.establishments (id, name, short, kind, color, icon, tagline, activities, audience, address, phone, position) values
-  ('sports', 'Complexe Moov''Up Sports', 'Moov''Up Sports', 'sport', '#1a6d8e', 'Dumbbell', 'Musculation, fitness, piscine et football', array['Musculation','Fitness','Piscine','Football','Coaching personnel','Cours collectifs'], 'Mixte', 'Bd Mohammed V, Agadir', '05 28 84 10 10', 1),
-  ('lady', 'Lady Moov''Up', 'Lady Moov''Up', 'sport', '#d9467a', 'Flower2', 'Fitness 100 % féminin', array['Fitness','Zumba','Yoga','Pilates','Aquagym','Coaching personnel'], 'Femmes', 'Av. Hassan II, Agadir', '05 28 84 10 20', 2),
-  ('kids', 'Moov''Up Kids', 'Moov''Up Kids', 'sport', '#e9a213', 'Smile', 'Sport et éveil pour les enfants', array['Natation enfants','Football école','Gym enfants','Arts martiaux','Stages vacances','Anniversaires'], 'Enfants', 'Bd Mohammed V, Agadir', '05 28 84 10 30', 3),
-  ('power', 'Moov''Up Power Gym', 'Power Gym', 'sport', '#c2410c', 'Zap', 'Musculation et force', array['Musculation','Powerlifting','CrossTraining','Cardio','Coaching personnel'], 'Mixte', 'Hay Dakhla, Agadir', '05 28 84 10 40', 4),
-  ('clinic', 'Anais Beauty Clinic', 'Anais Clinic', 'clinique', '#7c4dcc', 'Stethoscope', 'Médecine esthétique', array['Consultation','Injections','Laser','Peeling','Soins du visage médicaux','Amincissement'], 'Mixte', 'Av. du 29 Février, Agadir', '05 28 84 20 10', 5),
-  ('institut', 'Anais Institut', 'Anais Institut', 'beaute', '#b4774a', 'Sparkles', 'Beauté, hammam et bien-être', array['Hammam','Massage','Épilation','Soins du visage','Manucure / pédicure','Coiffure'], 'Femmes', 'Av. du 29 Février, Agadir', '05 28 84 20 20', 6),
-  ('evolve', 'Evolve Hommes', 'Evolve Hommes', 'beaute', '#334155', 'Scissors', 'Barbier et soins pour hommes', array['Coupe','Barbe','Soins du visage','Hammam','Massage'], 'Hommes', 'Founty, Agadir', '05 28 84 30 10', 7)
+  ('sports', 'Gymora Centre', 'Gymora Centre', 'sport', '#7048e8', 'Dumbbell', 'Musculation, fitness, piscine et football', array['Musculation','Fitness','Piscine','Football','Coaching personnel','Cours collectifs'], 'Mixte', 'Bd Mohammed V, Casablanca', '05 28 84 10 10', 1),
+  ('lady', 'Gymora Lady', 'Gymora Lady', 'sport', '#d9467a', 'Flower2', 'Fitness 100 % féminin', array['Fitness','Zumba','Yoga','Pilates','Aquagym','Coaching personnel'], 'Femmes', 'Av. Hassan II, Casablanca', '05 28 84 10 20', 2),
+  ('kids', 'Gymora Kids', 'Gymora Kids', 'sport', '#e9a213', 'Smile', 'Sport et éveil pour les enfants', array['Natation enfants','Football école','Gym enfants','Arts martiaux','Stages vacances','Anniversaires'], 'Enfants', 'Bd Mohammed V, Casablanca', '05 28 84 10 30', 3),
+  ('power', 'Gymora Power', 'Gymora Power', 'sport', '#c2410c', 'Zap', 'Musculation et force', array['Musculation','Powerlifting','CrossTraining','Cardio','Coaching personnel'], 'Mixte', 'Hay Hassani, Casablanca', '05 28 84 10 40', 4),
+  ('clinic', 'Gymora Spa', 'Gymora Spa', 'clinique', '#7c4dcc', 'Stethoscope', 'Médecine esthétique', array['Consultation','Injections','Laser','Peeling','Soins du visage médicaux','Amincissement'], 'Mixte', 'Av. du 29 Février, Casablanca', '05 28 84 20 10', 5),
+  ('institut', 'Gymora Beauty', 'Gymora Beauty', 'beaute', '#b4774a', 'Sparkles', 'Beauté, hammam et bien-être', array['Hammam','Massage','Épilation','Soins du visage','Manucure / pédicure','Coiffure'], 'Femmes', 'Av. du 29 Février, Casablanca', '05 28 84 20 20', 6),
+  ('men', 'Gymora Men', 'Gymora Men', 'beaute', '#334155', 'Scissors', 'Barbier et soins pour hommes', array['Coupe','Barbe','Soins du visage','Hammam','Massage'], 'Hommes', 'Anfa, Casablanca', '05 28 84 30 10', 7)
 on conflict (id) do nothing;
 
 alter table public.establishments enable row level security;

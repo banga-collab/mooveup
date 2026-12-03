@@ -1,7 +1,7 @@
 -- =====================================================================
---  Moov'Up CRM : CRM du groupe Moov'Up (Agadir)
+--  Gymora CRM : CRM du groupe Gymora
 --  À coller tel quel dans Supabase → SQL Editor → Run.
---  Établissements : sports, lady, kids, power, clinic, institut, evolve
+--  Établissements : sports, lady, kids, power, clinic, institut, men
 -- =====================================================================
 
 create extension if not exists "pgcrypto";

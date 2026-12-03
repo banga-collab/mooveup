@@ -7,7 +7,7 @@ type Row = Record<string, any>;
 const PLANS: [entity: string, freq: "weekly" | "biweekly" | "monthly", startOffset: number, time: string, count: number, hint: RegExp][] = [
   ["clinic", "biweekly", -28, "16:30", 8, /laser|peeling|mésothérapie|soin/i],
   ["institut", "weekly", -21, "18:30", 10, /hammam|massage|soin/i],
-  ["evolve", "monthly", -62, "12:30", 6, /coupe|barbe/i],
+  ["men", "monthly", -62, "12:30", 6, /coupe|barbe/i],
   ["institut", "biweekly", -7, "11:00", 6, /manucure|ongles|beauté|soin/i],
 ];
 

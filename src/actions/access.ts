@@ -8,7 +8,7 @@ import { entity, type EntityId } from "@/lib/entities";
 import { logAudit } from "@/lib/audit";
 import { flash } from "@/lib/flash";
 import { bestVerdict, evaluateAccess, loadAccessData, newCardCode, type AccessCode } from "@/lib/access";
-import { addDaysKey, agadirToIso, dayKey, fmtTime } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey, fmtTime } from "@/lib/utils";
 import type { Activity, Appointment, Contact, Profile, Sale, Subscription } from "@/lib/types";
 import type { CheckinMethod, MemberCard } from "@/lib/types-access";
 import { canSeeMedical, careAlerts, MEDICAL_ENTITIES, type CareProfile } from "@/lib/types-care";
@@ -348,8 +348,8 @@ export async function accessSnapshot(desk: string): Promise<AccessSnapshot | nul
     supabase.from("contacts").select("id, full_name, phone, entity_ids").overlaps("entity_ids", deskIds).limit(8000),
     supabase.from("member_cards").select("contact_id, code"),
     supabase.from("subscriptions").select("*").in("entity_id", deskIds).gte("end_date", addDaysKey(today, -400)),
-    supabase.from("sales").select("*").in("entity_id", deskIds).eq("status", "impayee").gte("sold_at", agadirToIso(addDaysKey(today, -400), "00:00")),
-    supabase.from("appointments").select("*").in("entity_id", deskIds).gte("starts_at", agadirToIso(today, "00:00")).lt("starts_at", agadirToIso(today, "23:59")),
+    supabase.from("sales").select("*").in("entity_id", deskIds).eq("status", "impayee").gte("sold_at", localToIso(addDaysKey(today, -400), "00:00")),
+    supabase.from("appointments").select("*").in("entity_id", deskIds).gte("starts_at", localToIso(today, "00:00")).lt("starts_at", localToIso(today, "23:59")),
   ]);
   const group = <T extends { contact_id: string | null }>(rows: T[] | null) => {
     const m = new Map<string, T[]>();

@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { byId } from "@/lib/data";
 import { entity } from "@/lib/entities";
 import { BOOKABLE, hourlyStats } from "@/lib/access";
-import { agadirHour, agadirToIso, addDaysKey, dayKey, fmtDate, fmtTime } from "@/lib/utils";
+import { localHour, localToIso, addDaysKey, dayKey, fmtDate, fmtTime } from "@/lib/utils";
 import type { Contact } from "@/lib/types";
 import type { Checkin, OnlineBooking } from "@/lib/types-access";
 import { Avatar, Badge, Card, CardHeader, Empty, LinkButton, PageHeader, Segmented } from "@/components/ui";
@@ -40,7 +40,7 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
   const deskLabel = desk === "auto" ? (scope.ids.length > 1 ? "tous les établissements" : entity(scope.ids[0])?.short ?? "") : entity(desk)?.short ?? "";
 
   const today = dayKey();
-  const since = agadirToIso(addDaysKey(today, -30), "00:00");
+  const since = localToIso(addDaysKey(today, -30), "00:00");
   const [{ data: rows }, { data: bookingRows }] = await Promise.all([
     supabase.from("checkins").select("*").in("entity_id", deskIds).gte("created_at", since).order("created_at", { ascending: false }),
     supabase.from("online_bookings").select("*").in("entity_id", deskIds).eq("status", "nouvelle").gte("starts_at", new Date().toISOString()).order("starts_at").limit(5),
@@ -101,7 +101,7 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
           <Card>
             <CardHeader title="Fréquentation par heure" subtitle="Pour anticiper les heures de pointe à l'accueil et en salle" />
             <div className="px-5 pb-5">
-              <HourlyChart data={stats} currentHour={agadirHour()} />
+              <HourlyChart data={stats} currentHour={localHour()} />
             </div>
           </Card>
         </div>

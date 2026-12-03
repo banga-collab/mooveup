@@ -13,7 +13,7 @@ const ON: Record<AttendanceStatus, string> = {
 const LABEL: Record<AttendanceStatus, [string, string]> = { present: ["P", "Présent"], absent: ["A", "Absent"], excuse: ["E", "Excusé"] };
 
 /** Événement partagé par les boutons P / A / E d'un même enfant (même conteneur) */
-const EVT = "moovup:attendance";
+const EVT = "gymora:attendance";
 
 /**
  * Bouton de pointage (présent / absent / excusé) relié à une server action.

@@ -112,7 +112,7 @@ export function seedAccess(db: SeedDB, h: SeedHelpers): SeedDB {
 
   /* Réservations en ligne : rendez-vous récents ou à venir */
   const candidates = appts.filter(
-    (a) => ["institut", "clinic", "evolve", "sports", "kids"].includes(a.entity_id) && a.status !== "annule" && new Date(a.starts_at).getTime() > now - 6 * 86_400_000,
+    (a) => ["institut", "clinic", "men", "sports", "kids"].includes(a.entity_id) && a.status !== "annule" && new Date(a.starts_at).getTime() > now - 6 * 86_400_000,
   );
   const online_bookings: Row[] = [];
   const taken = new Set<string>();

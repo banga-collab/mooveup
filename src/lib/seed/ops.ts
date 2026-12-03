@@ -16,7 +16,7 @@ const addMin = (hhmm: string, min: number) => {
  */
 type Day = [entity: string, start: string, end: string] | "repos";
 const PATTERNS: Record<string, (week: number) => Day[]> = {
-  "Yassine Moov'Up": () => [["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "17:00"], ["sports", "10:00", "13:00"], "repos"],
+  "Yassine Alaoui": () => [["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "18:00"], ["sports", "09:30", "17:00"], ["sports", "10:00", "13:00"], "repos"],
   "Houda Bennis": () => [["lady", "09:00", "17:00"], ["lady", "09:00", "17:00"], ["kids", "13:00", "20:00"], ["lady", "09:00", "17:00"], ["lady", "09:00", "17:00"], ["kids", "09:00", "14:00"], "repos"],
   "Meryem Ait Ali": (w) => [["clinic", "09:30", "18:30"], ["institut", "09:30", "18:30"], ["clinic", "09:30", "18:30"], ["institut", "09:30", "18:30"], ["clinic", "09:30", "18:30"], w % 2 ? ["institut", "10:00", "16:00"] : ["clinic", "10:00", "16:00"], "repos"],
   "Sara El Idrissi": (w) => {
@@ -33,7 +33,7 @@ const PATTERNS: Record<string, (week: number) => Day[]> = {
   "Dr Nadia Kabbaj": () => [["clinic", "10:00", "18:00"], ["clinic", "10:00", "18:00"], ["clinic", "10:00", "14:00"], ["clinic", "10:00", "18:00"], ["clinic", "10:00", "18:00"], ["clinic", "10:00", "15:00"], "repos"],
   "Hajar Lahlou": () => [["institut", "10:00", "19:00"], "repos", ["institut", "10:00", "19:00"], ["institut", "10:00", "19:00"], ["institut", "10:00", "19:00"], ["institut", "10:00", "19:00"], "repos"],
   "Loubna Saadi": () => [["institut", "11:00", "20:00"], ["institut", "11:00", "20:00"], "repos", ["institut", "11:00", "20:00"], ["institut", "11:00", "20:00"], ["institut", "10:00", "19:00"], "repos"],
-  "Reda Talbi": () => ["repos", ["evolve", "11:00", "21:00"], ["evolve", "11:00", "21:00"], ["evolve", "11:00", "21:00"], ["evolve", "14:00", "21:00"], ["evolve", "10:00", "21:00"], ["evolve", "10:00", "15:00"]],
+  "Reda Talbi": () => ["repos", ["men", "11:00", "21:00"], ["men", "11:00", "21:00"], ["men", "11:00", "21:00"], ["men", "14:00", "21:00"], ["men", "10:00", "21:00"], ["men", "10:00", "15:00"]],
   "Soufiane Amzil": (w) => [["sports", "09:00", "18:00"], ["power", "09:00", "18:00"], ["sports", "09:00", "18:00"], ["power", "09:00", "18:00"], "repos", w % 2 ? ["sports", "09:00", "14:00"] : ["power", "09:00", "14:00"], "repos"],
   "Rachid Ennaji": () => [["sports", "07:00", "15:00"], ["sports", "07:00", "15:00"], ["power", "13:00", "21:00"], "repos", ["sports", "07:00", "15:00"], ["kids", "08:00", "16:00"], ["kids", "08:00", "13:00"]],
 };
@@ -66,18 +66,18 @@ const SUPPLIERS: { name: string; contact: string; phone: string; email: string; 
     phone: "06 70 15 63 28",
     email: "tifaout.argan@coop.ma",
     city: "Taroudant",
-    entities: ["institut", "evolve"],
+    entities: ["institut", "men"],
     products: ["Huile d'argan 100 ml", "Huile à barbe"],
     notes: "Paiement à la livraison. Passer commande avant le jeudi.",
   },
   {
-    name: "Souss Sport Équipement",
+    name: "Atlas Sport Équipement",
     contact: "Youssef Amrani",
     phone: "06 62 37 81 05",
     email: "contact@soussport.ma",
-    city: "Agadir (Hay Mohammadi)",
+    city: "Casablanca (Hay Mohammadi)",
     entities: ["sports", "lady", "power"],
-    products: ["Bouteille Moov'Up", "Tapis de yoga", "Ceinture de force"],
+    products: ["Bouteille Gymora", "Tapis de yoga", "Ceinture de force"],
     notes: "Bouteilles personnalisées : délai 10 jours.",
   },
   {
@@ -86,7 +86,7 @@ const SUPPLIERS: { name: string; contact: string; phone: string; email: string; 
     phone: "06 55 92 40 17",
     email: "pro@barberpro.ma",
     city: "Marrakech",
-    entities: ["evolve"],
+    entities: ["men"],
     products: [],
     notes: "Consommables barbier (lames, serviettes). Pas encore de produits revendus.",
   },
@@ -95,13 +95,13 @@ const SUPPLIERS: { name: string; contact: string; phone: string; email: string; 
 const COST_RATE: Record<string, number> = {
   "Whey protéine 2 kg": 0.62,
   "Créatine 300 g": 0.55,
-  "Bouteille Moov'Up": 0.35,
+  "Bouteille Gymora": 0.35,
   "Tapis de yoga": 0.5,
   "Ceinture de force": 0.52,
   "Huile d'argan 100 ml": 0.45,
   "Huile à barbe": 0.4,
 };
-const ALERT: Record<string, number> = { "Whey protéine 2 kg": 4, "Bouteille Moov'Up": 10, "Tapis de yoga": 3, "Ceinture de force": 3 };
+const ALERT: Record<string, number> = { "Whey protéine 2 kg": 4, "Bouteille Gymora": 10, "Tapis de yoga": 3, "Ceinture de force": 3 };
 
 /** Planning, pointage, commissions et stock de démo */
 export function seedOps(db: SeedDB, h: SeedHelpers): SeedDB {
@@ -163,12 +163,12 @@ export function seedOps(db: SeedDB, h: SeedHelpers): SeedDB {
     { entity_id: "clinic", profile_id: rid("Dr Nadia Kabbaj"), basis: "prestations", category: "Injections", rate_pct: 15 },
     { entity_id: "institut", profile_id: null, basis: "prestations", category: null, rate_pct: 10 },
     { entity_id: "institut", profile_id: rid("Loubna Saadi"), basis: "prestations", category: "Massage", rate_pct: 20 },
-    { entity_id: "evolve", profile_id: rid("Reda Talbi"), basis: "prestations", category: null, rate_pct: 30 },
+    { entity_id: "men", profile_id: rid("Reda Talbi"), basis: "prestations", category: null, rate_pct: 30 },
     { entity_id: "kids", profile_id: null, basis: "prestations", category: "Stages", rate_pct: 8 },
     { entity_id: "sports", profile_id: null, basis: "produits", category: null, rate_pct: 5 },
     { entity_id: "power", profile_id: null, basis: "produits", category: null, rate_pct: 5 },
     { entity_id: "institut", profile_id: null, basis: "produits", category: null, rate_pct: 8 },
-    { entity_id: "evolve", profile_id: null, basis: "produits", category: null, rate_pct: 8 },
+    { entity_id: "men", profile_id: null, basis: "produits", category: null, rate_pct: 8 },
   ]
     .filter((r) => r.profile_id !== undefined)
     .map((r) => ({ id: uid(), active: true, created_at: at(-120, "10:00"), ...r }));

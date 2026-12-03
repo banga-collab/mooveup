@@ -48,5 +48,5 @@ export function mainParent(contact: Contact, child: KidsChild | undefined) {
 export function absenceMessage(kid: Contact, group: KidsGroup, date: string, today: string) {
   const first = kid.full_name.split(" ")[0];
   const when = date === today ? "aujourd'hui" : `le ${new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`))}`;
-  return `Bonjour, ${first} était absent(e) ${when} au cours « ${group.name} » (${group.start_time}). Tout va bien ? N'hésitez pas à nous prévenir pour les prochaines séances. L'équipe Moov'Up Kids`;
+  return `Bonjour, ${first} était absent(e) ${when} au cours « ${group.name} » (${group.start_time}). Tout va bien ? N'hésitez pas à nous prévenir pour les prochaines séances. L'équipe Gymora Kids`;
 }

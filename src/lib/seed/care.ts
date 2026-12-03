@@ -60,11 +60,11 @@ function detailFor(service: string, kind: TreatmentKind, h: SeedHelpers): Row {
     return { zone: pick(["Lèvres", "Sillons", "Lèvres"]), product: pick(["Juvéderm Volift", "Restylane Kysse"]), lot: `${pick(["JV", "RK"])}${int(100000, 999999)}`, settings: { quantity: pick(["0,5 ml", "1 ml"]) }, next: 14 };
   if (kind === "peeling") return { zone: "Visage", product: pick(["Peeling TCA 15 %", "Acide glycolique 50 %", "Peeling Jessner"]), lot: `P${int(1000, 9999)}`, settings: {}, next: 21 };
   if (kind === "epilation") return { zone: pick(["Jambes", "Aisselles", "Maillot"]), product: "Cire tiède sans colophane", lot: null, settings: {}, next: null };
-  if (s.includes("visage")) return { zone: "Visage", product: pick(["Sérum hydratant Anais", "Masque à l'argile blanche"]), lot: null, settings: {}, next: null };
+  if (s.includes("visage")) return { zone: "Visage", product: pick(["Sérum hydratant Gymora", "Masque à l'argile blanche"]), lot: null, settings: {}, next: null };
   return { zone: null, product: null, lot: null, settings: {}, next: null };
 }
 
-/** Données de démo : dossiers de soins (clinique, institut) et Moov'Up Kids */
+/** Données de démo : dossiers de soins (clinique, institut) et Gymora Kids */
 export function seedCare(db: SeedDB, h: SeedHelpers): SeedDB {
   const { uid, rnd, pick, int, day, at } = h;
   const contacts = (db.contacts ?? []) as Row[];
@@ -176,7 +176,7 @@ export function seedCare(db: SeedDB, h: SeedHelpers): SeedDB {
     );
   }
 
-  /* ---------- Moov'Up Kids ---------- */
+  /* ---------- Gymora Kids ---------- */
   const kids = contacts.filter((c) => c.entity_ids.includes("kids"));
   const kidAge = (c: Row) => (c.birth_date ? new Date().getFullYear() - Number(String(c.birth_date).slice(0, 4)) : 8);
   const coachOf = (job: string) => profiles.find((p) => p.job_title === job)?.id ?? null;

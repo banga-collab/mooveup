@@ -9,7 +9,7 @@ import { ENTITIES, type EntityId } from "@/lib/entities";
 import type { Activity, Appointment, Contact, Lead, Sale, SaleItem, SaleStatus, Subscription } from "@/lib/types";
 import type { Checkin } from "@/lib/types-access";
 import type { LedgerRow } from "@/lib/types-loyalty";
-import { addDaysKey, agadirToIso, dayKey } from "@/lib/utils";
+import { addDaysKey, localToIso, dayKey } from "@/lib/utils";
 import type { Period } from "./period";
 
 /* ---------- Lecture tolérante, paginée et par paquets ---------- */
@@ -78,8 +78,8 @@ const SMALL = 150;
 export async function loadClientReport(scope: Scope, p: ClientReportParams) {
   const supabase = await createClient();
   const ents = p.etab && scope.ids.includes(p.etab) ? [p.etab] : scope.ids;
-  const fromIso = agadirToIso(p.period.from, "00:00");
-  const toIso = agadirToIso(addDaysKey(p.period.to, 1), "00:00");
+  const fromIso = localToIso(p.period.from, "00:00");
+  const toIso = localToIso(addDaysKey(p.period.to, 1), "00:00");
   const nowIso = new Date().toISOString();
   const explicit = p.ids === "all" ? null : [...new Set(p.ids)].slice(0, 500);
   const small = !!explicit && explicit.length <= SMALL;

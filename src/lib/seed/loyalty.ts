@@ -101,13 +101,13 @@ export function seedLoyalty(db: SeedDB, h: SeedHelpers): SeedDB {
   const GIFTS: [amount: number, valid: string[], soldAt: string, ageDays: number, usedPct: number, msg: string | null][] = [
     [500, ["institut"], "institut", 12, 0, "Joyeux anniversaire maman !"],
     [1000, ["institut", "clinic"], "clinic", 40, 0.35, "Pour prendre soin de toi"],
-    [300, ["evolve"], "evolve", 20, 0.4, null],
+    [300, ["men"], "men", 20, 0.4, null],
     [1500, [], "sports", 70, 0.6, "Bonne année sportive !"],
-    [750, ["lady"], "lady", 8, 0, "Bienvenue chez Lady Moov'Up"],
+    [750, ["lady"], "lady", 8, 0, "Bienvenue chez Gymora Lady"],
     [2000, ["clinic"], "clinic", 95, 1, null],
     [400, ["institut"], "institut", 400, 0, "Pour ton mariage"],
     [600, [], "kids", 30, 0.5, "Pour les vacances des enfants"],
-    [250, ["evolve", "institut"], "evolve", 3, 0, null],
+    [250, ["men", "institut"], "men", 3, 0, null],
   ];
   for (const [amount, valid, sold, ageDays, usedPct, message] of GIFTS) {
     const buyer = pick(clients);
@@ -195,7 +195,7 @@ export function seedLoyalty(db: SeedDB, h: SeedHelpers): SeedDB {
       contact_id: c.id,
       entity_id: a.entity_id,
       phone: c.phone,
-      body: renderTemplate(avisDef.defaultMessage, { prenom: first, etablissement: entity(a.entity_id)?.short ?? "Moov'Up", lien: `https://crm.moovup.ma/r/${tok}` }),
+      body: renderTemplate(avisDef.defaultMessage, { prenom: first, etablissement: entity(a.entity_id)?.short ?? "Gymora", lien: `https://crm.gymora.app/r/${tok}` }),
       status: "simule",
       mode: "demo",
       error: null,
