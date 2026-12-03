@@ -9,7 +9,7 @@ import { ENTITY_ICON_MAP } from "@/components/entity-icon";
 import { AUDIENCES, ENTITY_ICONS, KIND_LABEL, softOf, type Entity, type EntityIconName, type EntityKind } from "@/lib/entities";
 import { cn } from "@/lib/utils";
 
-const COLORS = ["#7048e8", "#d9467a", "#e9a213", "#c2410c", "#7c4dcc", "#b4774a", "#334155", "#0f766e", "#2563eb", "#16a34a", "#db2777", "#9333ea"];
+const COLORS = ["#7048e8", "#d9467a", "#e9a213", "#c2410c", "#0d9488", "#b4774a", "#334155", "#0f766e", "#2563eb", "#16a34a", "#db2777", "#9333ea"];
 
 const ICON_LABEL: Record<EntityIconName, string> = {
   Dumbbell: "Haltère",

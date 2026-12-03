@@ -8,7 +8,7 @@ export const EMPTY_SEGMENT: CampaignSegment = { entity_ids: [], statuses: ["clie
 export const CHANNEL_META: Record<CampaignChannel, { label: string; color: string; soft: string }> = {
   whatsapp: { label: "WhatsApp", color: "#16a34a", soft: "#ecfdf3" },
   sms: { label: "SMS", color: "#0284c7", soft: "#eff8ff" },
-  email: { label: "E-mail", color: "#7c4dcc", soft: "#f4effc" },
+  email: { label: "E-mail", color: "#0d9488", soft: "#e9f8f6" },
 };
 
 export const STATUS_META: Record<CampaignStatus, { label: string; color: string; soft: string }> = {

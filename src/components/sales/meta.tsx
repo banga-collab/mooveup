@@ -8,7 +8,7 @@ export const METHOD_ORDER: PayMethod[] = ["especes", "carte", "virement", "chequ
 export const METHOD_META: Record<PayMethod, { icon: LucideIcon; short: string; color: string }> = {
   especes: { icon: Banknote, short: "Espèces", color: "#059669" },
   carte: { icon: CreditCard, short: "Carte", color: "#7048e8" },
-  virement: { icon: Landmark, short: "Virement", color: "#7c4dcc" },
+  virement: { icon: Landmark, short: "Virement", color: "#0d9488" },
   cheque: { icon: FileText, short: "Chèque", color: "#b4774a" },
   en_ligne: { icon: Smartphone, short: "En ligne", color: "#8cc61d" },
 };
@@ -17,7 +17,7 @@ export const KIND_ORDER: CatalogKind[] = ["abonnement", "pack", "prestation", "p
 
 export const KIND_META: Record<CatalogKind, { icon: LucideIcon; plural: string; color: string; soft: string }> = {
   abonnement: { icon: CalendarRange, plural: "Abonnements", color: "#7048e8", soft: "#f4f1fe" },
-  pack: { icon: Layers, plural: "Packs de séances", color: "#7c4dcc", soft: "#f4effc" },
+  pack: { icon: Layers, plural: "Packs de séances", color: "#0d9488", soft: "#e9f8f6" },
   prestation: { icon: ConciergeBell, plural: "Prestations", color: "#8cc61d", soft: "#f7fde8" },
   produit: { icon: Package, plural: "Produits", color: "#059669", soft: "#ecfdf5" },
 };

@@ -221,3 +221,8 @@ mark.hl { background: transparent; color: inherit; font-weight: 600; text-decora
 
 /* Icônes fines et sobres partout (Lucide) */
 svg.lucide { stroke-width: 1.6; }
+
+/* Charte Gymora : le vert citron est clair, le texte posé dessus est donc foncé (lisibilité) */
+.bg-accent-400.text-white, .bg-accent-500.text-white, .bg-accent-600.text-white,
+.dark .bg-accent-400.text-white, .dark .bg-accent-500.text-white, .dark .bg-accent-600.text-white,
+.hover\:bg-accent-600:hover.text-white { color: #1b1530; }

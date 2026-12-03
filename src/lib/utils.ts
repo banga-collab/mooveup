@@ -184,7 +184,7 @@ export const CONTACT_STATUS_LABEL: Record<ContactStatus, string> = { prospect: "
 export const STAGES: { id: LeadStage; label: string; tone: string }[] = [
   { id: "nouveau", label: "Nouveau", tone: "#64748b" },
   { id: "contacte", label: "Contacté", tone: "#7048e8" },
-  { id: "essai", label: "Séance d'essai / visite", tone: "#7c4dcc" },
+  { id: "essai", label: "Séance d'essai / visite", tone: "#0d9488" },
   { id: "offre", label: "Offre envoyée", tone: "#8cc61d" },
   { id: "gagne", label: "Gagné", tone: "#059669" },
   { id: "perdu", label: "Perdu", tone: "#dc2626" },
